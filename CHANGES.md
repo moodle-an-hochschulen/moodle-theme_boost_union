@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-11 - Feature: Use the image picker element of the companion plugin tool_imagepicker (if it is installed) for the course header image in the course settings to allow teachers to crop the image, add a recommendation to install tool_imagepicker, resolves #1395
 * 2026-12-12 - Bugfix: The round background of the completion icon of the current page item in the course index was stretched to an oval when the course index activity type icons were enabled (regression from #1340), resolves #1524
 * 2026-12-11 - Bugfix: The course header image, the course overview fallback image and the advertisement tile and slider background images were not updated in the browser after they were replaced by a file with the same name as the browser kept showing the cached old image, resolves #1404
 * 2026-12-10 - Bugfix: Show the sticky footer of Moodle core (and the drawer toggles and footer buttons above it) above the smart menu bottom bar on small screens instead of behind it, resolves #438.

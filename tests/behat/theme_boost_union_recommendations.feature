@@ -206,3 +206,16 @@ Feature: Recommendations in theme_boost_union
     And "div.theme-boost-union-recommendationnotification .recommendations-actions .action-viewall" "css_element" should exist
     And I click on "View all recommendations" "link"
     Then "body#page-admin-theme-boost_union-recommendations-overview" "css_element" should exist
+
+  Scenario Outline: Verify Recommendation toolimagepicker (Status check)
+    # The presence of the companion plugin is simulated as a Behat run cannot install or uninstall it on the fly.
+    # The 'installed' example, however, is skipped if tool_imagepicker is not really installed.
+    Given tool_imagepicker is simulated to be "<state>"
+    When I navigate to "Appearance > Boost Union > Recommendations" in site administration
+    Then I should see "Companion plugin tool_imagepicker" in the "table#recommendations-thirdparty" "css_element"
+    And I should see "<statustext>" in the "Companion plugin tool_imagepicker" "table_row"
+
+    Examples:
+      | state         | statustext |
+      | installed     | OK         |
+      | not installed | Notice     |
