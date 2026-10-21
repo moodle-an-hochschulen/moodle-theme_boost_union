@@ -4,6 +4,10 @@ moodle-theme_boost_union
 Changes
 -------
 
+### Unreleased
+
+* 2026-11-22 - Improvement: Adding dark mode config options, i.e. dark mode logo and dark mode colors, resolves #1422
+
 ### v5.3-r6
 
 * 2026-12-13 - Bugfix: Moodle Workplace™ was not detected if the admin directory of the Moodle instance had been renamed with $CFG->admin
