@@ -72,6 +72,10 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And "Course 05" "theme_boost_union > Smart menu item" should exist in the "List menu" "theme_boost_union > Main menu smart menu"
     And "Course 06" "theme_boost_union > Smart menu item" should exist in the "List menu" "theme_boost_union > Main menu smart menu"
     And I should see smart menu "List menu" item "Course 01" in location "Main, Menu, User, Bottom"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Menu bar smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > User menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Bottom bar smart menu"
 
   @javascript
   Scenario Outline: Smartmenus: Menu items: Dynamic courses - Compose the dynamic course list based on a category condition
@@ -90,6 +94,10 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And "Course 04" "theme_boost_union > Smart menu item" <course4> exist in the "List menu" "theme_boost_union > Main menu smart menu"
     And "Course 05" "theme_boost_union > Smart menu item" <course5> exist in the "List menu" "theme_boost_union > Main menu smart menu"
     And "Course 06" "theme_boost_union > Smart menu item" <course6> exist in the "List menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Menu bar smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > User menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Bottom bar smart menu"
 
     Examples:
       | category | course1    | course2    | course3    | course4    | course5    | course6    |
@@ -127,6 +135,10 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And "Course 01a" "theme_boost_union > Smart menu item" <shouldornot> exist in the "List menu" "theme_boost_union > Main menu smart menu"
     And "Course 01b" "theme_boost_union > Smart menu item" <shouldornot> exist in the "List menu" "theme_boost_union > Main menu smart menu"
     And "Course 01aa" "theme_boost_union > Smart menu item" <shouldornot> exist in the "List menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Menu bar smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > User menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Bottom bar smart menu"
 
     Examples:
       | subcat | shouldornot |
@@ -151,9 +163,13 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And "Course 04" "theme_boost_union > Smart menu item" <course4> exist in the "List menu" "theme_boost_union > Main menu smart menu"
     And "Course 05" "theme_boost_union > Smart menu item" <course5> exist in the "List menu" "theme_boost_union > Main menu smart menu"
     And "Course 06" "theme_boost_union > Smart menu item" <course6> exist in the "List menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Menu bar smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > User menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Bottom bar smart menu"
 
     Examples:
-      | role                    | user     | course1    | course2    | course3    | course4    | course5    | course6    |
+      | role                   | user     | course1    | course2    | course3    | course4    | course5    | course6    |
       | teacher, editingteacher | student1 | should not | should not | should not | should not | should not | should not |
       | teacher, editingteacher | teacher  | should     | should not | should not | should not | should     | should     |
       | student                 | student1 | should     | should     | should     | should     | should not | should not |
@@ -195,9 +211,13 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And "Course 03" "theme_boost_union > Smart menu item" <course3> exist in the "List menu" "theme_boost_union > Main menu smart menu"
     And "Course 04" "theme_boost_union > Smart menu item" <course4> exist in the "List menu" "theme_boost_union > Main menu smart menu"
     And "Course 05" "theme_boost_union > Smart menu item" <course5> exist in the "List menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Menu bar smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > User menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Bottom bar smart menu"
 
     Examples:
-      | completionstatus                 | course1    | course2    | course3    | course4    | course5    |
+      | completionstatus                | course1    | course2    | course3    | course4    | course5    |
       | Enrolled, In progress, Completed | should     | should     | should     | should     | should not |
       | In progress, Completed           | should     | should     | should not | should not | should not |
       | Enrolled                         | should not | should not | should     | should     | should not |
@@ -220,9 +240,13 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And "Course 03" "theme_boost_union > Smart menu item" <course3> exist in the "List menu" "theme_boost_union > Main menu smart menu"
     And "Course 04" "theme_boost_union > Smart menu item" <course4> exist in the "List menu" "theme_boost_union > Main menu smart menu"
     And "Course 05" "theme_boost_union > Smart menu item" <course5> exist in the "List menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Menu bar smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > User menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Bottom bar smart menu"
 
     Examples:
-      | daterange             | course1    | course2    | course3    | course4    | course5    |
+      | daterange            | course1    | course2    | course3    | course4    | course5    |
       | Past, Present, Future | should     | should     | should     | should     | should     |
       | Future                | should not | should not | should     | should not | should not |
       | Present               | should     | should not | should not | should     | should     |
@@ -254,9 +278,13 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And "Course 08" "theme_boost_union > Smart menu item" <course2> exist in the "List menu" "theme_boost_union > Main menu smart menu"
     And "Course 09" "theme_boost_union > Smart menu item" <course3> exist in the "List menu" "theme_boost_union > Main menu smart menu"
     And "Course 04" "theme_boost_union > Smart menu item" <course4> exist in the "List menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Menu bar smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > User menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Bottom bar smart menu"
 
     Examples:
-      | value  | course1    | course2    | course3    | course4    |
+      | value | course1    | course2    | course3    | course4    |
       | value1 | should     | should     | should not | should not |
       | value2 | should not | should not | should     | should not |
 
@@ -276,6 +304,10 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And I click on "List menu" "theme_boost_union > Smart menu"
     Then "<thisbeforethat1>" "text" should appear before "<thisbeforethat2>" "text" in the ".dynamiccoursetest .dropdown-menu" "css_element"
     And "<thisbeforethat2>" "text" should appear before "<thisbeforethat3>" "text" in the ".dynamiccoursetest .dropdown-menu" "css_element"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Menu bar smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > User menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Bottom bar smart menu"
 
     Examples:
       | sorting                     | thisbeforethat1 | thisbeforethat2 | thisbeforethat3 |
@@ -305,6 +337,11 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And "<menutitle>" "theme_boost_union > Menu bar <locator>" <shouldornot> exist
     And "<menutitle>" "theme_boost_union > User menu <locator>" <shouldornot> exist
     And "<menutitle>" "theme_boost_union > Bottom bar <locator>" <shouldornot> exist
+    # As the menu might be hidden or rendered inline, the site home course is checked without referring to the menu.
+    And "Acceptance test site" "theme_boost_union > Main menu smart menu item" should not exist
+    And "Acceptance test site" "theme_boost_union > Menu bar smart menu item" should not exist
+    And "Acceptance test site" "theme_boost_union > User menu smart menu item" should not exist
+    And "Acceptance test site" "theme_boost_union > Bottom bar smart menu item" should not exist
 
     Examples:
       | role                    | user     | shouldornot | menutitle | menumode | locator         |
@@ -338,12 +375,14 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     When I log in as "student1"
     Then "Future 01" "theme_boost_union > Smart menu item" should exist in the "Future Courses Menu" "theme_boost_union > Main menu smart menu"
     And "Future 02" "theme_boost_union > Smart menu item" should not exist in the "Future Courses Menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "Future Courses Menu" "theme_boost_union > Main menu smart menu"
     And the following "course enrolments" exist:
       | user     | course | role    |
       | student1 | F2     | student |
     And I reload the page
     Then "Future 01" "theme_boost_union > Smart menu item" should exist in the "Future Courses Menu" "theme_boost_union > Main menu smart menu"
     And "Future 02" "theme_boost_union > Smart menu item" should exist in the "Future Courses Menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "Future Courses Menu" "theme_boost_union > Main menu smart menu"
     And I log out
     And I log in as "admin"
     And I am on the "Future 02" "enrolled users" page
@@ -353,6 +392,7 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     When I log in as "student1"
     Then "Future 01" "theme_boost_union > Smart menu item" should exist in the "Future Courses Menu" "theme_boost_union > Main menu smart menu"
     And "Future 02" "theme_boost_union > Smart menu item" should not exist in the "Future Courses Menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "Future Courses Menu" "theme_boost_union > Main menu smart menu"
 
   Scenario Outline: Smartmenus: Menu items: Dynamic courses - Display only visible courses
     Given the following "courses" exist:
@@ -377,6 +417,9 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And "Course 11" "theme_boost_union > Smart menu item" <hiddencourseshoouldornot> exist in the "List menu" "theme_boost_union > Main menu smart menu"
     And "Course 11" "theme_boost_union > Smart menu item" <hiddencourseshoouldornot> exist in the "List menu" "theme_boost_union > Menu bar smart menu"
     And "Course 11" "theme_boost_union > Smart menu item" <hiddencourseshoouldornot> exist in the "List menu" "theme_boost_union > Bottom bar smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Menu bar smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Bottom bar smart menu"
 
     Examples:
       | user           | visiblecourse | visiblecourseshouldornot | hiddencourseshoouldornot |
@@ -417,6 +460,7 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     Then "<firstcourse>" "theme_boost_union > Smart menu item" should appear before "<secondcourse>" "theme_boost_union > Smart menu item" in the "List menu" "theme_boost_union > Main menu smart menu"
     And "<secondcourse>" "theme_boost_union > Smart menu item" should appear before "<thirdcourse>" "theme_boost_union > Smart menu item" in the "List menu" "theme_boost_union > Main menu smart menu"
     And "<thirdcourse>" "theme_boost_union > Smart menu item" should appear before "<lastcourse>" "theme_boost_union > Smart menu item" in the "List menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Main menu smart menu"
 
     Examples:
       | user     | hiddencoursesort | firstcourse  | secondcourse  | thirdcourse  | lastcourse  |
