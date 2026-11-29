@@ -62,6 +62,7 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And I should see smart menu "List menu" item "Course 04" in location "Main, Menu, User"
     And I should see smart menu "List menu" item "Course 05" in location "Main, Menu, User"
     And I should see smart menu "List menu" item "Course 06" in location "Main, Menu, User"
+    And I should not see smart menu "List menu" item "Acceptance test site" in location "Main, Menu, User"
 
   Scenario Outline: Smartmenus: Menu items: Dynamic courses - Compose the dynamic course list based on a category condition
     Given the following "theme_boost_union > smart menu item" exists:
@@ -76,9 +77,10 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And I <course4> see smart menu "List menu" item "Course 04" in location "Main, Menu, User"
     And I <course5> see smart menu "List menu" item "Course 05" in location "Main, Menu, User"
     And I <course6> see smart menu "List menu" item "Course 06" in location "Main, Menu, User"
+    And I should not see smart menu "List menu" item "Acceptance test site" in location "Main, Menu, User"
 
     Examples:
-      | category | course1    | course2    | course3    | course4    | course5    | course6    |
+      | category | course1   | course2    | course3    | course4    | course5    | course6    |
       | CAT1     | should     | should     | should     | should not | should not | should not |
       | CAT2     | should not | should not | should not | should     | should     | should not |
 
@@ -110,6 +112,7 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And I <shouldornot> see smart menu "List menu" item "Course 01b" in location "Main, Menu, User"
     And I <shouldornot> see smart menu "List menu" item "Course 01b" in location "Main, Menu, User"
     And I <shouldornot> see smart menu "List menu" item "Course 01aa" in location "Main, Menu, User"
+    And I should not see smart menu "List menu" item "Acceptance test site" in location "Main, Menu, User"
 
     Examples:
       | subcat | shouldornot |
@@ -130,9 +133,10 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And I <course4> see smart menu "List menu" item "Course 04" in location "Main, Menu, User"
     And I <course5> see smart menu "List menu" item "Course 05" in location "Main, Menu, User"
     And I <course6> see smart menu "List menu" item "Course 06" in location "Main, Menu, User"
+    And I should not see smart menu "List menu" item "Acceptance test site" in location "Main, Menu, User"
 
     Examples:
-      | role                    | user     | course1    | course2    | course3    | course4    | course5    | course6    |
+      | role                   | user     | course1    | course2    | course3    | course4    | course5    | course6    |
       | teacher, editingteacher | student1 | should not | should not | should not | should not | should not | should not |
       | teacher, editingteacher | teacher  | should     | should not | should not | should not | should     | should     |
       | student                 | student1 | should     | should     | should     | should     | should not | should not |
@@ -152,9 +156,10 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And I <course3> see smart menu "List menu" item "Course 03" in location "Main, Menu, User"
     And I <course4> see smart menu "List menu" item "Course 04" in location "Main, Menu, User"
     And I <course5> see smart menu "List menu" item "Course 05" in location "Main, Menu, User"
+    And I should not see smart menu "List menu" item "Acceptance test site" in location "Main, Menu, User"
 
     Examples:
-      | completionstatus                 | course1    | course2    | course3    | course4    | course5    |
+      | completionstatus                | course1    | course2    | course3    | course4    | course5    |
       | Enrolled, In progress, Completed | should     | should     | should     | should     | should not |
       | In progress, Completed           | should     | should     | should not | should not | should not |
       | Enrolled                         | should not | should not | should     | should     | should not |
@@ -173,6 +178,7 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And I <course3> see smart menu "List menu" item "Course 03" in location "Main, Menu, User"
     And I <course4> see smart menu "List menu" item "Course 04" in location "Main, Menu, User"
     And I <course5> see smart menu "List menu" item "Course 05" in location "Main, Menu, User"
+    And I should not see smart menu "List menu" item "Acceptance test site" in location "Main, Menu, User"
 
     Examples:
       | daterange             | course1    | course2    | course3    | course4    | course5    |
@@ -205,6 +211,7 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And I <course02_afterstar> see smart menu "List menu" item "Course 02" in location "Main, Menu, User"
     And I <course03_afterstar> see smart menu "List menu" item "Course 03" in location "Main, Menu, User"
     And I <course04_afterstar> see smart menu "List menu" item "Course 04" in location "Main, Menu, User"
+    And I should not see smart menu "List menu" item "Acceptance test site" in location "Main, Menu, User"
     And I click on ".coursemenubtn" "css_element" in the "//div[contains(@class, 'card course-card') and contains(.,'Course 01')]" "xpath_element"
     And I click on "Unstar this course" "link" in the "//div[contains(@class, 'card course-card') and contains(.,'Course 01')]" "xpath_element"
     And I wait until the page is ready
@@ -213,6 +220,7 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And I <course02_afterunstar> see smart menu "List menu" item "Course 02" in location "Main, Menu, User"
     And I <course03_afterunstar> see smart menu "List menu" item "Course 03" in location "Main, Menu, User"
     And I <course04_afterunstar> see smart menu "List menu" item "Course 04" in location "Main, Menu, User"
+    And I should not see smart menu "List menu" item "Acceptance test site" in location "Main, Menu, User"
 
     Examples:
       | starredcourses                                                                        | course01_afterstar | course02_afterstar | course03_afterstar | course04_afterstar | course01_afterunstar | course02_afterunstar | course03_afterunstar | course04_afterunstar |
@@ -242,6 +250,7 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And I <course2> see smart menu "List menu" item "Course 08" in location "Main, Menu, User"
     And I <course3> see smart menu "List menu" item "Course 09" in location "Main, Menu, User"
     And I <course4> see smart menu "List menu" item "Course 04" in location "Main, Menu, User"
+    And I should not see smart menu "List menu" item "Acceptance test site" in location "Main, Menu, User"
 
     Examples:
       | value  | course1    | course2    | course3    | course4    |
@@ -262,6 +271,7 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     When I log in as "student1"
     Then "<thisbeforethat1>" "text" should appear before "<thisbeforethat2>" "text" in the ".dynamiccoursetest .dropdown-menu" "css_element"
     And "<thisbeforethat2>" "text" should appear before "<thisbeforethat3>" "text" in the ".dynamiccoursetest .dropdown-menu" "css_element"
+    And I should not see smart menu "List menu" item "Acceptance test site" in location "Main, Menu, User"
 
     Examples:
       | sorting                     | thisbeforethat1 | thisbeforethat2 | thisbeforethat3 |
@@ -289,6 +299,10 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     Then "<menutitle>" "theme_boost_union > Main menu <locator>" <shouldornot> exist
     And "<menutitle>" "theme_boost_union > Menu bar <locator>" <shouldornot> exist
     And "<menutitle>" "theme_boost_union > User menu <locator>" <shouldornot> exist
+    # As the menu might be hidden or rendered inline, the site home course is checked without referring to the menu.
+    And "Acceptance test site" "theme_boost_union > Main menu smart menu item" should not exist
+    And "Acceptance test site" "theme_boost_union > Menu bar smart menu item" should not exist
+    And "Acceptance test site" "theme_boost_union > User menu smart menu item" should not exist
 
     Examples:
       | role                    | user     | shouldornot | menutitle | menumode | locator         |
@@ -321,6 +335,7 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     When I log in as "student1"
     Then "Future 01" "theme_boost_union > Smart menu item" should exist in the "Future Courses Menu" "theme_boost_union > Main menu smart menu"
     And "Future 02" "theme_boost_union > Smart menu item" should not exist in the "Future Courses Menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "Future Courses Menu" "theme_boost_union > Main menu smart menu"
     And I log out
     And the following "course enrolments" exist:
       | user     | course | role    |
@@ -328,11 +343,13 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     When I log in as "student1"
     Then "Future 01" "theme_boost_union > Smart menu item" should exist in the "Future Courses Menu" "theme_boost_union > Main menu smart menu"
     And "Future 02" "theme_boost_union > Smart menu item" should exist in the "Future Courses Menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "Future Courses Menu" "theme_boost_union > Main menu smart menu"
     And I log out
     And the user "student1" is unenrolled from course "F2"
     When I log in as "student1"
     Then "Future 01" "theme_boost_union > Smart menu item" should exist in the "Future Courses Menu" "theme_boost_union > Main menu smart menu"
     And "Future 02" "theme_boost_union > Smart menu item" should not exist in the "Future Courses Menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "Future Courses Menu" "theme_boost_union > Main menu smart menu"
 
   Scenario Outline: Smartmenus: Menu items: Dynamic courses - Display only visible courses
     Given the following "courses" exist:
@@ -353,6 +370,7 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     When I log in as "<user>"
     Then I <visiblecourseshouldornot> see smart menu "List menu" item "Course 10" in location "Main, Menu"
     And I <hiddencourseshoouldornot> see smart menu "List menu" item "Course 11" in location "Main, Menu"
+    And I should not see smart menu "List menu" item "Acceptance test site" in location "Main, Menu"
 
     Examples:
       | user           | visiblecourse | visiblecourseshouldornot | hiddencourseshoouldornot |
@@ -390,6 +408,7 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     Then "<firstcourse>" "theme_boost_union > Smart menu item" should appear before "<secondcourse>" "theme_boost_union > Smart menu item" in the "List menu" "theme_boost_union > Main menu smart menu"
     And "<secondcourse>" "theme_boost_union > Smart menu item" should appear before "<thirdcourse>" "theme_boost_union > Smart menu item" in the "List menu" "theme_boost_union > Main menu smart menu"
     And "<thirdcourse>" "theme_boost_union > Smart menu item" should appear before "<lastcourse>" "theme_boost_union > Smart menu item" in the "List menu" "theme_boost_union > Main menu smart menu"
+    And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Main menu smart menu"
 
     Examples:
       | user     | hiddencoursesort | firstcourse  | secondcourse  | thirdcourse  | lastcourse  |

@@ -990,8 +990,9 @@ class smartmenu_item {
         $query = (object) [
             'select' => ['c.*'],
             'join' => [],
-            'where' => [],
-            'params' => [],
+            // Never list the site home course, as it is not a real course.
+            'where' => ['c.id <> :siteid'],
+            'params' => ['siteid' => SITEID],
         ];
 
         // Courses from categories.
