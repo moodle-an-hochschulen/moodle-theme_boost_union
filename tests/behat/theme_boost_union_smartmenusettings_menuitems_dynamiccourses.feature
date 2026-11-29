@@ -169,7 +169,7 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Bottom bar smart menu"
 
     Examples:
-      | role                   | user     | course1    | course2    | course3    | course4    | course5    | course6    |
+      | role                    | user     | course1    | course2    | course3    | course4    | course5    | course6    |
       | teacher, editingteacher | student1 | should not | should not | should not | should not | should not | should not |
       | teacher, editingteacher | teacher  | should     | should not | should not | should not | should     | should     |
       | student                 | student1 | should     | should     | should     | should     | should not | should not |
@@ -217,7 +217,7 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Bottom bar smart menu"
 
     Examples:
-      | completionstatus                | course1    | course2    | course3    | course4    | course5    |
+      | completionstatus                 | course1    | course2    | course3    | course4    | course5    |
       | Enrolled, In progress, Completed | should     | should     | should     | should     | should not |
       | In progress, Completed           | should     | should     | should not | should not | should not |
       | Enrolled                         | should not | should not | should     | should     | should not |
@@ -246,7 +246,7 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Bottom bar smart menu"
 
     Examples:
-      | daterange            | course1    | course2    | course3    | course4    | course5    |
+      | daterange             | course1    | course2    | course3    | course4    | course5    |
       | Past, Present, Future | should     | should     | should     | should     | should     |
       | Future                | should not | should not | should     | should not | should not |
       | Present               | should     | should not | should not | should     | should     |
@@ -284,7 +284,7 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And "Acceptance test site" "theme_boost_union > Smart menu item" should not exist in the "List menu" "theme_boost_union > Bottom bar smart menu"
 
     Examples:
-      | value | course1    | course2    | course3    | course4    |
+      | value  | course1    | course2    | course3    | course4    |
       | value1 | should     | should     | should not | should not |
       | value2 | should not | should not | should     | should not |
 
