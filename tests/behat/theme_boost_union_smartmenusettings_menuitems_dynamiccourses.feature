@@ -80,7 +80,7 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And I should not see smart menu "List menu" item "Acceptance test site" in location "Main, Menu, User, Bottom"
 
     Examples:
-      | category | course1   | course2    | course3    | course4    | course5    | course6    |
+      | category | course1    | course2    | course3    | course4    | course5    | course6    |
       | CAT1     | should     | should     | should     | should not | should not | should not |
       | CAT2     | should not | should not | should not | should     | should     | should not |
 
@@ -136,7 +136,7 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And I should not see smart menu "List menu" item "Acceptance test site" in location "Main, Menu, User, Bottom"
 
     Examples:
-      | role                   | user     | course1    | course2    | course3    | course4    | course5    | course6    |
+      | role                    | user     | course1    | course2    | course3    | course4    | course5    | course6    |
       | teacher, editingteacher | student1 | should not | should not | should not | should not | should not | should not |
       | teacher, editingteacher | teacher  | should     | should not | should not | should not | should     | should     |
       | student                 | student1 | should     | should     | should     | should     | should not | should not |
@@ -159,7 +159,7 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, usi
     And I should not see smart menu "List menu" item "Acceptance test site" in location "Main, Menu, User, Bottom"
 
     Examples:
-      | completionstatus                | course1    | course2    | course3    | course4    | course5    |
+      | completionstatus                 | course1    | course2    | course3    | course4    | course5    |
       | Enrolled, In progress, Completed | should     | should     | should     | should     | should not |
       | In progress, Completed           | should     | should     | should not | should not | should not |
       | Enrolled                         | should not | should not | should     | should     | should not |
