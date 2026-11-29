@@ -4,6 +4,10 @@ moodle-theme_boost_union
 Changes
 -------
 
+### Unreleased
+
+* 2026-11-29 - Bugfix: Keep the focus outline of the menu help icon of the smart menus in the main navigation and in the menu bar fully visible, as the carousel within the smart menu dropdowns cut off its top otherwise, resolves #963.
+
 ### v5.3-r4
 
 * 2026-11-24 - Bugfix: The breadcrumb on the section page of an empty general section ended with the name of the first section after the general section (or did not contain any section at all) and the breadcrumb on the section page of a subsection did not end with the subsection due to a navigation glitch in Moodle core (MDL-90146), Boost Union works around this glitch now, resolves #704

@@ -2675,6 +2675,17 @@ body.theme_boost-union-footerbuttonnone.jsenabled {
             padding-bottom: 0;
         }
 
+        /* The carousel clips its content (Bootstrap gives the carousel-inner container overflow: hidden). If the menu
+           help icon is the first element in the menu, the top of the focus outline of the help icon would be cut off.
+           Thus, the top padding of the dropdown menu is removed in this case as well and given to the help icon
+           instead. The space above the help icon is the same then, but it is within the carousel now. */
+        &:has(.carousel-item.active > .menu-helpicon:first-child) {
+            padding-top: 0;
+        }
+        .carousel-item > .menu-helpicon:first-child {
+            padding-top: var(--#{$prefix}dropdown-padding-y);
+        }
+
         /* A menu item. */
         .dropdown-item {
             /* Bootstrap prevents dropdown items from wrapping, but long smart menu item titles have to wrap. */
