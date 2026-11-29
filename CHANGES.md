@@ -4,7 +4,7 @@ moodle-theme_boost_union
 Changes
 -------
 
-### Unreleased
+### v4.5-r54
 
 * 2026-11-26 - Bugfix: Declare $CFG as global in the upgrade function, as the 2024100807 upgrade step failed with 'Failed opening required /theme/boost_union/lib.php' otherwise, resolves #1500.
 * 2026-11-24 - Bugfix: Store the default of the info banner start and end time settings, as these settings were considered as new settings and their defaults were applied again on each and every upgrade otherwise. Unset start and end times are consistently stored as 0 now, resolves #1481.
