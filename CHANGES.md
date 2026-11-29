@@ -4,7 +4,7 @@ moodle-theme_boost_union
 Changes
 -------
 
-### Unreleased
+### v5.1-r30
 
 * 2026-11-24 - Bugfix: Some smart menu item icons were shown way too big, resolves #938.
 * 2026-11-24 - Bugfix: The breadcrumb on the section page of an empty general section ended with the name of the first section after the general section (or did not contain any section at all) and the breadcrumb on the section page of a subsection did not end with the subsection due to a navigation glitch in Moodle core (MDL-90146), Boost Union works around this glitch now, resolves #704
