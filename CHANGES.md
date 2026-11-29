@@ -4,6 +4,10 @@ moodle-theme_boost_union
 Changes
 -------
 
+### Unreleased
+
+* 2026-11-29 - Bugfix: Keep the focus outline of the menu help icon of the smart menus in the main navigation and in the menu bar fully visible, as the carousel within the smart menu dropdowns cut off its top otherwise, resolves #963.
+
 ### v5.3-r4
 
 * 2026-11-24 - Tests: Add Behat scenarios which verify that the big Moodle core icons are shrunk to the normal icon size within smart menu items in all locations, helps to resolve #938.
