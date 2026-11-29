@@ -4,6 +4,10 @@ moodle-theme_boost_union
 Changes
 -------
 
+### Unreleased
+
+* 2026-11-29 - Bugfix: Smart menu items of type 'Dynamic courses' listed the site home course (named like the site) as a course if it matched the configured conditions (e.g. with the date range 'Present'), resolves #958
+
 ### v5.2-r17
 
 * 2026-11-24 - Bugfix: Some smart menu item icons were shown way too big, resolves #938.
