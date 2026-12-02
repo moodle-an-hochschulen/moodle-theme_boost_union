@@ -114,6 +114,45 @@ Feature: Configuring the theme_boost_union plugin for the "Course index" section
       | yes     | iconcolor   | should                | should                | should not           | should not           | should      | should          | should not     | should not     |
 
   @javascript
+  Scenario: Setting: Course index - Display the completion indication as icon color for activities which require a passing grade.
+    Given the following config values are set as admin:
+      | config                            | value     | plugin            |
+      | courseindexmodiconenabled         | yes       | theme_boost_union |
+      | courseindexcompletioninfoposition | iconcolor | theme_boost_union |
+    And the following "courses" exist:
+      | fullname    | shortname | enablecompletion |
+      | Courseindex | CI        | 1                |
+    And the following "course enrolments" exist:
+      | user     | course | role    |
+      | student1 | CI     | student |
+    And the following "activities" exist:
+      | activity | name                       | course | idnumber | section | gradepass | completion | completionusegrade | completionpassgrade |
+      | assign   | Test assignment incomplete | CI     | assign1  | 0       | 50        | 2          | 1                  | 1                   |
+      | assign   | Test assignment passed     | CI     | assign2  | 0       | 50        | 2          | 1                  | 1                   |
+      | assign   | Test assignment failed     | CI     | assign3  | 0       | 50        | 2          | 1                  | 1                   |
+    And the following "grade grades" exist:
+      | gradeitem              | user     | grade |
+      | Test assignment passed | student1 | 80    |
+      | Test assignment failed | student1 | 20    |
+    When I log in as "student1"
+    And I am on "Courseindex" course homepage with editing mode off
+    # Check the icon color of the activity which is incomplete
+    Then the "data-value" attribute of "#courseindex .courseindex-item-content .courseindex-item:nth-of-type(1) .courseindex-cmicon-container .completioninfo" "css_element" should contain "0"
+    And the "class" attribute of "#courseindex .courseindex-item-content .courseindex-item:nth-of-type(1) .courseindex-cmicon-container" "css_element" should contain "courseindex-cmicon-cpl-incomplete"
+    And the "class" attribute of "#courseindex .courseindex-item-content .courseindex-item:nth-of-type(1) .courseindex-cmicon-container" "css_element" should not contain "courseindex-cmicon-cpl-complete"
+    And the "class" attribute of "#courseindex .courseindex-item-content .courseindex-item:nth-of-type(1) .courseindex-cmicon-container" "css_element" should not contain "courseindex-cmicon-cpl-fail"
+    # Check the icon color of the activity which is passed
+    And the "data-value" attribute of "#courseindex .courseindex-item-content .courseindex-item:nth-of-type(2) .courseindex-cmicon-container .completioninfo" "css_element" should contain "2"
+    And the "class" attribute of "#courseindex .courseindex-item-content .courseindex-item:nth-of-type(2) .courseindex-cmicon-container" "css_element" should not contain "courseindex-cmicon-cpl-incomplete"
+    And the "class" attribute of "#courseindex .courseindex-item-content .courseindex-item:nth-of-type(2) .courseindex-cmicon-container" "css_element" should contain "courseindex-cmicon-cpl-complete"
+    And the "class" attribute of "#courseindex .courseindex-item-content .courseindex-item:nth-of-type(2) .courseindex-cmicon-container" "css_element" should not contain "courseindex-cmicon-cpl-fail"
+    # Check the icon color of the activity which is failed
+    And the "data-value" attribute of "#courseindex .courseindex-item-content .courseindex-item:nth-of-type(3) .courseindex-cmicon-container .completioninfo" "css_element" should contain "3"
+    And the "class" attribute of "#courseindex .courseindex-item-content .courseindex-item:nth-of-type(3) .courseindex-cmicon-container" "css_element" should not contain "courseindex-cmicon-cpl-incomplete"
+    And the "class" attribute of "#courseindex .courseindex-item-content .courseindex-item:nth-of-type(3) .courseindex-cmicon-container" "css_element" should not contain "courseindex-cmicon-cpl-complete"
+    And the "class" attribute of "#courseindex .courseindex-item-content .courseindex-item:nth-of-type(3) .courseindex-cmicon-container" "css_element" should contain "courseindex-cmicon-cpl-fail"
+
+  @javascript
   Scenario Outline: Setting: Course index - Display activity type icons in subsections in the course index as well.
     Given the following config values are set as admin:
       | config                            | value      | plugin            |

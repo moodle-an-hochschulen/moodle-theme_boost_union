@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-02 - Bugfix: The activity icon in the course index did not get any color for activities which were completed with a passing grade if the completion indication was configured to be shown as icon color.
 * 2026-12-02 - Bugfix: The activity icon in the course index kept the color of its previous completion state until the next page load if the completion indication was configured to be shown as icon color and an activity was set back to incomplete.
 * 2026-12-02 - Bugfix: The 'Collapse all / Expand all' control in the course index did not work if the course contained an (empty) subsection and the completion indication was configured to be shown at the end of the line or as icon color, resolves #998
 * 2026-11-29 - Bugfix: Smart menu items of type 'Dynamic courses' listed the site home course (named like the site) as a course if it matched the configured conditions (e.g. with the date range 'Present'), resolves #958
