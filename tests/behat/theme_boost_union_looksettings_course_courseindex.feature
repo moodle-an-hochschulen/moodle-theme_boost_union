@@ -76,6 +76,16 @@ Feature: Configuring the theme_boost_union plugin for the "Course index" section
     And the "data-for" attribute of "#courseindex .courseindex-item-content .courseindex-item:nth-of-type(2) > .ms-auto > .completioninfo" "css_element" <eolshouldornot> contain "cm_completion"
     And the "data-value" attribute of "#courseindex .courseindex-item-content .courseindex-item:nth-of-type(3) > .ms-auto > .completioninfo" "css_element" <eolshouldornot> contain "1"
     And the "data-for" attribute of "#courseindex .courseindex-item-content .courseindex-item:nth-of-type(3) > .ms-auto > .completioninfo" "css_element" <eolshouldornot> contain "cm_completion"
+    # Set the complete activity back to incomplete and check that the icon color of the previous completion state is removed
+    And I toggle the manual completion state of "Test assignment complete"
+    And the manual completion button of "Test assignment complete" is displayed as "Mark as done"
+    And the "class" attribute of "#courseindex .courseindex-item-content .courseindex-item:nth-of-type(3) .courseindex-cmicon-container" "css_element" <iconshouldornot> contain "courseindex-cmicon-cpl-incomplete"
+    And the "class" attribute of "#courseindex .courseindex-item-content .courseindex-item:nth-of-type(3) .courseindex-cmicon-container" "css_element" should not contain "courseindex-cmicon-cpl-complete"
+    # Set the activity to complete again and check that the icon color is changed again
+    And I toggle the manual completion state of "Test assignment complete"
+    And the manual completion button of "Test assignment complete" is displayed as "Done"
+    And the "class" attribute of "#courseindex .courseindex-item-content .courseindex-item:nth-of-type(3) .courseindex-cmicon-container" "css_element" <iconshouldornot> contain "courseindex-cmicon-cpl-complete"
+    And the "class" attribute of "#courseindex .courseindex-item-content .courseindex-item:nth-of-type(3) .courseindex-cmicon-container" "css_element" should not contain "courseindex-cmicon-cpl-incomplete"
     And I log out
     And I log in as "teacher1"
     And I am on "Courseindex" course homepage with editing mode on
