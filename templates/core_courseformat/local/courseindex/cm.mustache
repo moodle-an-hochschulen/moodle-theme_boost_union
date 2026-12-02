@@ -115,19 +115,22 @@ if (document.body.classList.contains('hascourseindexcmicons')) {
             mutations.forEach(function(mutation) {
                 let node = mutation.target.childNodes[3];
                 if (node.id.startsWith('courseindex-cmicon-cplid-')) {
-                    let cplel = document.getElementById(node.id);
+                    let container = document.getElementById(node.id).closest('.courseindex-cmicon-container');
+                    // Remove the completion color of the previous completion status.
+                    container.classList.remove('courseindex-cmicon-cpl-incomplete', 'courseindex-cmicon-cpl-complete',
+                        'courseindex-cmicon-cpl-fail');
                     // Set the completion color for the icon based on the completion status.
                     switch (node.dataset.value) {
                         case 'NaN':
                             break;
                         case '0':
-                            cplel.closest('.courseindex-cmicon-container').classList.add('courseindex-cmicon-cpl-incomplete');
+                            container.classList.add('courseindex-cmicon-cpl-incomplete');
                             break;
                         case '1':
-                            cplel.closest('.courseindex-cmicon-container').classList.add('courseindex-cmicon-cpl-complete');
+                            container.classList.add('courseindex-cmicon-cpl-complete');
                             break;
                         case '3':
-                            cplel.closest('.courseindex-cmicon-container').classList.add('courseindex-cmicon-cpl-fail');
+                            container.classList.add('courseindex-cmicon-cpl-fail');
                             break;
                     }
                 }
