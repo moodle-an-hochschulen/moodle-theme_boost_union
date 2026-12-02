@@ -97,6 +97,8 @@
         {{/sectioninfo}}
     {{/hasdelegatedsection}}
 </li>
+{{! Activities with a delegated section do not have any completion indicators on their own, so the JS must not be run for them. }}
+{{^hasdelegatedsection}}
 {{#js}}
 // Boost Union JS to change the completion indication if enabled.
 if (document.body.classList.contains('hascourseindexcmicons')) {
@@ -142,7 +144,9 @@ if (document.body.classList.contains('hascourseindexcmicons')) {
         document.querySelectorAll('.courseindex-item[data-id="{{id}}"] span.completioninfo')[2].dataset.for = 'cm_completion';
     }
 }
-
+{{/js}}
+{{/hasdelegatedsection}}
+{{#js}}
 // Unmodified Moodle core JS of this template:
 require(['core_courseformat/local/courseindex/cm'], function(component) {
     component.init('#course-index-cm-{{id}}');
