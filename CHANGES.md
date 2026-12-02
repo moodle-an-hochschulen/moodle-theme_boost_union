@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-11-29 - Bugfix: The dropdowns of Moodle core menus (like the custom menu) and the "More" menu were limited in width and their items wrapped as soon as smart menus were used, as the smart menu dropdown styles were applied to them as well, resolves #883.
 * 2026-11-29 - Bugfix: Smart menu items of type 'Dynamic courses' listed the site home course (named like the site) as a course if it matched the configured conditions (e.g. with the date range 'Present'), resolves #958
 
 ### v5.2-r17

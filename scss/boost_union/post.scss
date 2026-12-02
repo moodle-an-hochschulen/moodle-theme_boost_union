@@ -2738,14 +2738,35 @@ body.theme_boost-union-footerbuttonnone.jsenabled {
                 }
             }
             .dropdown {
-                /* Minimum width , max-height added to display the dropdown menu items, Top margin removed
+                /* White-space is used to arrange the large text of the smart menu items (in list and card smart menus)
+                   in the next line.
+                   This is limited to the smart menu dropdowns (the list smart menus carry the boost-union-moremenu class,
+                   the card smart menus the card-dropdown class) as the items of Moodle core menus (like the custom menu)
+                   and of the "More" menu itself should not wrap, like in Moodle core. */
+                .dropdown-menu.boost-union-moremenu .dropdown-item,
+                &.card-dropdown .dropdown-menu .dropdown-item {
+                    white-space: normal;
+                }
+                /* Minimum width of the "More" menu to leave enough room for the dropdown arrows of the menus which have
+                   been collapsed into the "More" menu. There is no maximum width to let the dropdowns of Moodle core
+                   menus (like the custom menu) within the "More" menu keep their Moodle core width. */
+                &.dropdownmoremenu > .dropdown-menu {
+                    min-width: 220px;
+                }
+                /* Max-height added to display the dropdown menu items, Top margin removed
                 and overlay y axis is auto to show the dropdowm menu with the scrollbar */
                 .dropdown-menu {
-                    min-width: 220px;
-                    max-width: 260px;
                     max-height: calc(100vh - 200px);
                     overflow: auto;
                     margin-top: 0;
+                    /* Minimum and maximum width of the list smart menu dropdowns.
+                       This is limited to the list smart menu dropdowns (which carry the boost-union-moremenu class) as the
+                       dropdowns of Moodle core menus (like the custom menu) and the "More" menu itself should keep
+                       their Moodle core width. The card smart menu dropdowns have their own width rules. */
+                    &.boost-union-moremenu {
+                        min-width: 220px;
+                        max-width: 260px;
+                    }
                     /* The more menu item with inline to display in full width */
                     .nav-item {
                         min-width: 100%;
@@ -2777,10 +2798,8 @@ body.theme_boost-union-footerbuttonnone.jsenabled {
                     /* The font size and opacity reduced when the Menu link is selected as "Heading" option in the
                        settings */
                     .dropdown-item {
-                        /* Dropdown menu link alignment at top, white-space is used to arrange the large text in the
-                        next line*/
+                        /* Dropdown menu link alignment at top */
                         align-items: baseline;
-                        white-space: normal;
                         /* The "Tick" icon removed when the menu link is clicked */
                         &:before {
                             display: none;
