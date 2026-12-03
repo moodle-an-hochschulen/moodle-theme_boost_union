@@ -97,6 +97,8 @@
         {{/sectioninfo}}
     {{/hasdelegatedsection}}
 </li>
+{{! Activities with a delegated section do not have any completion indicators on their own, so the JS must not be run for them. }}
+{{^hasdelegatedsection}}
 {{#js}}
 // Boost Union JS to change the completion indication if enabled.
 if (document.body.classList.contains('hascourseindexcmicons')) {
@@ -113,19 +115,23 @@ if (document.body.classList.contains('hascourseindexcmicons')) {
             mutations.forEach(function(mutation) {
                 let node = mutation.target.childNodes[3];
                 if (node.id.startsWith('courseindex-cmicon-cplid-')) {
-                    let cplel = document.getElementById(node.id);
+                    let container = document.getElementById(node.id).closest('.courseindex-cmicon-container');
+                    // Remove the completion color of the previous completion status.
+                    container.classList.remove('courseindex-cmicon-cpl-incomplete', 'courseindex-cmicon-cpl-complete',
+                        'courseindex-cmicon-cpl-fail');
                     // Set the completion color for the icon based on the completion status.
                     switch (node.dataset.value) {
                         case 'NaN':
                             break;
                         case '0':
-                            cplel.closest('.courseindex-cmicon-container').classList.add('courseindex-cmicon-cpl-incomplete');
+                            container.classList.add('courseindex-cmicon-cpl-incomplete');
                             break;
                         case '1':
-                            cplel.closest('.courseindex-cmicon-container').classList.add('courseindex-cmicon-cpl-complete');
+                        case '2':
+                            container.classList.add('courseindex-cmicon-cpl-complete');
                             break;
                         case '3':
-                            cplel.closest('.courseindex-cmicon-container').classList.add('courseindex-cmicon-cpl-fail');
+                            container.classList.add('courseindex-cmicon-cpl-fail');
                             break;
                     }
                 }
@@ -143,6 +149,7 @@ if (document.body.classList.contains('hascourseindexcmicons')) {
     }
 }
 {{/js}}
+{{/hasdelegatedsection}}
 {{$ core_courseformat/local/courseindex/cm-js}}
 {{#js}}
 require(['core_courseformat/local/courseindex/cm'], function(component) {
