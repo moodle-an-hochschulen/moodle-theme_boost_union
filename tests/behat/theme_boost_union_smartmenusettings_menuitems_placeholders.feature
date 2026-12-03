@@ -273,6 +273,38 @@ Feature: Placeholder support in Boost Union smart menu items
     And I am on "Test course1" course homepage
     Then I should see smart menu "Placeholder Menu" item "Test User in Test course1 (ID: 42)" in location "Main"
 
+  Scenario Outline: Placeholders in the item title are replaced in the title and aria-label of the item icon as well
+    Given the following "courses" exist:
+      | fullname    | shortname |
+      | Fun & Games | C2        |
+    And the following "course enrolments" exist:
+      | user  | course | role    |
+      | user1 | C2     | student |
+    And the following "theme_boost_union > smart menu item" exists:
+      | menu     | Placeholder Menu                         |
+      | title    | Hello {userfullname} in {coursefullname} |
+      | itemtype | <itemtype>                               |
+      | url      | /my/                                     |
+      | email    | support@test.com                         |
+      | menuicon | core:i/circleinfo                        |
+    When I log in as "user1"
+    And I am on "Fun & Games" course homepage
+    Then I should see smart menu "Placeholder Menu" item "Hello Test User in Fun & Games" in location "Main"
+    # The placeholders must be replaced and special characters in the replaced values (here: the ampersand
+    # in the course name) must not be double-escaped.
+    And the "title" attribute of ".primary-navigation .boost-union-smartmenuitem i.icon" "css_element" should contain "Hello Test User in Fun & Games"
+    And the "title" attribute of ".primary-navigation .boost-union-smartmenuitem i.icon" "css_element" should not contain "{userfullname}"
+    And the "title" attribute of ".primary-navigation .boost-union-smartmenuitem i.icon" "css_element" should not contain "&amp;"
+    And the "aria-label" attribute of ".primary-navigation .boost-union-smartmenuitem i.icon" "css_element" should contain "Hello Test User in Fun & Games"
+    And the "aria-label" attribute of ".primary-navigation .boost-union-smartmenuitem i.icon" "css_element" should not contain "{userfullname}"
+    And the "aria-label" attribute of ".primary-navigation .boost-union-smartmenuitem i.icon" "css_element" should not contain "&amp;"
+
+    Examples:
+      | itemtype                    |
+      | Static (with placeholders)  |
+      | Heading (with placeholders) |
+      | Mailto (with placeholders)  |
+
   Scenario: Multiple placeholders in URL
     Given the following "theme_boost_union > smart menu item" exists:
       | menu     | Placeholder Menu                                |
