@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-02 - Bugfix: The title and aria-label of the icon of a smart menu item showed the placeholders of the item title unreplaced, resolves #1463.
 * 2026-12-02 - Bugfix: The activity icon in the course index did not get any color for activities which were completed with a passing grade if the completion indication was configured to be shown as icon color.
 * 2026-12-02 - Bugfix: The activity icon in the course index kept the color of its previous completion state until the next page load if the completion indication was configured to be shown as icon color and an activity was set back to incomplete.
 * 2026-12-02 - Bugfix: The 'Collapse all / Expand all' control in the course index did not work if the course contained an (empty) subsection and the completion indication was configured to be shown at the end of the line or as icon color, resolves #998
