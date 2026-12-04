@@ -16,7 +16,7 @@
 /**
  * Theme Boost Union - Navigation pill engine for the primary navigation and the smart menu menu bar.
  *
- * This module is a modified copy of core/nav/Nav (lib/js/esm/src/nav/Nav.tsx).
+ * This module is copied and modified from lib/js/esm/src/nav/Nav.tsx.
  * The unmodified upstream version is kept in Nav.tsx.upstream next to this file to ease the
  * comparison with future core changes.
  *
@@ -26,7 +26,8 @@
  * * Add the gobacklabel prop which is used by the smart menu carousels.
  * * Render smart menus (and smart menu items with children) as dropdowns with a carousel which
  *   realizes the third level of the smart menu (replacing the legacy theme_boost_union/submenu
- *   AMD module), including the smart menu description and help icon.
+ *   AMD module), including the smart menu description and help icon and the keyboard navigation through the
+ *   carousel with the arrow keys (like core/usermenu does it in the user menu).
  * * Render top-level smart menu items with their formatted HTML label, their classes, their
  *   tooltip and their attributes (NavPill only accepts plain text labels).
  * * Keep smart menus which are configured to be kept outside of the "More" menu out of the
@@ -534,11 +535,24 @@ function SmartMenuDropdownContent(
         }
         const dropdown = carousel.closest('.dropdown');
 
-        // Navigate to the given carousel item.
-        const goTo = (targetId: string) => {
+        // The link which opened the active submenu and which gets the focus again when the user returns to the
+        // main carousel item (like core/usermenu does it in the user menu).
+        let openedSubmenuLink: HTMLElement | null = null;
+        let focusTargetAfterSlide: HTMLElement | null = null;
+
+        // Navigate to the carousel item which is targeted by the given carousel navigation link.
+        const navigate = (navigationLink: HTMLElement) => {
+            const targetId = navigationLink.dataset.carouselTargetId ?? mainId;
             const target = document.getElementById(targetId);
             if (!target || !target.parentElement) {
                 return;
+            }
+            if (targetId === mainId) {
+                focusTargetAfterSlide = openedSubmenuLink;
+                openedSubmenuLink = null;
+            } else {
+                openedSubmenuLink = navigationLink;
+                focusTargetAfterSlide = null;
             }
             const index = Array.from(target.parentElement.children).indexOf(target);
             Carousel.getOrCreateInstance(carousel).to(index);
@@ -556,7 +570,7 @@ function SmartMenuDropdownContent(
             if (navigationLink && carousel.contains(navigationLink)) {
                 event.preventDefault();
                 event.stopPropagation();
-                goTo(navigationLink.dataset.carouselTargetId ?? mainId);
+                navigate(navigationLink);
                 return;
             }
             if (target?.closest('.menu-helpicon')) {
@@ -565,23 +579,65 @@ function SmartMenuDropdownContent(
         };
 
         // Handle the keyboard activation of the carousel navigation links.
+        // In addition to that, the forward arrow key opens a submenu from its link in the main carousel item and the
+        // backward arrow key returns from a submenu to the main carousel item (like core/usermenu does it in the user
+        // menu). Both follow the reading direction.
         const handleKeyDown = (event: KeyboardEvent) => {
             const target = event.target as HTMLElement | null;
-            if ((event.key === ' ' || event.key === 'Enter') && target?.matches('.carousel-navigation-link')) {
+            if (!target) {
+                return;
+            }
+            const navigationLink = target.closest<HTMLElement>('.carousel-navigation-link');
+            if ((event.key === ' ' || event.key === 'Enter') && navigationLink && carousel.contains(navigationLink)) {
                 event.preventDefault();
                 event.stopPropagation();
-                goTo(target.dataset.carouselTargetId ?? mainId);
+                navigate(navigationLink);
+                return;
+            }
+
+            // Only handle the arrow keys within the active carousel item and leave modified arrows, such as Alt+Left
+            // for browser back, to the browser.
+            const activeItem = carousel.querySelector<HTMLElement>('.carousel-item.active');
+            if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || !activeItem?.contains(target) ||
+                    event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+                return;
+            }
+
+            const isRtl = document.documentElement.dir === 'rtl';
+            const forwardKey = isRtl ? 'ArrowLeft' : 'ArrowRight';
+            const backwardKey = isRtl ? 'ArrowRight' : 'ArrowLeft';
+            const isSubmenu = activeItem.classList.contains('submenu');
+            let targetLink: HTMLElement | null = null;
+            if (event.key === forwardKey && !isSubmenu && navigationLink) {
+                targetLink = navigationLink;
+            } else if (event.key === backwardKey && isSubmenu) {
+                targetLink = activeItem.querySelector<HTMLElement>('.header .carousel-navigation-link');
+            }
+
+            // Only stop the event if the carousel is navigated. Otherwise, the arrow keys are left to
+            // core/menu_navigation which closes the dropdown (as it does in all other dropdowns of the navigation).
+            if (targetLink) {
+                event.preventDefault();
+                event.stopPropagation();
+                navigate(targetLink);
             }
         };
 
         // Reset the carousel to the first (main) carousel item once the dropdown is closed.
         const handleHide = () => {
+            openedSubmenuLink = null;
+            focusTargetAfterSlide = null;
             Carousel.getOrCreateInstance(carousel).to(0);
         };
 
-        // Set the focus on the newly activated carousel item.
+        // Set the focus on the newly activated carousel item or, when returning to the main carousel item, on the
+        // link which opened the submenu.
         const handleSlid = () => {
-            carousel.querySelector<HTMLElement>('.carousel-item.active')?.focus();
+            const activeItem = carousel.querySelector<HTMLElement>('.carousel-item.active');
+            const focusTarget = focusTargetAfterSlide && activeItem?.contains(focusTargetAfterSlide) ?
+                focusTargetAfterSlide : activeItem;
+            focusTargetAfterSlide = null;
+            focusTarget?.focus();
         };
 
         carousel.addEventListener('click', handleClick, true);
