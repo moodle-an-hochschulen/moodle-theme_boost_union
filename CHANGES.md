@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-05 - Bugfix: Draw the dividers between the static page links in the footnote on the link itself instead of on the surrounding flex item, as the dividers were stretched to the full line height and the last link kept a trailing divider otherwise. Additionally, lighten the dividers again like it was done in #1375 for Moodle 5.0 and newer, resolves #1512.
 * 2026-11-29 - Bugfix: Smart menu items of type 'Dynamic courses' listed the site home course (named like the site) as a course if it matched the configured conditions (e.g. with the date range 'Present'), resolves #958
 
 ### v4.5-r54
