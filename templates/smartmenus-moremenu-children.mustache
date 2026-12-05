@@ -28,6 +28,8 @@
     * Set the submenus' data-bs-theme attribute to light even if the navbar is dark
     * Add the boost-union-moremenu class to the dropdowns of smart menus and smart menu items only, but not to the
       dropdowns of Moodle core menus (like the custom menu) which are rendered with this template as well.
+    * Disable the keyboard handling, the touch handling and the interval of the carousel with the Bootstrap 5
+      data attributes (data-bs-*), as Bootstrap 5 ignores the Bootstrap 4 data attributes.
 
     Example context (json):
     {
@@ -52,7 +54,7 @@
             {{{text}}}
         </a>
         <div class="dropdown-menu {{#menudata}}boost-union-moremenu{{/menudata}}{{^menudata}}{{#itemdata}}boost-union-moremenu{{/itemdata}}{{/menudata}}" role="menu" id="drop-down-menu-{{moremenuid}}" data-bs-theme="light" aria-labelledby="drop-down-{{moremenuid}}">
-            <div data-bs-toggle="smartmenu-carousel" class="carousel slide" data-touch="false" data-interval="false" data-keyboard="false">
+            <div data-bs-toggle="smartmenu-carousel" class="carousel slide" data-bs-touch="false" data-bs-interval="false" data-bs-keyboard="false">
                 <div class="carousel-inner">
                 {{#children}}
                     {{! Smart menus }}
