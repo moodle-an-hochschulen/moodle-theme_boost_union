@@ -29,19 +29,19 @@
     Example context (json):
     {
         "statuslabel": "Warning",
-        "statusbadgeclass": "text-bg-warning",
+        "statusbadgeclass": "badge-warning",
         "recommendationtitle": "Lorem ipsum",
         "recommendationsummary": "Lorem ipsum dolor sit amet.",
         "actionshtml": "<a href=\"#\" role=\"button\">Lorem ipsum</a>"
     }
 }}
 <div class="theme-boost-union-recommendationnotification">
-    <div class="row g-2 align-items-start">
+    <div class="row no-gutters align-items-start">
         <div class="col-12 col-md pr-3">
             <strong>{{#str}}recommendationsnotificationtitle, theme_boost_union{{/str}}: {{recommendationtitle}}</strong><br />
             <span class="badge {{statusbadgeclass}} me-1">{{statuslabel}}</span>{{recommendationsummary}}
         </div>
-        <div class="col-12 col-md-auto recommendations-actions text-start text-md-end">
+        <div class="col-12 col-md-auto mt-2 mt-md-0 pl-md-1 recommendations-actions text-start text-md-end">
             {{{actionshtml}}}
         </div>
     </div>

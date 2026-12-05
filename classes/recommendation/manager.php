@@ -269,7 +269,7 @@ class manager {
                 return 'badge-info';
 
             case recommendation::CHECK:
-                return 'text-bg-info';
+                return 'badge-info';
 
             case recommendation::WARNING:
                 return 'badge-warning';

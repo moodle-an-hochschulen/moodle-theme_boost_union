@@ -4,6 +4,10 @@ moodle-theme_boost_union
 Changes
 -------
 
+### Unreleased
+
+* 2026-12-05 - Bugfix: Replace Bootstrap 5 classes which slipped in with backports and which do not exist on Moodle 4.5 with their Bootstrap 4 counterparts, as screen reader texts were shown visibly, the status badge of recommendations to be checked was not colored and the buttons on the settings overview page were not stretched otherwise, resolves #1515.
+
 ### v4.5-r55
 
 * 2026-12-05 - Bugfix: Draw the dividers between the static page links in the footnote on the link itself instead of on the surrounding flex item, as the dividers were stretched to the full line height and the last link kept a trailing divider otherwise. Additionally, lighten the dividers again like it was done in #1375 for Moodle 5.0 and newer, resolves #1512.
