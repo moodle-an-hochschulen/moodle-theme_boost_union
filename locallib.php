@@ -1717,8 +1717,8 @@ function theme_boost_union_get_scss_for_activity_icon_purpose($theme) {
         $activitypurpose = get_config('theme_boost_union', 'activitypurpose' . $modname);
         if ($activitypurpose && $activitypurpose != $defaultpurpose) {
             // If the configured purpose is not supported (anymore) by Boost Union, we must not compose any SCSS code for it.
-            // Otherwise, the $activity-icon-colors SCSS map would not hold a color for this purpose and the recolor-icon-important
-            // mixin would be called with a null color which would break the whole SCSS compilation.
+            // Otherwise, the composed filter would refer to a --activity<purpose> CSS variable which does not exist
+            // and the activity icon would not be tinted at all.
             if (!in_array($activitypurpose, $supportedpurposes)) {
                 // Skip this activity.
                 continue;

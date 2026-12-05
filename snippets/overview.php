@@ -189,7 +189,7 @@ $introtext .= \html_writer::tag('li', get_string('snippetsoverview_notes2', 'the
 $introtext .= \html_writer::tag('li', get_string('snippetsoverview_notes3', 'theme_boost_union'));
 $introtext .= \html_writer::end_tag('ul');
 $intro = new \core\output\notification($introtext, \core\output\notification::NOTIFY_INFO, false);
-$intro->set_extra_classes(['mb-5', 'alert-light']);
+$intro->set_extra_classes(['mb-5', 'alert-dark']);
 echo $OUTPUT->render($intro);
 
 // Show the table (which may, if it is empty, fall back to the "There aren't any SCSS snippets which can be used." notice).

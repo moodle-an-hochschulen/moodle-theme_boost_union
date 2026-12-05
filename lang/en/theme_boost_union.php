@@ -39,7 +39,6 @@ $string['warningboostunioninactive'] = 'Boost Union (or a child theme of Boost U
 $string['never'] = 'Never';
 $string['always'] = 'Always';
 $string['auto'] = 'Automatically';
-$string['bycapability'] = 'Controlled by capability';
 $string['nochange'] = 'No change';
 $string['show'] = 'Show';
 $string['hide'] = 'Hide';

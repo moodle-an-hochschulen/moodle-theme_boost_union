@@ -98,7 +98,7 @@ $intro = new \core\output\notification(
     \core\output\notification::NOTIFY_INFO,
     false
 );
-$intro->set_extra_classes(['alert-light']);
+$intro->set_extra_classes(['alert-dark']);
 echo $OUTPUT->render($intro);
 
 // Show the tables grouped by category.
