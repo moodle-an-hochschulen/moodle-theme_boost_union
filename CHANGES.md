@@ -6,6 +6,8 @@ Changes
 
 ### Unreleased
 
+* 2026-12-05 - Upstream change: Adopt changes from MDL-90119 to stop the arrow keys from sliding through all submenus of the user menu and of the smart menus in the main navigation and the menu bar, as their carousels still used Bootstrap 4 data attributes which are ignored by Bootstrap 5, resolves #1440.
+               Please note: On Moodle 5.2, only the data attributes are adopted. In the user menu, the arrow keys open and close the submenus as provided by Moodle core 5.2.6 and newer, but they do not open the third level of the smart menus, and the focus gets lost when returning from the third level to the main level of the user menu. In the main navigation and the menu bar, the third level of the smart menus is still opened with Enter only. The full keyboard navigation through all levels of the smart menus is available in Boost Union for Moodle 5.3.
 * 2026-12-02 - Bugfix: The title and aria-label of the icon of a smart menu item showed the placeholders of the item title unreplaced, resolves #1463.
 * 2026-12-02 - Bugfix: The activity icon in the course index did not get any color for activities which were completed with a passing grade if the completion indication was configured to be shown as icon color.
 * 2026-12-02 - Bugfix: The activity icon in the course index kept the color of its previous completion state until the next page load if the completion indication was configured to be shown as icon color and an activity was set back to incomplete.
