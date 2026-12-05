@@ -4,7 +4,7 @@ moodle-theme_boost_union
 Changes
 -------
 
-### Unreleased
+### v5.1-r31
 
 * 2026-12-02 - Bugfix: The title and aria-label of the icon of a smart menu item showed the placeholders of the item title unreplaced, resolves #1463.
 * 2026-12-02 - Bugfix: The activity icon in the course index did not get any color for activities which were completed with a passing grade if the completion indication was configured to be shown as icon color.
