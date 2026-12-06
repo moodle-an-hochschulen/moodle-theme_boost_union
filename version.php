@@ -27,7 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 $plugin->component = 'theme_boost_union';
 $plugin->version = 2025100659;
 $plugin->release = 'v5.1-r31';
-$plugin->requires = 2025100601;
+$plugin->requires = 2025100607;
 $plugin->supported = [501, 501];
 $plugin->maturity = MATURITY_STABLE;
 $plugin->dependencies = ['theme_boost' => 2025100600];

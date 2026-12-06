@@ -4,6 +4,11 @@ moodle-theme_boost_union
 Changes
 -------
 
+### Unreleased
+
+* 2026-12-06 - Bugfix: Raise the required Moodle core version, as the 'locked' language string which is used for the lock icon in the course index since the adoption of MDL-88948 in #1405 does not exist in older Moodle core releases and the icon got '[[locked]]' as alternative text there, resolves #1517.\
+               Please note: This change raises the required Moodle core version to 5.1.7
+
 ### v5.1-r31
 
 * 2026-12-02 - Bugfix: The title and aria-label of the icon of a smart menu item showed the placeholders of the item title unreplaced, resolves #1463.
