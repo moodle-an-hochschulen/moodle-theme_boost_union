@@ -357,6 +357,56 @@ class smartmenu_helper {
         return $cache;
     }
 
+    /**
+     * Get the build of a menu or menu item for the given language from the cache.
+     *
+     * The cache entry of a menu or menu item is stored per user, but its content depends on the current language as well
+     * (because of the 'Visibility by language' restriction, the multi-language filters and the language strings).
+     * And one and the same user can use different languages at the same time. This especially applies to all users who are
+     * not logged in and to all guests, as they share one and the same user ID while each of them can pick an own language
+     * in their own browser session.
+     * Thus, each cache entry holds a separate build for each language and a build is only ever handed out
+     * for the language which it was built with.
+     *
+     * @param cache $cache The cache object (the smart menus or the smart menu items cache).
+     * @param string $cachekey The cache key of the menu or menu item for the particular user.
+     * @param string $lang The language to get the build for.
+     * @return mixed The cached build or false if there is no cached build for this language.
+     */
+    public static function get_cached_build($cache, string $cachekey, string $lang) {
+        $builds = $cache->get($cachekey);
+
+        // If there isn't a build for this language (or if the cache entry does not hold builds per language at all).
+        if (!is_array($builds) || !isset($builds[$lang])) {
+            return false;
+        }
+
+        return $builds[$lang];
+    }
+
+    /**
+     * Store the build of a menu or menu item for the given language in the cache.
+     *
+     * The builds for all other languages which are stored in the same cache entry remain untouched.
+     * Please see the comment of get_cached_build() for the reason why the builds are stored per language.
+     *
+     * @param cache $cache The cache object (the smart menus or the smart menu items cache).
+     * @param string $cachekey The cache key of the menu or menu item for the particular user.
+     * @param string $lang The language which the build was built with.
+     * @param mixed $build The build to store.
+     * @return void
+     */
+    public static function set_cached_build($cache, string $cachekey, string $lang, $build) {
+        // Get the existing builds from the cache right before adding the new build to keep the builds for the other
+        // languages which might have been stored by parallel requests in the meantime.
+        $builds = $cache->get($cachekey);
+        if (!is_array($builds)) {
+            $builds = [];
+        }
+
+        $builds[$lang] = $build;
+        $cache->set($cachekey, $builds);
+    }
 
     /**
      * Purge the cache for menu and menu items when the cohort is deleted.

@@ -489,12 +489,18 @@ class smartmenu {
         // Make cachekey using combine the menu and current user.
         $cachekey = "{$this->menu->id}_u_{$USER->id}";
 
+        // Get the current language.
+        // The menu is cached per user and language as its visibility and its content depend on the language
+        // and as one and the same user (especially the not-logged-in user and the guest user) can use
+        // several languages at the same time.
+        $lang = current_language();
+
         // Purge the cached menus data if the menu date restrictions are reached or passed.
         smartmenu_helper::purge_cache_date_reached($this->cache, $this->menu, 'menulastcheckdate');
 
         // Get the menu and its menu items from cache.
         $menuitems = [];
-        $nodes = $this->cache->get($cachekey);
+        $nodes = smartmenu_helper::get_cached_build($this->cache, $cachekey, $lang);
         if (!empty($nodes)) {
             // List of menu items added to this menu.
             $menuitems = $nodes->menuitems ?? [];
@@ -631,7 +637,7 @@ class smartmenu {
             // Remove the children data from cache before store.
             unset($nodescache->children);
             $nodescache->menuitems = $menuitems;
-            $this->cache->set($cachekey, $nodescache);
+            smartmenu_helper::set_cached_build($this->cache, $cachekey, $lang, $nodescache);
         }
 
         // If the current menu doesn't contain any nodes, hide the menu from users.
