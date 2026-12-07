@@ -1570,7 +1570,14 @@ class smartmenu_item {
         smartmenu_helper::purge_cache_date_reached($this->cache, $this->item, 'itemlastcheckdate');
 
         $cachekey = "{$this->item->id}_u_{$USER->id}";
-        if ($result = $this->cache->get($cachekey)) {
+
+        // Get the current language.
+        // The menu item is cached per user and language as its visibility and its content depend on the language
+        // and as one and the same user (especially the not-logged-in user and the guest user) can use
+        // several languages at the same time.
+        $lang = current_language();
+
+        if ($result = smartmenu_helper::get_cached_build($this->cache, $cachekey, $lang)) {
             return $result;
         }
 
@@ -1685,7 +1692,7 @@ class smartmenu_item {
 
         // If cachable save the items cache.
         if ($cacheable) {
-            $this->cache->set($cachekey, $result);
+            smartmenu_helper::set_cached_build($this->cache, $cachekey, $lang, $result);
         }
 
         return $result;

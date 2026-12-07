@@ -4,6 +4,10 @@ moodle-theme_boost_union
 Changes
 -------
 
+### Unreleased
+
+* 2026-12-07 - Bugfix: Cache the smart menus and smart menu items per language, as users who are not logged in and guests (who share one and the same user ID) were shown the menus and menu items which had been built for the language of another visitor in the meantime, regardless of the 'Visibility by language' restriction and of multi-language tags in the titles, resolves #1519.
+
 ### v5.3-r5
 
 * 2026-12-04 - Upstream change: Adopt changes from MDL-90119 to stop the arrow keys from sliding through all submenus of the user menu, as the user menu carousel still used Bootstrap 4 data attributes which are ignored by Bootstrap 5. The arrow keys open a submenu and return to the parent menu now, on all levels of the smart menus in the user menu and on the third level of the smart menus in the main navigation and the menu bar, and the focus returns to the link which opened the submenu, resolves #1440.
