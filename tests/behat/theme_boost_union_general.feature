@@ -185,3 +185,13 @@ Feature: Configuring the theme_boost_union plugin as admin
     And I should not see "Possible Dark mode support" in the "#admin-navbarcolor .theme-boost-union-settingdarkmodenotification" "css_element"
     And I should see "In the dark color mode of Moodle core, the navbar is always shown dark, regardless of this setting." in the "#admin-navbarcolor .theme-boost-union-settingdarkmodenotification" "css_element"
     And ".action-darkmode" "css_element" should not exist in the "#admin-navbarcolor .theme-boost-union-settingdarkmodenotification" "css_element"
+
+  @javascript
+  Scenario: Pages with the maintenance layout get the end-of-body JavaScript (so that colour pickers work on the "New settings" page)
+    Given the Boost Union setting "brandcolor" is unset
+    When I log in as "admin"
+    And I visit "/admin/upgradesettings.php"
+    Then "body.pagelayout-maintenance" "css_element" should exist
+    And I should see "Primary brand color"
+    # The colour picker image is only added by JavaScript which is initialized at the end of the body.
+    And "#admin-brandcolor .admin_colourpicker img.colourdialogue" "css_element" should exist
