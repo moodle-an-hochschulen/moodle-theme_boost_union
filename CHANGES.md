@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-08 - Bugfix: Pages with the maintenance layout (e.g. the "New settings" page during an upgrade) missed the end-of-body JavaScript, so colour pickers kept spinning there, resolves #1521.
 * 2026-12-06 - Bugfix: Raise the required Moodle core version, as the 'locked' language string which is used for the lock icon in the course index since the adoption of MDL-88948 in #1405 does not exist in older Moodle core releases and the icon got '[[locked]]' as alternative text there, resolves #1517.\
                Please note: This change raises Boost Union's required Moodle core version to 4.5.14.
 * 2026-12-05 - Cleanup: Remove leftovers from backports of features which do not exist on Moodle 4.5: an unused import of the non-existing coursesettings class, the unused 'bycapability' language string and a code comment describing the Moodle 5.0 implementation of the activity purpose colors. Additionally, use the same alert class for the intro notifications on the SCSS snippets and recommendations pages as on the other settings pages, resolves #1516.

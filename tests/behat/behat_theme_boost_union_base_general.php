@@ -525,6 +525,19 @@ class behat_theme_boost_union_base_general extends behat_base {
     }
 
     /**
+     * Unsets a Boost Union setting.
+     *
+     * This removes the setting from the database completely which makes Moodle treat it as a new setting
+     * which has to be confirmed by the admin on the "New settings" page (as it would happen after a plugin upgrade).
+     *
+     * @Given the Boost Union setting :name is unset
+     * @param string $name The name of the setting (without the theme_boost_union/ prefix).
+     */
+    public function boost_union_setting_is_unset($name) {
+        unset_config($name, 'theme_boost_union');
+    }
+
+    /**
      * Open the login page.
      *
      * @Given /^I am on login page$/

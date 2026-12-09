@@ -166,3 +166,13 @@ Feature: Configuring the theme_boost_union plugin as admin
     When I click on ".action-flavours" "css_element" in the "#admin-logo .theme-boost-union-settingoverridenotification" "css_element"
     Then "body#page-admin-theme-boost_union-flavours-overview" "css_element" should exist
     And I should see "Flavours" in the ".admin_settingspage_tabs_with_tertiary .dropdown-toggle" "css_element"
+
+  @javascript
+  Scenario: Pages with the maintenance layout get the end-of-body JavaScript (so that colour pickers work on the "New settings" page)
+    Given the Boost Union setting "brandcolor" is unset
+    When I log in as "admin"
+    And I visit "/admin/upgradesettings.php"
+    Then "body.pagelayout-maintenance" "css_element" should exist
+    And I should see "Primary brand color"
+    # The colour picker image is only added by JavaScript which is initialized at the end of the body.
+    And "#admin-brandcolor .admin_colourpicker img.colourdialogue" "css_element" should exist
