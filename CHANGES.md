@@ -4,6 +4,10 @@ moodle-theme_boost_union
 Changes
 -------
 
+### Unreleased
+
+* 2026-12-08 - Bugfix: Pages with the maintenance layout (e.g. the "New settings" page during an upgrade) missed the end-of-body JavaScript, so colour pickers kept spinning there, resolves #1521.
+
 ### v5.0-r41
 
 * 2026-12-02 - Bugfix: The title and aria-label of the icon of a smart menu item showed the placeholders of the item title unreplaced, resolves #1463.
