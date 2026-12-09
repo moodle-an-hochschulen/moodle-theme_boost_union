@@ -4,6 +4,10 @@ moodle-theme_boost_union
 Changes
 -------
 
+### Unreleased
+
+* 2026-12-08 - Bugfix: Pages with the maintenance layout (e.g. the "New settings" page during an upgrade) missed the end-of-body JavaScript, so colour pickers kept spinning there, resolves #1521.
+
 ### v5.3-r5
 
 * 2026-12-04 - Upstream change: Adopt changes from MDL-90119 to stop the arrow keys from sliding through all submenus of the user menu, as the user menu carousel still used Bootstrap 4 data attributes which are ignored by Bootstrap 5. The arrow keys open a submenu and return to the parent menu now, on all levels of the smart menus in the user menu and on the third level of the smart menus in the main navigation and the menu bar, and the focus returns to the link which opened the submenu, resolves #1440.
