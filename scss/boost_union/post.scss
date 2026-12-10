@@ -623,9 +623,11 @@ body.theme_boost_union-loginarrangement-legacy .login-container.login-container-
         @extend .small;
     }
 
-    /* The sticky category heading. */
+    /* The sticky category heading.
+       It sticks directly below the navbar which is moved down by the smart menu menu bar as soon as the menu bar
+       is shown (see $bu-smartmenu-menubar-offset in pre.scss). */
     .theme_boost_union-stickycategory {
-        top: $navbar-height;
+        top: calc(#{$navbar-height} + #{$bu-smartmenu-menubar-offset});
 
         /* Make sure that the sticky category header does not cover the more menu. */
         z-index: 999;
@@ -1189,9 +1191,10 @@ body.hascourseindexcmicons {
 
     .popover-region-content-container {
         /* Make sure that the popover is only as high an necessary.
-           (Full browser height minus navbar height minus popover header height minus some space at the bottom. */
+           (Full browser height minus navbar height minus smart menu menu bar height (if the menu bar is shown) minus
+           popover header height minus some space at the bottom. */
         height: auto;
-        max-height: calc(100vh - #{$navbar-height} - 35px - 1em);
+        max-height: calc(100vh - #{$navbar-height} - #{$bu-smartmenu-menubar-offset} - 35px - 1em);
 
         /* Improve the course list items. */
         .dropdown-item {
@@ -2445,17 +2448,9 @@ body.theme_boost-union-footerbuttonnone.jsenabled {
                 border-bottom: 0;
                 background-color: #f8f9fa;
                 z-index: 1031;
-                /* The position of the message drawer has been adjusted slightly top to accommodate the top header. */
-                ~ [data-region=right-hand-drawer].drawer {
-                    top: calc(#{$navbar-height} + #{$bu-smartmenu-menubar-height});
-                }
-                /* The position of the side drawer has been adjusted slightly below to accommodate the top header. */
-                ~ .drawer.drawer-left {
-                    top: calc(#{$navbar-height} + #{$bu-smartmenu-menubar-height} + 1px);
-                }
-                ~ .drawer.drawer-right {
-                    top: calc(#{$navbar-height} + #{$bu-smartmenu-menubar-height} + 1px);
-                }
+                /* The navbar, the page, the drawers and all other elements which are positioned relative to the
+                   navbar are moved down by the menu bar height in the 'Page layout with menu bar and bottom bar
+                   shown' section below. */
                 .moremenu {
                     height: $bu-smartmenu-menubar-height;
 
@@ -2505,11 +2500,6 @@ body.theme_boost-union-footerbuttonnone.jsenabled {
                     }
                 }
                 + .navbar {
-                    /* Margin top has been added to the Header block to ensure that it does not conflict with the top
-                       header. */
-                    &.fixed-top {
-                        margin-top: $bu-smartmenu-menubar-height;
-                    }
                     /* The position of the card dropdown block has been set to static,
                     so it will always appear under the card menu link. */
                     .moremenu .dropdown.card-dropdown {
@@ -2523,21 +2513,16 @@ body.theme_boost-union-footerbuttonnone.jsenabled {
                     }
                 }
             }
-            /* The width is added to show the navigation drawer in full page and
-                position of the navigation drawer has been adjusted to open the drawer from below. */
+            /* The width is added to show the navigation drawer in full page.
+               The drawer is placed between the navbar and the bottom bar in the 'Page layout with menu bar and
+               bottom bar shown' section below. */
             ~ .drawer-bottom.drawer {
                 width: 100%;
-                top: 0;
-                padding-bottom: calc(#{$bu-smartmenu-bottombar-height} + 1px);
                 visibility: hidden;
                 /* Visible on show when the drawer toggle "More" link is clicked */
                 &.show {
                     visibility: visible;
                 }
-            }
-            /* The position of the main page has been adjusted slightly below to accommodate the top header. */
-            ~ #page.drawers {
-                margin-top: calc(#{$navbar-height} + #{$bu-smartmenu-menubar-height});
             }
             .moremenu .more-nav li.card-dropdown {
                 /* The position of the card dropdown block has been set to static,
@@ -3281,48 +3266,304 @@ body.theme_boost-union-footerbuttonnone.jsenabled {
     }
 }
 
-@include media-breakpoint-up(lg) {
-    .theme-boost-union-smartmenu .navbar.fixed-top.boost-union-menubar.d-lg-none {
-        /* Margin top has been added to the Header block to ensure that it does not conflict with the top header. */
-        + .navbar.fixed-top {
-            margin-top: 0;
-        }
-        ~ #page.drawers {
-            /* The position has been adjusted to prevent the message drawer from being hidden behind the primary header. */
-            margin-top: $bu-smartmenu-menubar-height;
-        }
-    }
-}
+/*---------------------------------------
+ * Page layout with menu bar and bottom bar shown
+ --------------------------------------*/
 
-@include media-breakpoint-only(md) {
-    .theme-boost-union-smartmenu .navbar.fixed-top.boost-union-menubar.d-md-none {
-        /* Margin top has been added to the Header block to ensure that it does not conflict with the top header. */
-        + .navbar.fixed-top {
-            margin-top: 0;
-        }
-        ~ #page.drawers {
-            /* The position has been adjusted to prevent the message drawer from being hidden behind the primary header. */
-            margin-top: $bu-smartmenu-menubar-height;
-        }
-    }
-}
+/* The effective height of the menu bar as a CSS variable. It is used to move the navbar, the page and the drawers
+   down as soon as the menu bar is shown. It is zero if there is no menu bar on the page or if the menu bar is hidden
+   on the current device (the menu bar carries the classes d-lg-none, d-md-none or d-none in this case).
+   The effective height of the bottom bar is provided as a CSS variable as well. It is used to keep the drawers above
+   the bottom bar. It is zero if there is no bottom bar on the page or on screens where the bottom bar is not shown
+   (the bottom bar is shown on small screens only, it carries the class d-md-none). */
+/* The zero values need a unit as the variables are used within calc() expressions, hence the stylelint exceptions. */
+.theme-boost-union-smartmenu {
+    --bu-smartmenu-menubar-height: 0px; /* stylelint-disable-line length-zero-no-unit */
+    --bu-smartmenu-bottombar-height: 0px; /* stylelint-disable-line length-zero-no-unit */
 
-/* The nav drawer position to the top in the responsive alignment */
-@include media-breakpoint-down(lg) {
-    .navbar.fixed-top.boost-union-menubar ~ .drawer {
-        /* The position has been adjusted to prevent the message drawer from being hidden behind the primary header. */
-        top: calc(#{$navbar-height} + #{$bu-smartmenu-menubar-height});
-        &.drawer-right {
-            top: 0;
+    &:has(.navbar.boost-union-menubar) {
+        --bu-smartmenu-menubar-height: #{$bu-smartmenu-menubar-height};
+    }
+
+    /* The menu bar can be hidden on desktops, tablets and mobiles separately: It is hidden on a device if all of its
+       menu items are hidden on this device. classes/output/navigation/primary.php expresses this with one Bootstrap
+       display utility class per breakpoint (d-lg-none or d-lg-flex, d-md-none or d-md-flex, d-none or d-flex). As
+       these utility classes are mobile-first and override each other at their breakpoints, each breakpoint has to
+       be checked for its own class here. */
+    @include media-breakpoint-up(lg) {
+        &:has(.navbar.boost-union-menubar.d-lg-none) {
+            --bu-smartmenu-menubar-height: 0px; /* stylelint-disable-line length-zero-no-unit */
         }
     }
-}
-
-/* The nav drawer position to the top in the responsive alignment */
-@include media-breakpoint-up(md) {
-    .navbar.fixed-top.boost-union-menubar ~ #page.drawers .drawer-toggles .drawer-toggler {
-        top: calc(#{$navbar-height} + #{$bu-smartmenu-menubar-height} + 10px);
+    @include media-breakpoint-only(md) {
+        &:has(.navbar.boost-union-menubar.d-md-none) {
+            --bu-smartmenu-menubar-height: 0px; /* stylelint-disable-line length-zero-no-unit */
+        }
     }
+    @include media-breakpoint-down(md) {
+        &:has(.navbar.boost-union-menubar.d-none) {
+            --bu-smartmenu-menubar-height: 0px; /* stylelint-disable-line length-zero-no-unit */
+        }
+        &:has(.navbar.boost-union-bottom-menu) {
+            --bu-smartmenu-bottombar-height: #{$bu-smartmenu-bottombar-height};
+        }
+    }
+
+    /* On very small screens (up to 576px wide and up to 320px high, which is mainly reached with heavy browser zoom),
+       Moodle core does not show the navbar with a fixed position anymore, but lets it scroll with the page
+       (see .navbar.fixed-top in theme/boost/scss/moodle/core.scss).
+       As this rule matches the menu bar as well, the menu bar is placed in the page flow above the navbar there and
+       does not cover anything. Thus, nothing has to be moved down by the menu bar height on these screens.
+       This media query has to be kept in sync with Moodle core.
+       Please note: On these screens, Moodle core leaves a gap of the navbar height between the navbar and the page.
+       This gap is a Moodle core bug (see MDL-90888) and is not caused or changed by this rule. */
+    @media (max-width: map-get($grid-breakpoints, "sm")) and (max-height: 320px) {
+        &:has(.navbar.boost-union-menubar) {
+            --bu-smartmenu-menubar-height: 0px; /* stylelint-disable-line length-zero-no-unit */
+        }
+    }
+
+    /* The navbar is moved down by the menu bar height. */
+    .navbar.fixed-top:not(.boost-union-menubar) {
+        margin-top: var(--bu-smartmenu-menubar-height);
+    }
+
+    /* The page is moved down by the navbar height (like Moodle core does it) and the menu bar height.
+       This covers the layouts with drawers as well as the layouts without drawers (see #page and #page.drawers in
+       theme/boost/scss/moodle/navbar.scss and layout.scss). */
+    #page,
+    #page.drawers {
+        margin-top: calc(#{$navbar-height} + var(--bu-smartmenu-menubar-height));
+    }
+
+    /* The drawer toggle buttons are moved down by the menu bar height (mirroring the toggler rules in
+       theme/boost/scss/moodle/layout.scss). On small screens, Moodle core places the toggle buttons at the bottom of
+       the viewport which is not affected by the menu bar. */
+    @include media-breakpoint-up(md) {
+        .drawer-toggles .drawer-toggler {
+            top: calc(#{$navbar-height} + var(--bu-smartmenu-menubar-height) + 1rem);
+        }
+    }
+
+    /* On medium and large screens, Moodle core shows the message drawer below the navbar with the remaining viewport
+       height (see [data-region=right-hand-drawer] in theme/boost/scss/moodle/drawer.scss). It is moved down by the
+       menu bar height and shortened accordingly, as its bottom part (i.e. the message input field) would be moved out
+       of the viewport otherwise.
+       On small screens, Moodle core shows the message drawer above the navbar with the full viewport height. There,
+       it covers the menu bar as well and does not need to be changed. */
+    @include media-breakpoint-up(md) {
+        [data-region=right-hand-drawer].drawer {
+            top: calc(#{$navbar-height} + var(--bu-smartmenu-menubar-height));
+            height: calc(100% - #{$navbar-height} - var(--bu-smartmenu-menubar-height));
+        }
+    }
+
+    /* On large screens, Moodle core shows the left and right drawers below the navbar with the remaining viewport
+       height (see theme/boost/scss/moodle/layout.scss). They are moved down by the menu bar height and shortened
+       accordingly, as their bottom part (i.e. the last items of the course index) would be moved out of the viewport
+       otherwise.
+       On medium and small screens, Moodle core shows the left and right drawers above the navbar with the full
+       viewport height (see the drawer mixin in theme/boost/scss/moodle/drawer.scss). There, they cover the menu bar
+       as well and do not need to be changed. */
+    @include media-breakpoint-up(lg) {
+        .drawer.drawer-left,
+        .drawer.drawer-right {
+            top: calc(#{$navbar-height} + var(--bu-smartmenu-menubar-height));
+            height: calc(100vh - #{$navbar-height} - var(--bu-smartmenu-menubar-height));
+        }
+    }
+
+    /* If the bottom bar is shown (which only happens on small screens), the navbar, the menu bar and the bottom bar
+       are shown above the drawers on purpose (see the z-index rules for .smartmenu-bottom-navigation below) to keep
+       the navigation in the bottom bar reachable all the time. Thus, the drawers must not use the full viewport
+       height like in Moodle core there, as their header (with the close button) would be covered by the navbar and
+       their last items would be covered by the bottom bar otherwise. They are placed between the navbar (and the
+       menu bar) and the bottom bar instead. This applies to the left and right drawers (including the navigation
+       drawer which is opened by the "More" link in the bottom bar) and to the message drawer.
+       (Navbar height plus 1px navbar border). */
+    @include media-breakpoint-down(md) {
+        &:has(.navbar.boost-union-bottom-menu) {
+            .drawer.drawer-left,
+            .drawer.drawer-right,
+            .drawer.drawer-bottom,
+            [data-region=right-hand-drawer].drawer {
+                top: calc(#{$navbar-height} + 1px + var(--bu-smartmenu-menubar-height));
+                /* The calc() expression must not be split over multiple lines, hence the stylelint exception. */
+                /* stylelint-disable-next-line max-line-length */
+                height: calc(100vh - #{$navbar-height} - 1px - var(--bu-smartmenu-menubar-height) - var(--bu-smartmenu-bottombar-height));
+            }
+        }
+    }
+
+    /* Moodle core lets several elements stick directly below the navbar while the page is scrolled and computes their
+       position from the navbar height only. As the navbar is moved down by the menu bar height, these elements have to
+       be moved down as well, otherwise they would stick behind the navbar and would be covered by it.
+       These rules have to be kept in sync with Moodle core, see UPGRADE.md. */
+
+    /* The heading row of the grader report (see theme/boost/scss/moodle/grade.scss).
+       Behat sites are excluded as Moodle core does not show this row sticky in Behat runs and resets its top position
+       there (see body.behat-site in theme/boost/scss/moodle/debug.scss) which must not be overridden. */
+    &.path-grade-report-grader:not(.behat-site) .gradeparent tr.heading {
+        top: calc(#{$navbar-height} + var(--bu-smartmenu-menubar-height));
+    }
+    /* The heading row of the assignment grading table (see theme/boost/scss/moodle/modules.scss). */
+    &.path-mod-assign .gradingtable thead tr {
+        top: calc(#{$navbar-height} + var(--bu-smartmenu-menubar-height));
+    }
+    /* The quiz timer (see theme/boost/scss/moodle/modules.scss). */
+    #quiz-timer-wrapper {
+        top: calc(#{$navbar-height} + 5px + var(--bu-smartmenu-menubar-height));
+    }
+    /* The chapter navigation of the book (see mod/book/styles.css which uses a fixed value of 80px, i.e. 20px below
+       the navbar). On small screens, Moodle core places this navigation relative to the bottom of the viewport
+       instead, which must not be overridden. */
+    @media (min-width: 769px) {
+        &.path-mod-book #mod_book-chaptersnavigation {
+            top: calc(#{$navbar-height} + 20px + var(--bu-smartmenu-menubar-height));
+        }
+    }
+
+    /* Moodle core keeps some space above an element which the browser scrolls to (i.e. the target of an anchor link or
+       a focused element), so that the element is not covered by the navbar (see theme/boost/scss/moodle/drawer.scss).
+       This space has to be enlarged by the menu bar height. */
+    :target,
+    :focus {
+        scroll-margin-top: calc(#{$navbar-height} + 10px + var(--bu-smartmenu-menubar-height));
+    }
+
+    /* Moodle core limits the height of the dropdowns within the navbar (i.e. the user menu) to the viewport height
+       minus the navbar height (see theme/boost/scss/moodle/undo.scss). As the navbar is moved down by the menu bar
+       height, the height limit is reduced by the menu bar height, as the last items of a long dropdown would be
+       moved out of the viewport otherwise. It is reduced by the bottom bar height as well, as the last items would
+       be covered by the bottom bar otherwise. */
+    .navbar.fixed-top:not(.boost-union-menubar) .dropdown .dropdown-menu {
+        /* The calc() expression must not be split over multiple lines, hence the stylelint exception. */
+        /* stylelint-disable-next-line max-line-length */
+        max-height: calc(100vh - #{$navbar-height} - var(--bu-smartmenu-menubar-height) - var(--bu-smartmenu-bottombar-height));
+    }
+
+    /* Moodle core shows the popovers in the navbar (i.e. the notification popover) directly below the navbar and limits
+       their height to 80% of the viewport height (see theme/boost/scss/moodle/popover-region.scss). On screens with a
+       low height (i.e. mobile devices in landscape mode), this is just enough to keep the popover within the viewport.
+       Thus, the height limit is reduced by the menu bar height.
+       On very small screens, Moodle core shows the popovers with a fixed position at the top of the viewport, covering
+       the lower part of the navbar and reaching down to the bottom of the viewport. There, the popovers are moved
+       down by the menu bar height instead and end above the bottom bar. */
+    @media (min-width: 481px) {
+        .navbar .popover-region .popover-region-container {
+            max-height: calc(80vh - var(--bu-smartmenu-menubar-height));
+        }
+    }
+    @media (max-width: 480px) {
+        .navbar .popover-region .popover-region-container {
+            top: calc(46px + var(--bu-smartmenu-menubar-height));
+            bottom: var(--bu-smartmenu-bottombar-height);
+        }
+    }
+    /* If the bottom bar is shown (which only happens on small screens), the popovers have to end above the bottom bar
+       as well, as their footer would be covered by the bottom bar otherwise. The height limit of 80% of the viewport
+       height from above is only too high for this on screens with a low height, i.e. as soon as the remaining 20% of
+       the viewport height are less than the navbar height plus the bottom bar height. Thus, the height limit is
+       only replaced on these screens. */
+    @include media-breakpoint-down(md) {
+        @media (min-width: 481px) and (max-height: #{($navbar-height + $bu-smartmenu-bottombar-height) * 5}) {
+            &:has(.navbar.boost-union-bottom-menu) .navbar .popover-region .popover-region-container {
+                /* The calc() expression must not be split over multiple lines, hence the stylelint exception. */
+                /* stylelint-disable-next-line max-line-length */
+                max-height: calc(100vh - #{$navbar-height} - var(--bu-smartmenu-menubar-height) - var(--bu-smartmenu-bottombar-height));
+            }
+        }
+    }
+
+    /* Moodle core moves a PHP debugging message which is output before the page itself (and which is thus placed
+       directly at the top of the body) down by the navbar height to keep it readable (see
+       theme/boost/scss/moodle/debug.scss). It is moved down by the menu bar height as well. Further debugging messages
+       directly below the first one keep their small top margin from Moodle core as its rule is more specific. */
+    > .debuggingmessage {
+        margin-top: calc(#{$navbar-height} + var(--bu-smartmenu-menubar-height));
+    }
+
+    /* Moodle core shows a hint within the overlay which covers a page element while a file is dragged onto it (i.e.
+       'Drop files here' on a course section) and keeps this hint visible below the navbar while the page is scrolled.
+       The position of the hint is computed with JavaScript from the height of the first fixed navbar in the DOM (see
+       lib/amd/src/local/reactive/overlay.js). With the menu bar in the DOM, this is the menu bar instead of the navbar,
+       regardless if the menu bar is shown or hidden on the current device, so the hint would be placed behind the
+       navbar. Thus, the browser is told to keep the hint below the navbar and the menu bar on its own and the
+       position which was computed by Moodle core is ignored. If the remaining part of the element is too small
+       for the hint, the hint stays at the bottom of the element just like in Moodle core.
+       (Navbar height plus 1px navbar border plus 2px overlay border, see .overlay-preview in
+       theme/boost/scss/moodle/core.scss).
+       This has to use !important as Moodle core sets the position as inline style. */
+    /* stylelint-disable declaration-no-important */
+    &:has(.navbar.boost-union-menubar) .overlay-preview .overlay-preview-wrapper {
+        position: sticky !important;
+        top: calc(#{$navbar-height} + 3px + var(--bu-smartmenu-menubar-height)) !important;
+        bottom: auto !important;
+    }
+    /* stylelint-enable declaration-no-important */
+
+    /* Moodle core shows the skip links (i.e. 'Skip to main content') at the top of the viewport above the navbar as
+       soon as they are focused (see .visually-hidden-focusable in theme/boost/scss/moodle/core.scss). Their z-index
+       is just one step above the navbar, which is the same z-index as the menu bar has. As the menu bar comes later
+       in the DOM, it would cover the focused skip links. Thus, they are raised above the menu bar. */
+    &:has(.navbar.boost-union-menubar) .visually-hidden-focusable {
+        &:active,
+        &:focus {
+            z-index: 1032;
+        }
+    }
+
+    /* Moodle core shows the sticky footer (i.e. the footer with the pagination in the assignment grading table) at the
+       bottom of the viewport (see theme/boost/scss/moodle/sticky-footer.scss). It is moved up by the bottom bar height
+       to keep it from being covered by the bottom bar. */
+    &.hasstickyfooter .stickyfooter {
+        bottom: var(--bu-smartmenu-bottombar-height);
+    }
+
+    /* With the sticky footer being shown above the bottom bar, the elements which Moodle core and Boost Union show
+       above the sticky footer on small screens have to be moved up as well: The drawer toggles (see
+       theme/boost/scss/moodle/layout.scss) are moved up by the bottom bar height. The footer button, the communication
+       button and the Boost Union footer buttons are already placed above the bottom bar (see the rules for
+       body.theme-boost-union-bottombar below) and are moved up by the sticky footer height in addition. */
+    @include media-breakpoint-down(md) {
+        &.hasstickyfooter:has(.navbar.boost-union-bottom-menu) {
+            .drawer-toggles {
+                .drawer-left-toggle,
+                .drawer-right-toggle {
+                    top: calc(99vh - (#{$navbar-height} * 2.5) - var(--bu-smartmenu-bottombar-height));
+                }
+            }
+            .btn-footer-popover,
+            .btn-footer-communication,
+            #boost-union-footer-buttons {
+                margin-bottom: $stickyfooter-height;
+            }
+        }
+    }
+
+    /* As soon as the bottom bar is shown, the navbar and the menu bar get a higher z-index on small screens (see the
+       z-index rules for .smartmenu-bottom-navigation below). Thus, the elements of Moodle core which have to be shown
+       above the navbar have to be raised there as well:
+       The focused skip links (see above) and the fullscreen layout (i.e. the grading interface of the forum, see
+       .layout.fullscreen in theme/boost/scss/moodle/layout.scss) which would be covered by the menu bar otherwise. */
+    @include media-breakpoint-down(md) {
+        &:has(.navbar.fixed-top.smartmenu-bottom-navigation) {
+            .visually-hidden-focusable {
+                &:active,
+                &:focus {
+                    z-index: 1053;
+                }
+            }
+            .layout.fullscreen {
+                z-index: 1053;
+            }
+        }
+    }
+
+    /* Please note: The --navbar-height CSS variable of Moodle core is not changed on purpose, as plugins may already
+       add the --bu-smartmenu-menubar-height variable to it on their own. Moodle core itself uses it for the dialogs of
+       the TinyMCE editor only (see lib/editor/tiny/styles.css). These dialogs do not need to be moved down as TinyMCE
+       shows them above the navbar and the menu bar. */
 }
 
 @include media-breakpoint-down(md) {
@@ -3339,16 +3580,10 @@ body.theme_boost-union-footerbuttonnone.jsenabled {
             ~ .drawer.drawer-right {
                 z-index: 1052;
             }
-            /* When the menu in the footer bottom is clicked, its navigation drawer
-            position appears below the header. */
-            ~ .drawer-bottom.drawer {
-                top: calc(#{$bu-smartmenu-bottombar-height} + 1px);
-            }
         }
-        /* When the menu in the footer bottom is clicked, its navigation drawer
-            position appears below the header when the header menubar is disabled. */
+        /* When the menu in the footer bottom is clicked, its navigation drawer appears between the navbar and the
+           bottom bar (see the 'Page layout with menu bar and bottom bar shown' section above). */
         ~ .drawer-bottom.drawer {
-            top: 61px;
             /* The nav drawer header(close button) is hidden is responsive */
             .drawerheader {
                 display: none;
@@ -3360,31 +3595,22 @@ body.theme_boost-union-footerbuttonnone.jsenabled {
                 padding: 15px;
             }
         }
-        /* When the menu in the left adn right drawer toggle button is clicked, its navigation drawer
-            position appears below the header when the header menubar is disabled. */
+        /* The width of the left and right drawers.
+           Their vertical position is not changed here: Like in Moodle core, they are shown above the navbar with the
+           full viewport height, unless the bottom bar is shown (see the 'Page layout with menu bar and bottom bar
+           shown' section above). */
         ~ #theme_boost-drawers-primary,
         ~ #theme_boost-drawers-courseindex,
         ~ .drawer.drawer-left,
         ~ .drawer.drawer-right {
             max-width: 315px;
             padding-bottom: 0;
-            top: 0;
         }
     }
     /* The card menu of the drodown item margin right is removed when the card dropdown menu is inside the "More" menu */
     .theme-boost-union-smartmenu .navbar {
         .moremenu .dropdown.card-dropdown .dropdown-menu .card-block-wrapper .card-block {
             margin-right: 0;
-        }
-        &.fixed-top.boost-union-menubar.d-none {
-            /* Margin top has been added to the Header block to ensure that it does not conflict with the top header. */
-            + .navbar.fixed-top {
-                margin-top: 0;
-            }
-            ~ #page.drawers {
-                /* The position has been adjusted to prevent the message drawer from being hidden behind the primary header. */
-                margin-top: $bu-smartmenu-menubar-height;
-            }
         }
     }
 }

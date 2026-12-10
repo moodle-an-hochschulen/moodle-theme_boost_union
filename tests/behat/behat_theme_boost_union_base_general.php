@@ -763,4 +763,135 @@ class behat_theme_boost_union_base_general extends behat_base {
             );
         }
     }
+
+    /**
+     * Checks if the top edge of the given DOM element has the given distance to the top edge of the viewport.
+     * The DOM element has to be visible. As elements like the drawers are moved into place with a transition,
+     * the check is repeated for a short time until it passes.
+     *
+     * @Then DOM element :arg1 should be placed :arg2 pixels below the top edge of the viewport
+     * @param string $selector
+     * @param string $distance
+     * @throws ExpectationException
+     */
+    public function dom_element_should_be_placed_below_viewport_top($selector, $distance) {
+        $script = "
+            return (function() {
+                const el = document.querySelector('$selector');
+                if (!el) {
+                    return null;
+                }
+                const rect = el.getBoundingClientRect();
+                const style = window.getComputedStyle(el);
+                if (rect.width === 0 || rect.height === 0 || style.visibility === 'hidden' || style.display === 'none') {
+                    return null;
+                }
+                return rect.top;
+            })();";
+
+        // Repeat the check for up to 3 seconds.
+        $actualdistance = null;
+        for ($i = 0; $i < 15; $i++) {
+            $actualdistance = $this->evaluate_script($script);
+            // Allow a deviation of 1px for rounding differences.
+            if ($actualdistance !== null && abs($actualdistance - (float) $distance) <= 1) {
+                return;
+            }
+            usleep(200000);
+        }
+
+        if ($actualdistance === null) {
+            throw new ExpectationException(
+                'The DOM element \'' . $selector . '\' was not found or is not visible.',
+                $this->getSession()
+            );
+        }
+        throw new ExpectationException(
+            'The DOM element \'' . $selector . '\' is not placed ' . $distance . 'px below the top edge of the viewport,
+            it is placed ' . $actualdistance . 'px below it.',
+            $this->getSession()
+        );
+    }
+
+    /**
+     * Checks if the given DOM element ends within the viewport, i.e. if its bottom edge is not placed below the
+     * bottom edge of the viewport. The DOM element has to be visible. As elements like the drawers are moved into
+     * place with a transition, the check is repeated for a short time until it passes.
+     *
+     * @Then DOM element :arg1 should not exceed the bottom edge of the viewport
+     * @param string $selector
+     * @throws ExpectationException
+     */
+    public function dom_element_should_not_exceed_viewport_bottom($selector) {
+        $script = "
+            return (function() {
+                const el = document.querySelector('$selector');
+                if (!el) {
+                    return null;
+                }
+                const rect = el.getBoundingClientRect();
+                const style = window.getComputedStyle(el);
+                if (rect.width === 0 || rect.height === 0 || style.visibility === 'hidden' || style.display === 'none') {
+                    return null;
+                }
+                return rect.bottom - window.innerHeight;
+            })();";
+
+        // Repeat the check for up to 3 seconds.
+        $excess = null;
+        for ($i = 0; $i < 15; $i++) {
+            $excess = $this->evaluate_script($script);
+            // Allow a deviation of 1px for rounding differences.
+            if ($excess !== null && $excess <= 1) {
+                return;
+            }
+            usleep(200000);
+        }
+
+        if ($excess === null) {
+            throw new ExpectationException(
+                'The DOM element \'' . $selector . '\' was not found or is not visible.',
+                $this->getSession()
+            );
+        }
+        throw new ExpectationException(
+            'The DOM element \'' . $selector . '\' exceeds the bottom edge of the viewport by ' . $excess . 'px.',
+            $this->getSession()
+        );
+    }
+
+    /**
+     * Checks if a PHP debugging message which is placed directly at the top of the body has the given distance to the
+     * top edge of the viewport.
+     *
+     * A real debugging message cannot be used here as Behat lets every step fail as soon as a debugging message is
+     * found on the page. Thus, this step adds a debugging message element (with the markup which debugging() outputs
+     * before the page itself) to the page, measures its position and removes it again.
+     *
+     * @Then a debugging message at the top of the page should be placed :arg1 pixels below the top edge of the viewport
+     * @param string $distance
+     * @throws ExpectationException
+     */
+    public function debugging_message_should_be_placed_below_viewport_top($distance) {
+        $script = "
+            return (function() {
+                const el = document.createElement('div');
+                el.className = 'notifytiny debuggingmessage';
+                el.textContent = 'Debugging message';
+                document.body.insertBefore(el, document.body.firstChild);
+                const top = el.getBoundingClientRect().top + window.scrollY;
+                el.remove();
+                return top;
+            })();";
+        $actualdistance = $this->evaluate_script($script);
+
+        // Allow a deviation of 1px for rounding differences.
+        if (abs($actualdistance - (float) $distance) > 1) {
+            throw new ExpectationException(
+                'A debugging message at the top of the page is not placed ' . $distance . 'px below the top edge of the
+                viewport, it is placed ' . $actualdistance . 'px below it.',
+                $this->getSession()
+            );
+        }
+    }
 }
