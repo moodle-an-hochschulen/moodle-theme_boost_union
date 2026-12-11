@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-11 - Bugfix: The course header image, the course overview fallback image and the advertisement tile and slider background images were not updated in the browser after they were replaced by a file with the same name as the browser kept showing the cached old image, resolves #1404
 * 2026-12-10 - Bugfix: Show the sticky footer of Moodle core (and the drawer toggles and footer buttons above it) above the smart menu bottom bar on small screens instead of behind it, resolves #438.
 * 2026-12-05 - Bugfix: Position and size all page elements below the navbar (drawers, message drawer, sticky headers, popovers and editor dialogs) correctly when the smart menu menu bar is shown, and verify this with Behat tests, resolves #816, #817, #870, #879, #899, #957, #1078, #1109.
 * 2026-12-11 - Bugfix: The recommendation details modal escaped HTML in recommendation descriptions, so line breaks and links (e.g. in the MWP extension recommendation) were shown as raw markup, resolves #1526.
