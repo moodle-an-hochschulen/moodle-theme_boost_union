@@ -11,6 +11,13 @@
    which are on the page further down. */
 $bu-smartmenu-menubar-height: 40px;
 
+/* Height by which the smart menu menubar moves the navbar down on the current page, to be used in calc() expressions.
+   In contrast to the fixed height above, this is the --bu-smartmenu-menubar-height CSS variable which is set in
+   post.scss and which is 0px as long as the menubar is not shown (on the current device).
+   It is a string on purpose: Written directly into a calc() expression, Sass would simplify the 0px fallback to a
+   unitless zero which would make the calc() expression invalid. */
+$bu-smartmenu-menubar-offset: "var(--bu-smartmenu-menubar-height, 0px)";
+
 
 /*---------------------------------------
  * Bottom bar.
@@ -20,3 +27,10 @@ $bu-smartmenu-menubar-height: 40px;
    It is used to define the height of the bottombar and to move the position of all fixed elements
    which are on the page further up. */
 $bu-smartmenu-bottombar-height: 60px;
+
+/* Height which the smart menu bottombar takes at the bottom of the viewport on the current page, to be used in calc()
+   expressions. In contrast to the fixed height above, this is the --bu-smartmenu-bottombar-height CSS variable which
+   is set in post.scss and which is 0px as long as the bottombar is not shown (on the current device).
+   It is a string on purpose: Written directly into a calc() expression, Sass would simplify the 0px fallback to a
+   unitless zero which would make the calc() expression invalid. */
+$bu-smartmenu-bottombar-offset: "var(--bu-smartmenu-bottombar-height, 0px)";
