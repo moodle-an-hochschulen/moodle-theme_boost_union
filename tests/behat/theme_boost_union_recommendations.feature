@@ -38,6 +38,18 @@ Feature: Recommendations in theme_boost_union
     When I click on ".modal-dialog .btn-close" "css_element"
     Then ".modal-dialog" "css_element" should not be visible
 
+  @javascript
+  Scenario: Admin sees HTML in the recommendation description rendered in the recommendation info modal (with the mwpextension recommendation as an example)
+    Given MWP core is simulated to be present
+    When I navigate to "Appearance > Boost Union > Recommendations" in site administration
+    And I click on ".action-details" "css_element" in the "Boost Union MWP extension" "table_row"
+    Then ".modal-dialog" "css_element" should be visible
+    And I should see "won't have any support for tenants" in the ".modal-body" "css_element"
+    And I should see "But don't worry, there is the Boost Union MWP edition" in the ".modal-body" "css_element"
+    And I should not see "<br />" in the ".modal-body" "css_element"
+    And I should not see "<a href" in the ".modal-body" "css_element"
+    And "bdecent product presentation page" "link" should exist in the ".modal-body" "css_element"
+
   Scenario: Admin can mute and unmute a recommendation
     Given the following config values are set as admin:
       | config         | value |
