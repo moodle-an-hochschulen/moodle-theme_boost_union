@@ -138,6 +138,10 @@ class recommendations_overview extends \core_table\sql_table {
         // Initialize actions.
         $actions = [];
 
+        // Format the description as it may contain HTML (like paragraphs or links) which is rendered unescaped
+        // in the details modal. This way, only cleaned HTML ends up in the modal.
+        $description = format_text($data->description, FORMAT_HTML, ['context' => \core\context\system::instance()]);
+
         // Info.
         $actions[] = [
             'url' => '#',
@@ -151,7 +155,7 @@ class recommendations_overview extends \core_table\sql_table {
                 'data-action' => 'recommendation-details',
                 'data-title' => $data->title,
                 'data-summary' => $data->summary,
-                'data-description' => $data->description,
+                'data-description' => $description,
                 'data-statuslabel' => $data->statuslabel ?? '',
                 'data-statusbadgeclass' => $data->statusbadgeclass ?? '',
                 'data-statusdescription' => $data->statusdescription ?? '',
