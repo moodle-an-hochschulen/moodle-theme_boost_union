@@ -23,7 +23,7 @@
     {
         "title": "Enable slash arguments",
         "summary": "Short summary",
-        "description": "Long description",
+        "description": "Long description<br /><br />with <a href=\"https://moodle.org\">HTML</a>",
         "statuslabel": "Warning",
         "statusbadgeclass": "text-bg-warning",
         "statusdescription": "This recommendation needs your attention."
@@ -34,7 +34,7 @@
         <p><strong>{{summary}}</strong></p>
     {{/summary}}
     {{#description}}
-        <p>{{description}}</p>
+        <div class="mb-3">{{{description}}}</div>
     {{/description}}
     {{#statusdescription}}
         <p><strong>{{#str}}recommendationcurrentstatus, theme_boost_union{{/str}}</strong><br />
