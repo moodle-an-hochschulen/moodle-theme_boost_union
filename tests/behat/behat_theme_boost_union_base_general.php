@@ -104,7 +104,9 @@ class behat_theme_boost_union_base_general extends behat_base {
         $urlmatches = [];
         preg_match('/url\(["\']?(.*?)["\']?\)/', $computedstyle, $urlmatches);
         $urlfromjs = $urlmatches[1];
-        $basenamefromjs = basename($urlfromjs);
+        // Strip the query string (like the 'rev' parameter which is added for cache busting) from the URL
+        // before the file name is picked.
+        $basenamefromjs = basename(parse_url($urlfromjs, PHP_URL_PATH));
         if ($basenamefromjs != $filename) {
             throw new ExpectationException(
                 'The \'' . $selector . '\' DOM element does not have a background image with the file ' .

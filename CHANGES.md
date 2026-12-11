@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-11 - Bugfix: The course header image, the course overview fallback image and the advertisement tile and slider background images were not updated in the browser after they were replaced by a file with the same name as the browser kept showing the cached old image, resolves #1404
 * 2026-12-11 - Bugfix: The recommendation details modal escaped HTML in recommendation descriptions, so line breaks and links (e.g. in the MWP extension recommendation) were shown as raw markup, resolves #1526.
 * 2026-12-08 - Bugfix: Pages with the maintenance layout (e.g. the "New settings" page during an upgrade) missed the end-of-body JavaScript, so colour pickers kept spinning there, resolves #1521.
 
