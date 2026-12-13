@@ -48,7 +48,8 @@ class mwp {
         }
 
         // If tool_tenant is present, we are on MWP.
-        if (file_exists($CFG->dirroot . '/admin/tool/tenant/version.php')) {
+        // The path is built with $CFG->admin as the admin directory might have been renamed.
+        if (file_exists($CFG->dirroot . '/' . $CFG->admin . '/tool/tenant/version.php')) {
             // Inform the caller.
             $result = true;
             return $result;
