@@ -4,7 +4,7 @@ moodle-theme_boost_union
 Changes
 -------
 
-### Unreleased
+### v4.5-r56
 
 * 2026-12-13 - Bugfix: Moodle Workplace™ was not detected if the admin directory of the Moodle instance had been renamed with $CFG->admin
 * 2026-12-10 - Bugfix: Show the sticky footer of Moodle core (and the drawer toggles and footer buttons above it) above the smart menu bottom bar on small screens instead of behind it, resolves #438.
