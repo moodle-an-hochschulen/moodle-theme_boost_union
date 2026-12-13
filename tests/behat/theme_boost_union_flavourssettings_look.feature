@@ -13,6 +13,8 @@ Feature: Configuring the theme_boost_union plugin on the "Flavours" page, applyi
       | Course 1  | C1        | CAT1     |
 
   # Unfortunately, this can't be tested with Behat yet as the full logo is not displayed anywhere outside the login page
+  # However, the fact that the URL of the flavour's logo can be served is covered by the PHPUnit test
+  # in tests/flavours_logo_url_test.php.
   # Scenario: Flavours: Logo - Upload a logo (with a global logo not having been uploaded before)
 
   # Unfortunately, this can't be tested with Behat yet as the full logo is not displayed anywhere outside the login page

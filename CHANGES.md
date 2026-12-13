@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-13 - Glitch: The (non-compact) logo of a flavour could not be served as the logo URL lacked the size path segment which is expected when the file is served, resolves #1532.
 * 2026-12-13 - Improvement: Use Boost Union's own strings for the logo and compact logo labels in the flavour edit form and fix the help text of the compact logo there, resolves #1530.
 
 ### v5.0-r42
