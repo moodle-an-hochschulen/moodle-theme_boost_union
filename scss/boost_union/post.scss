@@ -251,6 +251,17 @@
             --#{$prefix}dropdown-link-hover-bg: var(--bu-navbar-bg);
             --#{$prefix}dropdown-link-hover-color: var(--bu-navbar-dropdown-hover-color);
         }
+
+        /* Below the xl breakpoint, Moodle core collapses the inline search field behind a search icon and, when it is
+           expanded, lays it over the whole navbar with a white background. Use the navbar background color (including
+           the navbar tint) instead so that the navbar keeps its color while the search field is expanded.
+           The search field itself and its close button keep their light colors from Moodle core which are visible on
+           all navbar colors. */
+        #usernavigation .search-input-inline.expanded {
+            @include media-breakpoint-down(xl) {
+                background-color: var(--bu-navbar-bg);
+            }
+        }
     }
 }
 
