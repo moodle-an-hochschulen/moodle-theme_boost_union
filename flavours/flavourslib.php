@@ -336,14 +336,19 @@ function theme_boost_union_flavour_exists_for_cohort($cohortid) {
 function theme_boost_union_get_flavour_config_item_for_flavourid(string $flavourid, string $configkey) {
     global $DB;
 
-    // Initialize static variable for the flavour record as this function might be called multiple times during a page output.
-    static $flavourrecord;
+    // Initialize static variable for the flavour records as this function might be called multiple times during a page output.
+    // The records are cached per flavour ID. A flavour which does not exist is cached as well (as false)
+    // to avoid that the database is queried again with every call.
+    static $flavourrecords = [];
 
     // If the flavour has not been been fetched yet.
-    if ($flavourrecord == null) {
+    if (array_key_exists($flavourid, $flavourrecords) == false) {
         // Get the given flavour record with the given flavour ID from the database.
-        $flavourrecord = $DB->get_record('theme_boost_union_flavours', ['id' => $flavourid]);
+        $flavourrecords[$flavourid] = $DB->get_record('theme_boost_union_flavours', ['id' => $flavourid]);
     }
+
+    // Pick the flavour record for the given flavour ID.
+    $flavourrecord = $flavourrecords[$flavourid];
 
     // If the flavour record has a config item with the given key.
     if (isset($flavourrecord->{$configkey})) {
