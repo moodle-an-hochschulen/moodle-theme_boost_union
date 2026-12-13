@@ -361,8 +361,9 @@ function theme_boost_union_is_imagepicker_available(): bool {
         // Check if the plugin code is present on disk.
         // This has to be checked explicitly as the plugin manager also reports plugins which are still installed in the
         // database but whose code has been removed from disk without uninstalling them.
-        // The path is built with $CFG->admin as the admin directory might have been renamed.
-        if (file_exists($CFG->dirroot . '/' . $CFG->admin . '/tool/imagepicker/version.php')) {
+        // The plugin directory is resolved by core as the admin directory might have been renamed.
+        $dir = core_component::get_component_directory('tool_imagepicker');
+        if ($dir !== null && file_exists($dir . '/version.php')) {
             // Ask the plugin manager about the plugin.
             // The versiondb property remains empty if the plugin is present on disk but has not been installed (yet).
             $plugininfo = core_plugin_manager::instance()->get_plugin_info('tool_imagepicker');
