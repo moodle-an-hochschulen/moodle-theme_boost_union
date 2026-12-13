@@ -374,7 +374,7 @@ class flavour_edit_form extends \moodleform {
             'theme_boost_union_colorpicker',
             'look_bootstrapcolordanger',
             get_string('flavoursbootstrapcolordanger', 'theme_boost_union'),
-            ['id' => 'colourpicker-bbootstrapcolordanger']
+            ['id' => 'colourpicker-bootstrapcolordanger']
         );
         $mform->setType('look_bootstrapcolordanger', PARAM_TEXT);
         $mform->addRule('look_bootstrapcolordanger', get_string('validateerror', 'admin'), 'theme_boost_union_colorpicker_rule');
