@@ -31,8 +31,6 @@ class mwp {
      * @return bool True if we are on MWP, false otherwise.
      */
     public static function core_present(): bool {
-        global $CFG;
-
         // Use static variable to cache the result of this function,
         // as it may be called multiple times during a request.
         static $result = null;
@@ -48,8 +46,9 @@ class mwp {
         }
 
         // If tool_tenant is present, we are on MWP.
-        // The path is built with $CFG->admin as the admin directory might have been renamed.
-        if (file_exists($CFG->dirroot . '/' . $CFG->admin . '/tool/tenant/version.php')) {
+        // The plugin directory is resolved by core as the admin directory might have been renamed.
+        $dir = \core_component::get_component_directory('tool_tenant');
+        if ($dir !== null && file_exists($dir . '/version.php')) {
             // Inform the caller.
             $result = true;
             return $result;
