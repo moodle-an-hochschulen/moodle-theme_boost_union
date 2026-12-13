@@ -311,6 +311,32 @@ Feature: Configuring the theme_boost_union plugin for the "Site branding" tab on
       | coloreddark  | dark       | navbar-dark bg-primary | rgb(29, 33, 37)    |
 
   @javascript
+  Scenario Outline: Setting: Navbar color - Keep the navbar color when the search field is expanded on small screens
+    Given the following config values are set as admin:
+      | config             | value             | plugin            |
+      | navbarcolor        | <navbarcolor>     | theme_boost_union |
+      | navbartint         | <configuredcolor> | theme_boost_union |
+      | enableglobalsearch | 1                 |                   |
+      | searchengine       | simpledb          |                   |
+    And the theme cache is purged and the theme is reloaded
+    And I change viewport size to "mobile"
+    When I log in as "admin"
+    # Reloading the page is necessary to ensure that the navbar color is applied, as sometimes it might not appear on the first load due to caching.
+    And I reload the page
+    And I click on "Toggle search input" "button"
+    # The expanded search field covers the whole navbar, so its background has to match the navbar color.
+    # With the light navbar, the white background of Moodle core is kept.
+    Then DOM element "#usernavigation .search-input-inline.expanded" should have computed style "background-color" "<expectedcolor>"
+
+    Examples:
+      | navbarcolor  | configuredcolor | expectedcolor      |
+      | light        |                 | rgb(255, 255, 255) |
+      | dark         |                 | rgb(29, 33, 37)    |
+      | coloredlight | #FFD966         | rgb(255, 217, 102) |
+      | coloreddark  | #7A0C5C         | rgb(122, 12, 92)   |
+      | coloreddark  |                 | rgb(15, 108, 191)  |
+
+  @javascript
   Scenario Outline: Setting: Navbar tint - Set the navbar tint color (for the colored navbar variants)
     Given the following config values are set as admin:
       | config            | value             | plugin            |
