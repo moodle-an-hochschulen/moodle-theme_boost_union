@@ -111,7 +111,7 @@ class flavour_edit_form extends \moodleform {
         $mform->addElement(
             'filemanager',
             'flavours_look_logo',
-            get_string('logo', 'admin'),
+            get_string('logosetting', 'theme_boost_union'),
             null,
             [
                         'subdirs' => 0,
@@ -126,7 +126,7 @@ class flavour_edit_form extends \moodleform {
         $mform->addElement(
             'filemanager',
             'flavours_look_logocompact',
-            get_string('logocompact', 'admin'),
+            get_string('logocompactsetting', 'theme_boost_union'),
             null,
             [
                         'subdirs' => 0,
