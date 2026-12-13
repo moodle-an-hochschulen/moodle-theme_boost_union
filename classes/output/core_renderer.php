@@ -300,7 +300,7 @@ class core_renderer extends core_renderer_intermediate {
             // It's not worth the overhead of detecting and serving 2 different images based on the device.
 
             // Hide the requested size in the file path.
-            $filepath = ((int) $maxwidth . 'x' . (int) $maxheight) . '/';
+            $filepath = ((int)$maxwidth . 'x' . (int)$maxheight) . '/';
         }
 
         // Use $CFG->themerev to prevent browser caching when the file changes.
@@ -417,7 +417,7 @@ class core_renderer extends core_renderer_intermediate {
             }
         }
 
-        // Apparently, there isn't any overridden logo set. Let's continue to service the general compact logo.
+        // Apparently, there isn't any overridden logo set. Let's continue to serve the general compact logo.
         $logo = get_config('theme_boost_union', 'logocompact');
         if (empty($logo)) {
             return false;
