@@ -898,17 +898,27 @@ body.hascourseindexcmicons {
            The completion icons therefore do not share the same center and the completion icon appears to jump
            horizontally as soon as an activity is completed. This is especially obvious if the completion info is shown
            at the end of the line where the icons are right-aligned and both differences add up.
-           We therefore pin all completion icons to the same box and center their content within this box.
+           We therefore center all completion icons within their completion info element (which Moodle core already
+           sets to display: inline-flex and a min-width) and center the content of the SVG image within its own box.
+           We deliberately do not resize the icons themselves as Moodle core sizes the completion icon of the current
+           page item to a square of 1rem x 1rem with a border-radius of 50% to put it on a round background. Any other
+           width would stretch this background to an oval.
            We deliberately do not rely on the .courseindex-cmicon-cpl-* classes here as Moodle core replaces the whole
            completion element (and thus these classes) as soon as the completion state changes. */
-        .completioninfo .icon {
-            /* Resize the icons to a common size. */
-            width: $icon-width;
-            max-width: $icon-width;
-            /* Center the FontAwesome glyphs within the box. */
-            text-align: center;
-            /* Center the SVG images within the box. */
-            object-fit: contain;
+        .completioninfo {
+            /* Center the icons within the completion info element. */
+            justify-content: center;
+            .icon {
+                /* Center the SVG images within their box. */
+                object-fit: contain;
+                /* And remove the right margin from the completion icons.
+                   Moodle core adds a right margin to all icons (.icon {margin: 0 .5rem 0 0}) which is not reset within
+                   the course index. This margin would push the icons out of the center of the completion info element
+                   by a different amount, depending on the width of the icon. Besides, it widens the box of the
+                   completion icons compared to the empty box of the activities without completion tracking and would
+                   therefore shift the activity type icons of the tracked activities to the right. */
+                margin-right: 0;
+            }
         }
     }
 
@@ -941,6 +951,15 @@ body.hascourseindexcmicons {
             .courseindex-chevron {
                 padding-right: 12px;
             }
+
+            /* Give the completion icon at the end of the line a little space to the right edge of the item.
+               Otherwise, the round background of the completion icon of the current page item would stick to the
+               right edge of the item's background.
+               We deliberately add this space to the item and not to the completion info element as Moodle core
+               replaces the whole completion element as soon as the completion state changes. */
+            .courseindex-item {
+                padding-right: 5px;
+            }
         }
     }
 
@@ -957,19 +976,11 @@ body.hascourseindexcmicons {
                 min-width: 20px;
                 /* And move the completion icon (and thus the activity icon and title) slightly to the left to align the
                    completion icon vertically with the section chevron and the activity icon with the section title.
-                   The completion icon is centered within a box of $icon-width (see above) while the section chevron
+                   The completion icon is centered within its completion info element which is $icon-width wide
+                   (see above) while the section chevron
                    is a FontAwesome glyph which is sized 1.25em at the course index icon font size of 10px and which is
                    aligned to the left edge of its box. We thus pull the completion icon by half of the difference. */
                 margin-left: (1.25 * 10px - $icon-width) * .5;
-            }
-
-            /* And remove the right margin from the completion icons.
-               Moodle core adds a right margin to all icons (.icon {margin: 0 .5rem 0 0}) which is not reset within the
-               course index. This margin widens the box of the completion icons compared to the empty box of the
-               activities without completion tracking and would therefore shift the activity type icons of the tracked
-               activities to the right. */
-            .courseindex-item .completioninfo .icon {
-                margin-right: 0;
             }
         }
     }
