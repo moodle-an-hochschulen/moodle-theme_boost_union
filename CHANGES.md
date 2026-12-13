@@ -4,6 +4,10 @@ moodle-theme_boost_union
 Changes
 -------
 
+### Unreleased
+
+* 2026-12-13 - Improvement: Use Boost Union's own strings for the logo and compact logo labels in the flavour edit form and fix the help text of the compact logo there, resolves #1530.
+
 ### v5.3-r6
 
 * 2026-12-13 - Bugfix: Moodle Workplace™ was not detected if the admin directory of the Moodle instance had been renamed with $CFG->admin
