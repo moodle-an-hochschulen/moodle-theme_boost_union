@@ -102,32 +102,8 @@
     </div>
 
     {{#showdetailsbar}}
-        <div class="d-flex align-items-start mt-0 mb-2">
-            {{#showcourseprogress}}
-                {{#hasprogress}}
-                    <div class="border-0 px-3 border-radius w-100">
-                        {{#progressstyleasbar}}
-                            {{> theme_boost_union/course-progress-with-bar}}
-                        {{/progressstyleasbar}}
-                        {{^progressstyleasbar}}
-                            {{> theme_boost_union/course-progress-without-bar}}
-                        {{/progressstyleasbar}}
-                    </div>
-                {{/hasprogress}}
-            {{/showcourseprogress}}
-            {{#showcourseenrolicons}}
-                {{#hasenrolicons}}
-                    <div class="menu border-0 pe-3 ms-auto">
-                        <div class="enrolmenticons d-flex">
-                            {{#enrolmenticons}}
-                                <div class="enrolmenticon">
-                                    {{{.}}}
-                                </div>
-                            {{/enrolmenticons}}
-                        </div>
-                    </div>
-                {{/hasenrolicons}}
-            {{/showcourseenrolicons}}
+        <div class="coursedetailsbar mt-0 mb-2 px-3">
+            {{> theme_boost_union/courselisting-detailsbar}}
         </div>
     {{/showdetailsbar}}
 
