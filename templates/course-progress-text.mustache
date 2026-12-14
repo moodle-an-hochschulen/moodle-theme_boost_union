@@ -15,17 +15,19 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template theme_boost_union/course-progress-without-bar
+    @template theme_boost_union/course-progress-text
 
-    This template renders the course progress without a progress bar.
+    This template renders the course progress as percentage text.
+    If the progress is shown as progress bar as well, the text is rendered in a smaller font below the bar.
     This is a modified version of block_myoverview/progress-bar.
 
     Example context (json):
     {
-        "progress": 50
+        "progress": 50,
+        "progressstyleasbar": true
     }
 }}
-<div class="progress-text">
+<div class="progress-text{{#progressstyleasbar}} small{{/progressstyleasbar}}">
     <span class="visually-hidden">{{#str}}aria:courseprogress, theme_boost_union{{/str}}</span>
     {{#str}}completepercent, theme_boost_union, <span>{{progress}}</span>{{/str}}
 </div>
