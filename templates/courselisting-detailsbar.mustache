@@ -1,0 +1,61 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_boost_union/courselisting-detailsbar
+
+    This template renders the content of the details bar (course progress and enrolment icons)
+    of a course in the course listing. It is used by the card and the list presentation.
+
+    The progress bar (if enabled) takes the full width of the details bar.
+    Below it, the progress percentage text is shown on the left and the enrolment icons on the right on one line.
+
+    Example context (json):
+    {
+        "showcourseprogress": true,
+        "hasprogress": true,
+        "progress": 50,
+        "progressstyleasbar": true,
+        "showcourseenrolicons": true,
+        "hasenrolicons": true,
+        "enrolmenticons": ["<i class=\"icon fa fa-right-to-bracket fa-fw\" title=\"Self enrolment\" role=\"img\" aria-label=\"Self enrolment\"></i>"]
+    }
+}}
+{{#showcourseprogress}}
+    {{#hasprogress}}
+        {{#progressstyleasbar}}
+            {{> theme_boost_union/course-progress-bar}}
+        {{/progressstyleasbar}}
+    {{/hasprogress}}
+{{/showcourseprogress}}
+<div class="coursedetailsbar-line d-flex flex-wrap align-items-center gap-2">
+    {{#showcourseprogress}}
+        {{#hasprogress}}
+            {{> theme_boost_union/course-progress-text}}
+        {{/hasprogress}}
+    {{/showcourseprogress}}
+    {{#showcourseenrolicons}}
+        {{#hasenrolicons}}
+            <div class="enrolmenticons d-flex ms-auto">
+                {{#enrolmenticons}}
+                    <div class="enrolmenticon">
+                        {{{.}}}
+                    </div>
+                {{/enrolmenticons}}
+            </div>
+        {{/hasenrolicons}}
+    {{/showcourseenrolicons}}
+</div>

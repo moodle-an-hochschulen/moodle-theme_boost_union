@@ -426,11 +426,11 @@ Feature: Configuring the theme_boost_union plugin for the "Category index / site
     And "div.progress-bar[role='progressbar']" "css_element" <barshouldornot> exist in the "<selector>" "css_element"
 
     Examples:
-      | coursevalue | selector                        | style      | barshouldornot |
-      | cards       | .course-card .progress-text     | percentage | should not     |
-      | cards       | .course-card .progress-text     | bar        | should         |
-      | list        | .course-listitem .progress-text | percentage | should not     |
-      | list        | .course-listitem .progress-text | bar        | should         |
+      | coursevalue | selector                           | style      | barshouldornot |
+      | cards       | .course-card .coursedetailsbar     | percentage | should not     |
+      | cards       | .course-card .coursedetailsbar     | bar        | should         |
+      | list        | .course-listitem .coursedetailsbar | percentage | should not     |
+      | list        | .course-listitem .coursedetailsbar | bar        | should         |
 
   @javascript
   Scenario Outline: Setting: Show course enrolment icons in the course listing: Set the setting
