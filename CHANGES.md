@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-14 - Bugfix: The login container was wider than the screen and was cut on small screens when the legacy login page arrangement was used, most notably on the signup page and the forgot password page. In addition to that, the padding of the login container is reduced on very small screens now to leave more space for the forms, resolves #865.
 * 2026-12-13 - Bugfix: The enrolment icons and the course progress bar did not work well together in the course listing on site home and the category index pages as the icons were squeezed between the progress bar and the percentage text. Now the progress bar takes the full width and the percentage text and the enrolment icons are shown on one line below it, resolves #1131.
 * 2026-12-13 - Glitch: The static cache for the overridden favicon, logo and compact logo in the renderer did not remember a negative result, so the check for a flavour or MWP tenant branding override was repeated with every call. The static cache for the flavour record which is used during the SCSS generation did not remember a missing flavour either and was not keyed by the flavour ID, resolves #1534.
 * 2026-12-13 - Glitch: The (non-compact) logo of a flavour could not be served as the logo URL lacked the size path segment which is expected when the file is served, resolves #1532.
