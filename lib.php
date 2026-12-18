@@ -588,15 +588,13 @@ function theme_boost_union_get_pre_scss($theme) {
             }
         }
 
-        // If any flavour applies to this page.
-        if ($flavourid != null) {
-            // If the configurable can be overridden by flavours.
-            if (array_key_exists($configkey, $flavourconfigurable)) {
-                // Pick the flavour config key.
-                $flavourconfigkey = $flavourconfigurable[$configkey];
-            }
+        // If any flavour applies to this page and if the configurable can be overridden by flavours.
+        if ($flavourid != null && array_key_exists($configkey, $flavourconfigurable)) {
             // Get the flavour config value for the given flavour id.
-            $flavourvalue = theme_boost_union_get_flavour_config_item_for_flavourid($flavourid, $flavourconfigkey);
+            $flavourvalue = theme_boost_union_get_flavour_config_item_for_flavourid(
+                $flavourid,
+                $flavourconfigurable[$configkey]
+            );
             // If a flavour value is set.
             if ($flavourvalue != null && !empty($flavourvalue)) {
                 // Override the global config value with the flavour value.
