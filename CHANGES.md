@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-16 - Bugfix: The Bootstrap color for "danger" of a flavour was also used for all calendar event colors and for the calendar icons color on pages where the flavour applied, resolves #1540.
 * 2026-12-17 - Tests: Override the Moodle core Behat step which picks an item from an autocomplete list to scroll the autocomplete field into view first, as the step failed if the suggestion was outside of the viewport since MDL-84646. This is a workaround until MDL-91003 is fixed in Moodle core, resolves #1542.
 * 2026-12-14 - Bugfix: The login container was wider than the screen and was cut on small screens when the legacy login page arrangement was used, most notably on the signup page and the forgot password page. In addition to that, the padding of the login container is reduced on very small screens now to leave more space for the forms, resolves #865.
 * 2026-12-13 - Bugfix: The enrolment icons and the course progress bar did not work well together in the course listing on site home and the category index pages as the icons were squeezed between the progress bar and the percentage text. Now the progress bar takes the full width and the percentage text and the enrolment icons are shown on one line below it, resolves #1131.
