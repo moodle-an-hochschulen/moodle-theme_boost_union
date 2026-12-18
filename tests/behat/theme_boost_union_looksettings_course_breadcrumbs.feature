@@ -84,6 +84,58 @@ Feature: Configuring the theme_boost_union plugin for the "Breadcrumbs" section 
     And "CC1" "link" should appear after "Category ED" "link" in the ".breadcrumb" "css_element"
     And "New section" "text" should appear after "CC1" "link" in the ".breadcrumb" "css_element"
 
+  Scenario Outline: Setting: Course category breadcrumbs (verify that the categories are shown exactly once regardless of the 'Show my course categories' navigation setting)
+    Given the following "categories" exist:
+      | name           | category | idnumber | category |
+      | Upper category | 0        | UC       | 0        |
+      | Lower category | 1        | LC       | UC       |
+    And the following "courses" exist:
+      | fullname  | shortname | category |
+      | Course C1 | CC1       | UC       |
+      | Course C2 | CC2       | LC       |
+    And the following "course enrolments" exist:
+      | user     | course | role           |
+      | teacher1 | CC1    | editingteacher |
+      | teacher1 | CC2    | editingteacher |
+      | admin    | CC1    | editingteacher |
+    # If the 'Show my course categories' navigation setting is enabled, Moodle core places the courses of a user within
+    # 'my course category' nodes in the 'My courses' navigation branch. These nodes are not removed from the breadcrumb
+    # by Boost core and must not be shown in addition to the category breadcrumbs which are added by Boost Union.
+    # The 'My courses' navigation branch only exists if the 'Enable My courses' setting is enabled (which is disabled
+    # by default on new sites since Moodle 5.2, but which is enabled on all sites which were upgraded from older versions).
+    # The breadcrumb has to be the same regardless of the 'Show my course categories' navigation setting.
+    And the following config values are set as admin:
+      | config                    | value          | plugin            |
+      | enablemycourses           | 1              |                   |
+      | navshowmycoursecategories | <mycategories> |                   |
+      | categorybreadcrumbs       | yes            | theme_boost_union |
+    # Check a user who is enrolled in the course.
+    # If 'Show my course categories' is enabled, Moodle core adds 'my course category' nodes for the whole category path
+    # here, so the whole category path is at risk of being shown twice.
+    When I log in as "teacher1"
+    And I am on "Course C1" course homepage
+    Then I should see "1" occurrences of "Upper category" in the "#page-navbar" "css_element"
+    And I am on "Course C2" course homepage
+    And I should see "1" occurrences of "Upper category" in the "#page-navbar" "css_element"
+    And I should see "1" occurrences of "Lower category" in the "#page-navbar" "css_element"
+    And "Lower category" "link" should appear after "Upper category" "link" in the "#page-navbar" "css_element"
+    And I am on the "Course C2" "course editing" page
+    And I should see "1" occurrences of "Upper category" in the "#page-navbar" "css_element"
+    And I should see "1" occurrences of "Lower category" in the "#page-navbar" "css_element"
+    And I log out
+    # Check a user who is not enrolled in the course, but who is enrolled in another course in the parent category.
+    # If 'Show my course categories' is enabled, Moodle core adds a 'my course category' node only for the parent category
+    # here, so only the parent category is at risk of being shown twice.
+    And I log in as "admin"
+    And I am on "Course C2" course homepage
+    And I should see "1" occurrences of "Upper category" in the "#page-navbar" "css_element"
+    And I should see "1" occurrences of "Lower category" in the "#page-navbar" "css_element"
+
+    Examples:
+      | mycategories |
+      | 1            |
+      | 0            |
+
   Scenario Outline: Setting: Course category breadcrumbs (verify that the last breadcrumb item is only linked if it is a category)
     Given the following "categories" exist:
       | name           | category | idnumber | category |

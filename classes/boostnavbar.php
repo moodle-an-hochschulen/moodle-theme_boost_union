@@ -70,6 +70,15 @@ class boostnavbar extends \theme_boost\boostnavbar {
             }
             // Boost Union: Add our own course category breadcrumb nodes if they are desired.
             if ($showcategorybreadcrumbs) {
+                // Boost Union: Remove the 'my course category' breadcrumb nodes first.
+                // If the 'Show my course categories' navigation setting ($CFG->navshowmycoursecategories) is enabled,
+                // Moodle core places the courses of a user within category nodes of the type TYPE_MY_CATEGORY in the
+                // 'My courses' navigation branch. These nodes are not removed by the Boost core code above which only
+                // looks for nodes of the type TYPE_CATEGORY. Without removing them here, the categories would be shown
+                // twice as soon as we add our own category nodes.
+                foreach ($this->items as $item) {
+                    $this->remove($item->key, navigation_node::TYPE_MY_CATEGORY);
+                }
                 $this->add_category_items();
             }
             // Remove the course breadcrumb node.
@@ -175,7 +184,8 @@ class boostnavbar extends \theme_boost\boostnavbar {
      *
      * The category nodes are inserted in front of the course node (if there is one) or prepended to the navbar items
      * otherwise. This process is copied and modified from get_course_categories() in lib/classes/navigation/navbar.php.
-     * The category nodes which might have been in the navbar already have been removed before by the Boost core code.
+     * The category nodes which might have been in the navbar already have been removed before by the Boost core code
+     * (nodes of the type TYPE_CATEGORY) and by the Boost Union code (nodes of the type TYPE_MY_CATEGORY).
      */
     protected function add_category_items(): void {
         // Create the category breadcrumb navigation nodes.
