@@ -24,7 +24,7 @@
 
 namespace theme_boost_union\local\hook\course;
 
-use theme_boost_union\coursesettings;
+use theme_boost_union\coursesettings\coursesettings;
 
 /**
  * Course form definition hook callback class.

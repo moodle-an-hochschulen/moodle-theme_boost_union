@@ -29,7 +29,8 @@ defined('MOODLE_INTERNAL') || die();
 require_once($CFG->dirroot . '/theme/boost_union/classes/admin_settingspage_tabs_with_tertiary.php');
 require_once($CFG->dirroot . '/theme/boost_union/classes/admin_settingspage_tabs_with_external_and_tertiary.php');
 require_once($CFG->dirroot . '/theme/boost_union/classes/admin_externalpage_in_tab.php');
-require_once($CFG->dirroot . '/theme/boost_union/classes/snippets.php');
+require_once($CFG->dirroot . '/theme/boost_union/classes/snippets/snippets.php');
+require_once($CFG->dirroot . '/theme/boost_union/classes/coursesettings/coursesettings.php');
 
 use theme_boost_union\admin_setting_configdatetime;
 use theme_boost_union\admin_setting_configstoredfilealwayscallback;
@@ -37,9 +38,9 @@ use theme_boost_union\admin_setting_configtext_url;
 use theme_boost_union\admin_settingspage_tabs_with_tertiary;
 use theme_boost_union\admin_settingspage_tabs_with_external_and_tertiary;
 use theme_boost_union\admin_externalpage_in_tab;
-use theme_boost_union\coursesettings;
+use theme_boost_union\coursesettings\coursesettings;
 use theme_boost_union\recommendation\manager as recommendation_manager;
-use theme_boost_union\snippets;
+use theme_boost_union\snippets\snippets;
 use core\di;
 use core\hook\manager as hook_manager;
 

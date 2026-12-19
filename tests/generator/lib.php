@@ -14,8 +14,8 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-use theme_boost_union\smartmenu;
-use theme_boost_union\smartmenu_item;
+use theme_boost_union\smartmenu\smartmenu;
+use theme_boost_union\smartmenu\smartmenu_item;
 
 /**
  * Theme Boost Union - Test data generator.

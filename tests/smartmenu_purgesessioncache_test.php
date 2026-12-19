@@ -17,6 +17,7 @@
 namespace theme_boost_union;
 
 use advanced_testcase;
+use theme_boost_union\smartmenu\smartmenu;
 
 /**
  * Theme Boost Union - Tests for the flag to purge the smart menus session cache.
@@ -45,9 +46,9 @@ final class smartmenu_purgesessioncache_test extends advanced_testcase {
      *
      * @covers \theme_boost_union\eventobservers::role_assigned
      * @covers \theme_boost_union\eventobservers::role_unassigned
-     * @covers \theme_boost_union\smartmenu_helper::set_user_purgecache
-     * @covers \theme_boost_union\smartmenu_helper::clear_user_cachepreferencemenu
-     * @covers \theme_boost_union\smartmenu::build_smartmenu
+     * @covers \theme_boost_union\smartmenu\smartmenu_helper::set_user_purgecache
+     * @covers \theme_boost_union\smartmenu\smartmenu_helper::clear_user_cachepreferencemenu
+     * @covers \theme_boost_union\smartmenu\smartmenu::build_smartmenu
      * @dataProvider role_change_provider
      *
      * @param string $change The role change ('assigned' or 'unassigned').

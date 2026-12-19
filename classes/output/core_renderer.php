@@ -35,7 +35,7 @@ use core\hook\manager as hook_manager;
 use core\hook\output\before_standard_footer_html_generation;
 use core\output\html_writer;
 use core_block\output\block_contents;
-use theme_boost_union\coursesettings;
+use theme_boost_union\coursesettings\coursesettings;
 use theme_boost_union\util\course;
 
 defined('MOODLE_INTERNAL') || die();

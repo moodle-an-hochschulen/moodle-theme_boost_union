@@ -22,7 +22,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use theme_boost_union\snippets;
+use theme_boost_union\snippets\snippets;
 
 /**
  * Executed on installation of Boost Union

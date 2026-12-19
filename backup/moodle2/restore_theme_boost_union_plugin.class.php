@@ -59,7 +59,7 @@ class restore_theme_boost_union_plugin extends restore_theme_plugin {
         $data->courseid = $this->task->get_courseid();
 
         // Get the course override settings which we handle.
-        $coursesettings = \theme_boost_union\coursesettings::get_course_settings_config();
+        $coursesettings = \theme_boost_union\coursesettings\coursesettings::get_course_settings_config();
 
         // If the given setting is controlled by a restore setting.
         if (
@@ -84,7 +84,7 @@ class restore_theme_boost_union_plugin extends restore_theme_plugin {
         }
 
         // Use the course transfer helper to transfer the setting.
-        \theme_boost_union\util\course_settings_transfer::transfer_course_setting($data);
+        \theme_boost_union\coursesettings\course_settings_transfer::transfer_course_setting($data);
     }
 
     /**
@@ -114,7 +114,7 @@ class restore_theme_boost_union_plugin extends restore_theme_plugin {
         $newcontext = \context_course::instance($this->task->get_courseid());
 
         // Get all file areas used by the theme for course specific file uploads.
-        $fileareas = \theme_boost_union\coursesettings::get_course_filearea_config();
+        $fileareas = \theme_boost_union\coursesettings\coursesettings::get_course_filearea_config();
 
         // Iterate through each file area and transfer files.
         foreach ($fileareas as $filearea => $config) {

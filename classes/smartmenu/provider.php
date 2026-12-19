@@ -106,7 +106,7 @@ abstract class provider {
         // The data field is locationdata for locations and presentationdata for presentations. Its content is either
         // still JSON encoded (as it is stored in the database) or already decoded, both is handled here.
         // If no record is given or if the data field is not set, there are no settings.
-        $data = \theme_boost_union\smartmenu::decode_providerdata($record->{$this->get_data_field()} ?? null);
+        $data = \theme_boost_union\smartmenu\smartmenu::decode_providerdata($record->{$this->get_data_field()} ?? null);
 
         // Pick the settings of this provider which are stored under its key.
         // If nothing (or something else than a list of settings) is stored for this provider, return no settings.

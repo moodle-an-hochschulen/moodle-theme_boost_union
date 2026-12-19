@@ -22,13 +22,12 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace theme_boost_union;
+namespace theme_boost_union\smartmenu;
 
 use context_system;
 use moodle_exception;
 use core\navigation\views\primary;
 use cache;
-use theme_boost_union\smartmenu\provider_registry;
 
 /**
  * The menu controller handles actions related to managing menus.
@@ -435,12 +434,12 @@ class smartmenu {
             // Duplicate the items related to menu.
             foreach ($items as $item) {
                 $olditemid = $item->id;
-                $item = \theme_boost_union\smartmenu_item::instance($item->id)->item;
+                $item = \theme_boost_union\smartmenu\smartmenu_item::instance($item->id)->item;
                 $item->id = 0;
                 // New menu id as menu for duplicate item.
                 $item->menu = $duplicateid;
                 // Create the item.
-                $newitemid = \theme_boost_union\smartmenu_item::manage_instance($item);
+                $newitemid = \theme_boost_union\smartmenu\smartmenu_item::manage_instance($item);
 
                 // Inform the providers that the item has been duplicated.
                 foreach (provider_registry::get_all_providers() as $provider) {
@@ -636,7 +635,7 @@ class smartmenu {
                     $itemcache->delete($itemcachekey);
                 }
                 // Build the item based on restrict rules and its type like static, dynamic.
-                $item = \theme_boost_union\smartmenu_item::instance($item, $this->menu)->build();
+                $item = \theme_boost_union\smartmenu\smartmenu_item::instance($item, $this->menu)->build();
                 // Merge the dynamic course items as single item.
                 $builditems = (!empty($item)) ? array_merge($builditems, $item) : $builditems;
             }

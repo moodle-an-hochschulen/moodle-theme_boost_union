@@ -22,7 +22,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use theme_boost_union\coursesettings;
+use theme_boost_union\coursesettings\coursesettings;
 
 /**
  * Get the options array for Yes / No select settings.

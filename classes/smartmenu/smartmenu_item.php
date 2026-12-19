@@ -22,17 +22,12 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace theme_boost_union;
-
-defined('MOODLE_INTERNAL') || die();
+namespace theme_boost_union\smartmenu;
 
 use stdClass;
 use cache;
 use core\output\html_writer;
 use context_course;
-use theme_boost_union\smartmenu\provider_registry;
-
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
 
 /**
  * The item controller handles actions related to managing items.

@@ -18,8 +18,6 @@ namespace theme_boost_union\smartmenu;
 
 use advanced_testcase;
 use theme_boost_union\hook\smartmenu\collect_providers;
-use theme_boost_union\smartmenu;
-use theme_boost_union\smartmenu_item;
 
 /**
  * Theme Boost Union - Tests for the smart menu location and presentation providers.
@@ -298,9 +296,9 @@ final class provider_test extends advanced_testcase {
     /**
      * Test that the settings of the providers are stored when a menu is saved with the edit form.
      *
-     * @covers \theme_boost_union\smartmenu::manage_instance
-     * @covers \theme_boost_union\smartmenu::add_provider_form_data
-     * @covers \theme_boost_union\smartmenu::duplicate
+     * @covers \theme_boost_union\smartmenu\smartmenu::manage_instance
+     * @covers \theme_boost_union\smartmenu\smartmenu::add_provider_form_data
+     * @covers \theme_boost_union\smartmenu\smartmenu::duplicate
      * @return void
      */
     public function test_menu_providerdata(): void {
@@ -367,8 +365,8 @@ final class provider_test extends advanced_testcase {
     /**
      * Test that the settings of the providers are stored when a menu item is saved with the edit form.
      *
-     * @covers \theme_boost_union\smartmenu_item::manage_instance
-     * @covers \theme_boost_union\smartmenu_item::add_provider_form_data
+     * @covers \theme_boost_union\smartmenu\smartmenu_item::manage_instance
+     * @covers \theme_boost_union\smartmenu\smartmenu_item::add_provider_form_data
      * @return void
      */
     public function test_item_providerdata(): void {
@@ -630,7 +628,7 @@ final class provider_test extends advanced_testcase {
     /**
      * Test that the cached item nodes of a menu are rebuilt when the menu is saved.
      *
-     * @covers \theme_boost_union\smartmenu::manage_instance
+     * @covers \theme_boost_union\smartmenu\smartmenu::manage_instance
      * @return void
      */
     public function test_menu_update_purges_item_cache(): void {
@@ -669,7 +667,7 @@ final class provider_test extends advanced_testcase {
     /**
      * Test that the purges of the smart menu caches because of a changed set of providers are limited.
      *
-     * @covers \theme_boost_union\smartmenu::build_smartmenu
+     * @covers \theme_boost_union\smartmenu\smartmenu::build_smartmenu
      * @return void
      */
     public function test_provider_fingerprint_purge_limit(): void {
@@ -944,7 +942,7 @@ final class provider_test extends advanced_testcase {
      *
      * @covers \theme_boost_union\smartmenu\location\base::menu_supports_inline_mode
      * @covers \theme_boost_union\smartmenu\presentation\base::menu_supports_inline_mode
-     * @covers \theme_boost_union\smartmenu::build
+     * @covers \theme_boost_union\smartmenu\smartmenu::build
      * @return void
      */
     public function test_inline_mode_support(): void {
@@ -1003,7 +1001,7 @@ final class provider_test extends advanced_testcase {
     /**
      * Test that a menu in inline mode is not shown at a location which does not support the inline mode.
      *
-     * @covers \theme_boost_union\smartmenu::group_nodes_by_location
+     * @covers \theme_boost_union\smartmenu\smartmenu::group_nodes_by_location
      */
     public function test_inline_mode_unsupported_location(): void {
         $page = $this->prepare_provider_test();
@@ -1075,8 +1073,8 @@ final class provider_test extends advanced_testcase {
      *
      * @covers \theme_boost_union\smartmenu\location\base::menu_supports_inline_mode
      * @covers \theme_boost_union\smartmenu\presentation\base::menu_supports_inline_mode
-     * @covers \theme_boost_union\smartmenu::group_nodes_by_location
-     * @covers \theme_boost_union\smartmenu::build
+     * @covers \theme_boost_union\smartmenu\smartmenu::group_nodes_by_location
+     * @covers \theme_boost_union\smartmenu\smartmenu::build
      */
     public function test_inline_mode_supported_by_providers(): void {
         $page = $this->prepare_provider_test();
@@ -1149,7 +1147,7 @@ final class provider_test extends advanced_testcase {
      * Test that menu items in submenu mode are only shown in menus with a presentation which supports this mode.
      *
      * @covers \theme_boost_union\smartmenu\presentation\base::item_supports_submenu_mode
-     * @covers \theme_boost_union\smartmenu_item::generate_dynamic_item
+     * @covers \theme_boost_union\smartmenu\smartmenu_item::generate_dynamic_item
      */
     public function test_item_submenu_mode_support(): void {
         global $DB;
@@ -1214,7 +1212,7 @@ final class provider_test extends advanced_testcase {
      * gets the menu items in submenu mode together with their children.
      *
      * @covers \theme_boost_union\smartmenu\presentation\base::item_supports_submenu_mode
-     * @covers \theme_boost_union\smartmenu_item::generate_dynamic_item
+     * @covers \theme_boost_union\smartmenu\smartmenu_item::generate_dynamic_item
      */
     public function test_item_submenu_mode_supported_by_provider(): void {
         $page = $this->prepare_provider_test();

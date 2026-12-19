@@ -261,7 +261,7 @@ define('THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS', 0);
 define('THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP', 1);
 define('THEME_BOOST_UNION_SETTING_TARGETPLATFORM_MWP', 2);
 
-use theme_boost_union\snippets;
+use theme_boost_union\snippets\snippets;
 
 /**
  * Helper function to check if Boost Union or a child theme of Boost Union is active.
@@ -1512,6 +1512,11 @@ function theme_boost_union_parse_uploaded_sippets() {
  * is saved with an icon.
  */
 function theme_boost_union_get_fontawesome_icon_map() {
+    global $CFG;
+
+    // Require own locallib.php.
+    require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
+
     // Init icon mapping with icons which are included in any case.
     $iconmapping = [
         'theme_boost_union:info' => 'fa-info-circle',
@@ -1528,7 +1533,7 @@ function theme_boost_union_get_fontawesome_icon_map() {
     ];
 
     // Get the FontAwesome icons which are used by smart menus currently.
-    $faicons = \theme_boost_union\smartmenu_item::get_all_fa_icons();
+    $faicons = \theme_boost_union\smartmenu\smartmenu_item::get_all_fa_icons();
 
     // Get the list of all Font Awesome icons.
     $allicons = theme_boost_union_build_fa_icon_map();

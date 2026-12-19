@@ -17,14 +17,14 @@
 namespace theme_boost_union;
 
 use advanced_testcase;
-use theme_boost_union\snippets;
+use theme_boost_union\snippets\snippets;
 
 /**
  * Theme Boost Union - Tests for (built-in) SCSS Snippets and snippets class.
  *
  * @package    theme_boost_union
  * @category   test
- * @coversDefaultClass \theme_boost_union\snippets
+ * @coversDefaultClass \theme_boost_union\snippets\snippets
  * @copyright  André Menrath <andre.menrath@uni-graz.at>, 2024 University of Graz
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

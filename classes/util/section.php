@@ -16,7 +16,7 @@
 
 namespace theme_boost_union\util;
 
-use theme_boost_union\coursesettings;
+use theme_boost_union\coursesettings\coursesettings;
 
 /**
  * Theme Boost Union - Section utility class.

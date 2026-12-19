@@ -25,7 +25,7 @@
 namespace theme_boost_union\table;
 
 use core\output\html_writer;
-use theme_boost_union\smartmenu_item;
+use theme_boost_union\smartmenu\smartmenu_item;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -122,7 +122,7 @@ class smartmenus_items extends \core_table\sql_table {
      */
     public function col_type($data) {
         // Get the type.
-        $type = \theme_boost_union\smartmenu_item::get_types($data->type);
+        $type = \theme_boost_union\smartmenu\smartmenu_item::get_types($data->type);
 
         // Return the type as badge.
         return html_writer::tag('span', $type, ['class' => 'badge bg-primary text-light']);
