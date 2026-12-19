@@ -631,6 +631,8 @@ Boost Union's CSS snippets offer a possibility to add small (or slightly larger)
 
 Smart menus allow site administrators to create customizable menus that can be placed in different locations on the site, such as the site main menu, the menu bar and the user menu. The menus can be configured to display different types of content, including links to other pages or resources, category links, or user profile links. On this page, you can create and manage smart menus.
 
+Boost Union itself ships the locations main navigation, menu bar and user menu and the presentation type list. Additional plugins can add further locations and presentation types to the smart menus, see the section "Companion plugins for smart menus" below.
+
 ### Settings page "Recommendations"
 
 Boost Union performs just as well as the entire Moodle instance is configured. On this page, you find recommendations and checks for the optimal Boost Union operation. If you think a particular recommendation does not apply to your instance, you can mute it.
@@ -791,6 +793,14 @@ Boost Union offers the course header image feature where an image can be uploade
 If you want to give your users the possibility to crop the uploaded image directly in Moodle before they are used, you might want to have a look at our plugin tool_imagepicker as a companion plugin. tool_imagepicker provides an enhanced image picker form element which adds an image cropper to the Moodle core file manager. Boost Union uses this element automatically for the mentioned field as soon as tool_imagepicker is installed. tool_imagepicker is only a soft dependency, if it is not installed, Boost Union simply falls back to the plain Moodle core file manager. tool_imagepicker is published on https://moodle.org/plugins/tool_imagepicker and https://github.com/moodle-an-hochschulen/moodle-tool_imagepicker.
 
 
+Companion plugins for smart menus
+---------------------------------
+
+The locations where a smart menu can be shown and the presentation types of a smart menu are realized as providers. As Moodle themes cannot have subplugins, Boost Union offers a hook with which other plugins can add further locations and presentation types to the smart menus, including settings of their own which are shown in the smart menu and smart menu item settings. If you want to build such a plugin, please see docs/developer-guide-smartmenuproviders.md.
+
+If a smart menu uses a location or a presentation type of a plugin which is not installed (anymore), the menu is not shown at this location or is shown as list instead. The menu is flagged in the list of smart menus and keeps the settings of the missing location or presentation type, so that they are in effect again as soon as the plugin is installed again.
+
+
 Expert settings for config.php
 ------------------------------
 
@@ -869,6 +879,8 @@ Having said that, here's the order how all the SCSS code is added to the SCSS st
    * If we are on Moodle Workplace™:\
      * Adds the Boost Union MWP Pre SCSS from disk\
        (which is located on `/local/boost_union_mwp/scss/pre.scss`)
+   * Adds the Pre SCSS of the smart menu location and presentation providers\
+     (which is empty for the built-in providers, but which may be added by additional plugins)
    * Sets several SCSS variables based on Boost Union or Boost Union flavour settings
    * Adds the Boost Union external Pre SCSS\
      (which is set on `/admin/settings.php?section=theme_boost_union_look#theme_boost_union_look_scss`)
@@ -890,6 +902,8 @@ Having said that, here's the order how all the SCSS code is added to the SCSS st
    * If we are on Moodle Workplace™:\
      * Adds the Boost Union MWP Post SCSS from disk\
        (which is located on `/local/boost_union_mwp/scss/post.scss`)
+   * Adds the Post SCSS of the smart menu location and presentation providers\
+     (which is located on `/theme/boost_union/scss/boost_union/smartmenus/` for the built-in providers and which may be added by additional plugins)
    * Adds the Boost Union external SCSS\
      (which is set on `/admin/settings.php?section=theme_boost_union_look#theme_boost_union_look_scss`)
    * Adds the Boost Union SCSS snippets\
