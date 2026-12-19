@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-18 - Bugfix: The course category breadcrumbs were shown twice (completely or partly) in the course header if the Moodle core navigation setting "Show my course categories" was enabled and the user was enrolled in the course or in another course in one of its parent categories (regression from #704), resolves #1544.
 * 2026-12-16 - Bugfix: The Bootstrap color for "danger" of a flavour was also used for all calendar event colors and for the calendar icons color on pages where the flavour applied, resolves #1540.
 * 2026-12-13 - Bugfix: The enrolment icons and the course progress bar did not work well together in the course listing on site home and the category index pages as the icons were squeezed between the progress bar and the percentage text. Now the progress bar takes the full width and the percentage text and the enrolment icons are shown on one line below it, resolves #1131.
 * 2026-12-13 - Glitch: The static cache for the overridden favicon, logo and compact logo in the renderer did not remember a negative result, so the check for a flavour or MWP tenant branding override was repeated with every call. The static cache for the flavour record which is used during the SCSS generation did not remember a missing flavour either and was not keyed by the flavour ID, resolves #1534.
