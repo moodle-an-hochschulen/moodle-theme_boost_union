@@ -6,6 +6,8 @@ Changes
 
 ### Unreleased
 
+* 2026-12-19 - Internal changes: Move the classes \theme_boost_union\smartmenu, \theme_boost_union\smartmenu_item and \theme_boost_union\smartmenu_helper to the namespace \theme_boost_union\smartmenu, the class \theme_boost_union\snippets to the namespace \theme_boost_union\snippets and the classes \theme_boost_union\coursesettings and \theme_boost_union\util\course_settings_transfer to the namespace \theme_boost_union\coursesettings, helps to resolve #1231.\
+               Please note: The old class names still work for the time being, but they are deprecated and trigger a debugging message. Child themes and plugins which use these classes should switch to the new class names (e.g. \theme_boost_union\smartmenu\smartmenu instead of \theme_boost_union\smartmenu).
 * 2026-12-20 - Tests: Restore the Behat checks for the smart menu item rules and for the smart menu item title on mobile devices which were dropped together with the bottom bar on Moodle 5.3, resolves #1547.
 * 2026-12-18 - Internal changes: Move the class \theme_boost_union\smartmenu_helper from smartmenus/menulib.php to classes/smartmenu_helper.php so that it is loaded by the Moodle autoloader.\
                Please note: The file smartmenus/menulib.php does not exist anymore. Child themes and plugins which include this file have to remove the include, the class is available without it.

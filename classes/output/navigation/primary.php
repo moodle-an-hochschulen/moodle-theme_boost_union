@@ -27,7 +27,7 @@ namespace theme_boost_union\output\navigation;
 use renderable;
 use renderer_base;
 use custom_menu;
-use theme_boost_union\smartmenu;
+use theme_boost_union\smartmenu\smartmenu;
 use theme_boost_union\smartmenu\location\base as location_base;
 use theme_boost_union\smartmenu\location\context as location_context;
 use theme_boost_union\smartmenu\provider_registry;
@@ -937,8 +937,8 @@ class primary extends \core\navigation\output\primary {
               WHERE mi.type = :typedynamic
                 AND mi.starredcourses = :starredcourses',
             [
-                'typedynamic' => \theme_boost_union\smartmenu_item::TYPEDYNAMIC,
-                'starredcourses' => \theme_boost_union\smartmenu_item::STARREDCOURSES_ONLY_CLIENT,
+                'typedynamic' => \theme_boost_union\smartmenu\smartmenu_item::TYPEDYNAMIC,
+                'starredcourses' => \theme_boost_union\smartmenu\smartmenu_item::STARREDCOURSES_ONLY_CLIENT,
             ]
         );
 

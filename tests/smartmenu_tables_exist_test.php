@@ -17,6 +17,8 @@
 namespace theme_boost_union;
 
 use advanced_testcase;
+use theme_boost_union\smartmenu\smartmenu;
+use theme_boost_union\smartmenu\smartmenu_item;
 
 /**
  * Theme Boost Union - Tests for the check if the smart menu tables exist already.
@@ -30,7 +32,7 @@ final class smartmenu_tables_exist_test extends advanced_testcase {
     /**
      * Test that the existence of the smart menu tables is derived from the installed plugin version.
      *
-     * @covers \theme_boost_union\smartmenu::tables_exist
+     * @covers \theme_boost_union\smartmenu\smartmenu::tables_exist
      *
      * @return void
      */
@@ -57,7 +59,7 @@ final class smartmenu_tables_exist_test extends advanced_testcase {
      * Test that the FontAwesome icons of the smart menu items are not fetched from the database
      * as long as the smart menu tables do not exist yet.
      *
-     * @covers \theme_boost_union\smartmenu_item::get_all_fa_icons
+     * @covers \theme_boost_union\smartmenu\smartmenu_item::get_all_fa_icons
      *
      * @return void
      */

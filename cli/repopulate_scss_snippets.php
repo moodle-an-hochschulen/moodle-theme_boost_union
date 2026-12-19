@@ -87,7 +87,7 @@ cli_heading('Boost Union: Re-populate built-in SCSS snippets');
 
 // Execute the function to repopulate the SCSS snippets.
 try {
-    \theme_boost_union\snippets::add_builtin_snippets();
+    \theme_boost_union\snippets\snippets::add_builtin_snippets();
     cli_writeln('Success: SCSS snippets have been re-populated in the database.');
 } catch (Exception $e) {
     cli_error('Error: ' . $e->getMessage());

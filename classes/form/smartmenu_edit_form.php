@@ -30,7 +30,7 @@ defined('MOODLE_INTERNAL') || die();
 require_once($CFG->libdir . '/formslib.php');
 require_once($CFG->dirroot . '/cohort/lib.php');
 
-use theme_boost_union\smartmenu;
+use theme_boost_union\smartmenu\smartmenu;
 use theme_boost_union\smartmenu\provider_registry;
 
 /**

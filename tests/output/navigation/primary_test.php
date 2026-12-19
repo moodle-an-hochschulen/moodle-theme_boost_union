@@ -17,8 +17,8 @@
 namespace theme_boost_union\output\navigation;
 
 use advanced_testcase;
-use theme_boost_union\smartmenu;
-use theme_boost_union\smartmenu_item;
+use theme_boost_union\smartmenu\smartmenu;
+use theme_boost_union\smartmenu\smartmenu_item;
 
 /**
  * Theme Boost Union - Tests for the primary navigation renderable.

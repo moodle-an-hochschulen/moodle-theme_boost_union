@@ -22,7 +22,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace theme_boost_union;
+namespace theme_boost_union\coursesettings;
 
 /**
  * Utility class containing static functions for dealing with course-specific settings.

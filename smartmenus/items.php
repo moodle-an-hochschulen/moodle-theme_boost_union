@@ -80,7 +80,7 @@ if ($action !== null && confirm_sesskey()) {
     $id = required_param('id', PARAM_INT);
 
     // Create menu instance. Actions are performed in smartmenu instance.
-    $item = new theme_boost_union\smartmenu_item($id);
+    $item = new theme_boost_union\smartmenu\smartmenu_item($id);
 
     // The actions might be done with more than one DB statements which should have a monolithic effect, so we use a transaction.
     $transaction = $DB->start_delegated_transaction();

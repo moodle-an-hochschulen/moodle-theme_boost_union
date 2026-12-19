@@ -22,7 +22,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace theme_boost_union\util;
+namespace theme_boost_union\coursesettings;
 
 /**
  * Course settings helper for backup/restore operations.
@@ -52,7 +52,7 @@ class course_settings_transfer {
         }
 
         // If the given setting is not a known course-specific setting, return.
-        $validsettings = \theme_boost_union\coursesettings::get_course_setting_names();
+        $validsettings = \theme_boost_union\coursesettings\coursesettings::get_course_setting_names();
         if (!in_array($data->name, $validsettings)) {
             return;
         }
@@ -61,7 +61,7 @@ class course_settings_transfer {
         // The value might come from a backup file and backup files can be crafted, so it must not be stored unchecked.
         // We validate against all options here, including the ones which are currently excluded by the admin, as
         // excluded options are handled when the setting is read.
-        if (!\theme_boost_union\coursesettings::is_valid_course_setting_value($data->name, $data->value)) {
+        if (!\theme_boost_union\coursesettings\coursesettings::is_valid_course_setting_value($data->name, $data->value)) {
             return;
         }
 
@@ -92,7 +92,7 @@ class course_settings_transfer {
      */
     public static function transfer_course_settings(array $originalsettings, int $newcourseid): void {
         // Get the course override settings which we handle.
-        $coursesettings = \theme_boost_union\coursesettings::get_course_settings_config();
+        $coursesettings = \theme_boost_union\coursesettings\coursesettings::get_course_settings_config();
 
         // Get new course context.
         $newcontext = \context_course::instance($newcourseid);
@@ -170,7 +170,7 @@ class course_settings_transfer {
         $newcontext = \context_course::instance($newcourseid);
 
         // Get all file areas used by the theme for course specific file uploads.
-        $fileareas = \theme_boost_union\coursesettings::get_course_filearea_config();
+        $fileareas = \theme_boost_union\coursesettings\coursesettings::get_course_filearea_config();
 
         // Iterate through each file area and transfer files.
         foreach ($fileareas as $filearea => $config) {

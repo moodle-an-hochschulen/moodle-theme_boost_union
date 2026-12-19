@@ -18,7 +18,7 @@ namespace theme_boost_union\smartmenu\location;
 
 use core\output\renderer_base;
 use theme_boost_union\output\navigation\primary;
-use theme_boost_union\smartmenu;
+use theme_boost_union\smartmenu\smartmenu;
 
 /**
  * Theme Boost Union - Context which is handed over to a smart menu location provider when it has to render its menus.

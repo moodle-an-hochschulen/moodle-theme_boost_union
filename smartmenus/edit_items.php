@@ -63,7 +63,7 @@ if ($menuid == null && $id !== null) {
 }
 
 // Get the menu record in the format which the smart menu classes and the location and presentation providers use.
-$menurecord = theme_boost_union\smartmenu::get_menu($menu->id);
+$menurecord = theme_boost_union\smartmenu\smartmenu::get_menu($menu->id);
 
 // Prepare the page.
 $PAGE->set_context($context);
@@ -87,7 +87,7 @@ if ($menuid == null && $id !== null) {
 }
 
 // Prepare the next menu item id based on the last item ID (if no menu items exist yet, the last item is 0).
-$lastmenu = theme_boost_union\smartmenu_item::get_lastitem($menu->id);
+$lastmenu = theme_boost_union\smartmenu\smartmenu_item::get_lastitem($menu->id);
 $nextorder = isset($lastmenu->sortorder) ? $lastmenu->sortorder + 1 : 1;
 
 // Prepare form URL.
@@ -122,7 +122,7 @@ if ($id != null) {
 if ($data = $form->get_data()) {
     // Handle form results.
     // The location and presentation providers of the menu process their form elements while the menu item is saved.
-    $result = theme_boost_union\smartmenu_item::manage_instance($data, true);
+    $result = theme_boost_union\smartmenu\smartmenu_item::manage_instance($data, true);
     if ($result) {
         // Redirect to menu item list.
         redirect(new core\url('/theme/boost_union/smartmenus/items.php', ['menu' => $menu->id]));
@@ -137,9 +137,9 @@ if ($data = $form->get_data()) {
 // If a menu item ID is given.
 if ($id !== null && $id > 0) {
     // Fetch the data for the menu item.
-    if ($record = theme_boost_union\smartmenu_item::instance($id)->get_item()) {
+    if ($record = theme_boost_union\smartmenu\smartmenu_item::instance($id)->get_item()) {
         // Add the settings of the location and presentation providers to the menu item data.
-        $record = theme_boost_union\smartmenu_item::add_provider_form_data($menurecord, $record);
+        $record = theme_boost_union\smartmenu\smartmenu_item::add_provider_form_data($menurecord, $record);
 
         // Set the menu data to the menu edit form.
         $form->set_data($record);
@@ -157,7 +157,7 @@ if ($id !== null && $id > 0) {
 // Otherwise, if a new menu item is created.
 if ($id === null || $id <= 0) {
     // Let the location and presentation providers prepare their form elements (e.g. their draft file areas).
-    $form->set_data(theme_boost_union\smartmenu_item::add_provider_form_data($menurecord));
+    $form->set_data(theme_boost_union\smartmenu\smartmenu_item::add_provider_form_data($menurecord));
 }
 
 // Start page output.

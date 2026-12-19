@@ -26,7 +26,7 @@
 
 namespace theme_boost_union\table;
 
-use theme_boost_union\snippets;
+use theme_boost_union\snippets\snippets;
 
 defined('MOODLE_INTERNAL') || die();
 

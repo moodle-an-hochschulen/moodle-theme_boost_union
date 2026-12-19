@@ -24,6 +24,8 @@
 
 namespace theme_boost_union;
 
+use theme_boost_union\smartmenu\smartmenu_helper;
+
 /**
  * Observer class containing methods monitoring various events.
  *
@@ -240,9 +242,9 @@ class eventobservers {
         $originalsettings = $DB->get_records('theme_boost_union_course', ['courseid' => $originalcourseid]);
 
         // Transfer course settings from original course to new course.
-        \theme_boost_union\util\course_settings_transfer::transfer_course_settings($originalsettings, $newcourseid);
+        \theme_boost_union\coursesettings\course_settings_transfer::transfer_course_settings($originalsettings, $newcourseid);
 
         // Transfer course files from original course to new course.
-        \theme_boost_union\util\course_settings_transfer::transfer_course_files($originalcourseid, $newcourseid);
+        \theme_boost_union\coursesettings\course_settings_transfer::transfer_course_files($originalcourseid, $newcourseid);
     }
 }
