@@ -24,9 +24,6 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-// Require flavours library.
-require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
-
 // Pick the navbar color from the global setting.
 $navbarcolorsetting = get_config('theme_boost_union', 'navbarcolor');
 
@@ -43,7 +40,7 @@ if (\theme_boost_union\local\mwp::extension_present() == true) {
 }
 
 // If any flavour applies to this page and defines a non-empty navbar color.
-$flavour = theme_boost_union_get_flavour_which_applies();
+$flavour = \theme_boost_union\flavours\flavours::get_flavour_which_applies();
 // If a flavour applies to this page and if a navbar color is set in the flavour.
 if (
     $flavour != null &&

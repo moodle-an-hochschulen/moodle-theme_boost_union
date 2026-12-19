@@ -261,6 +261,7 @@ define('THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS', 0);
 define('THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP', 1);
 define('THEME_BOOST_UNION_SETTING_TARGETPLATFORM_MWP', 2);
 
+use theme_boost_union\flavours\flavours;
 use theme_boost_union\snippets\snippets;
 
 /**
@@ -497,12 +498,6 @@ function theme_boost_union_get_pre_scss($theme) {
         $flavourid = null;
     }
 
-    // If any flavour applies to this page.
-    if ($flavourid != null) {
-        // Require flavours library.
-        require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
-    }
-
     // Initialize SCSS code.
     $scss = '';
 
@@ -601,7 +596,7 @@ function theme_boost_union_get_pre_scss($theme) {
         // If any flavour applies to this page and if the configurable can be overridden by flavours.
         if ($flavourid != null && array_key_exists($configkey, $flavourconfigurable)) {
             // Get the flavour config value for the given flavour id.
-            $flavourvalue = theme_boost_union_get_flavour_config_item_for_flavourid(
+            $flavourvalue = flavours::get_flavour_config_item_for_flavourid(
                 $flavourid,
                 $flavourconfigurable[$configkey]
             );
@@ -652,7 +647,7 @@ function theme_boost_union_get_pre_scss($theme) {
         // If any flavour applies to this page.
         if ($flavourid != null) {
             // Get color setting from flavour.
-            $activityiconcolorflavour = theme_boost_union_get_flavour_config_item_for_flavourid(
+            $activityiconcolorflavour = flavours::get_flavour_config_item_for_flavourid(
                 $flavourid,
                 'look_aicol' . $purpose
             );
@@ -692,7 +687,7 @@ function theme_boost_union_get_pre_scss($theme) {
 
     // If any flavour applies to this page.
     if ($flavourid != null) {
-        $buttonbrandcolorflavour = theme_boost_union_get_flavour_config_item_for_flavourid($flavourid, 'look_buttonbrandcolor');
+        $buttonbrandcolorflavour = flavours::get_flavour_config_item_for_flavourid($flavourid, 'look_buttonbrandcolor');
         if (!empty($buttonbrandcolorflavour)) {
             $buttonbrandcolor = $buttonbrandcolorflavour;
         }
@@ -724,7 +719,7 @@ function theme_boost_union_get_pre_scss($theme) {
 
     // If any flavour applies to this page.
     if ($flavourid != null) {
-        $brandedgraytonesflavour = theme_boost_union_get_flavour_config_item_for_flavourid($flavourid, 'look_brandedgraytones');
+        $brandedgraytonesflavour = flavours::get_flavour_config_item_for_flavourid($flavourid, 'look_brandedgraytones');
         if (!empty($brandedgraytonesflavour) && $brandedgraytonesflavour !== THEME_BOOST_UNION_SETTING_SELECT_NOCHANGE) {
             $brandedgraytones = $brandedgraytonesflavour;
         }
@@ -752,7 +747,7 @@ function theme_boost_union_get_pre_scss($theme) {
         // If any flavour applies to this page.
         if ($flavourid != null) {
             // Check if a brand color is set in the flavour.
-            $flavourbrandcolor = theme_boost_union_get_flavour_config_item_for_flavourid($flavourid, 'look_brandcolor');
+            $flavourbrandcolor = flavours::get_flavour_config_item_for_flavourid($flavourid, 'look_brandcolor');
             if (!empty($flavourbrandcolor)) {
                 $effectivebrandcolor = $flavourbrandcolor;
             }
@@ -818,7 +813,7 @@ SCSS;
     // If any flavour applies to this page.
     if ($flavourid != null) {
         // If there is any raw Pre SCSS in the flavour.
-        $flavourrawscsspre = theme_boost_union_get_flavour_config_item_for_flavourid($flavourid, 'look_rawscsspre');
+        $flavourrawscsspre = flavours::get_flavour_config_item_for_flavourid($flavourid, 'look_rawscsspre');
         // Append it to the SCSS stack.
         if ($flavourrawscsspre != null && !empty($flavourrawscsspre)) {
             $scss .= $flavourrawscsspre;
@@ -854,12 +849,6 @@ function theme_boost_union_get_extra_scss($theme) {
         $flavourid = $themeboostunionappliedflavour;
     } else {
         $flavourid = null;
-    }
-
-    // If any flavour applies to this page.
-    if ($flavourid != null) {
-        // Require flavours library.
-        require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
     }
 
     // Initialize extra SCSS.
@@ -997,7 +986,7 @@ function theme_boost_union_get_extra_scss($theme) {
     // So, if any flavour applies to this page.
     if ($flavourid != null) {
         // And if the flavour has a background image.
-        $backgroundimage = theme_boost_union_get_flavour_config_item_for_flavourid($flavourid, 'look_backgroundimage');
+        $backgroundimage = flavours::get_flavour_config_item_for_flavourid($flavourid, 'look_backgroundimage');
         if ($backgroundimage != null && !empty($backgroundimage)) {
             // Compose the URL to the flavour's background image.
             $backgroundimageurl = moodle_url::make_pluginfile_url(
@@ -1016,7 +1005,7 @@ function theme_boost_union_get_extra_scss($theme) {
             $content .= '}';
         }
         // And if a background image position is set in the flavour.
-        $backgroundimageposition = theme_boost_union_get_flavour_config_item_for_flavourid(
+        $backgroundimageposition = flavours::get_flavour_config_item_for_flavourid(
             $flavourid,
             'look_backgroundimagepos'
         );
@@ -1045,7 +1034,7 @@ function theme_boost_union_get_extra_scss($theme) {
     // If any flavour applies to this page.
     if ($flavourid != null) {
         // If there is any raw SCSS in the flavour.
-        $flavourrawscss = theme_boost_union_get_flavour_config_item_for_flavourid($flavourid, 'look_rawscss');
+        $flavourrawscss = flavours::get_flavour_config_item_for_flavourid($flavourid, 'look_rawscss');
         // Append it to the SCSS stack.
         if ($flavourrawscss != null && !empty($flavourrawscss)) {
             $content .= $flavourrawscss;
@@ -1430,15 +1419,12 @@ function theme_boost_union_alter_css_urls(&$urls, $skipmwpcheck = false) {
         }
     }
 
-    // Require flavours library.
-    require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
-
     // In the original code, Bas commented: "No CSS switch during behat runs, or it will take ages to run a scenario."
     // While there is a reason for this in Bas' context, We do not have to care about this as we do only change the URL
     // if a flavour applies and in these cases, the CSS must be switched in any case.
 
     // If any flavour applies to this page.
-    $flavour = theme_boost_union_get_flavour_which_applies();
+    $flavour = flavours::get_flavour_which_applies();
     if ($flavour != null) {
         // If theme designer mode is on.
         if (!empty($CFG->themedesignermode)) {

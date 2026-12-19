@@ -25,9 +25,6 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-// Require flavours library.
-require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
-
 // Add marker to hide the footnote when printing to templatecontext.
 // This is done before any of the early returns below as the footnote container may also be shown by the
 // static pages and accessibility pages includes if they add links to the footnote, even if the footnote text is empty.
@@ -70,7 +67,7 @@ if (\theme_boost_union\local\mwp::extension_present() == true) {
 }
 
 // If any flavour applies to this page and defines a non-empty footnote.
-$flavour = theme_boost_union_get_flavour_which_applies();
+$flavour = \theme_boost_union\flavours\flavours::get_flavour_which_applies();
 if ($flavour !== null && !html_is_blank($flavour->content_footnote)) {
     // Override the footnote setting with the flavour specific footnote.
     $footnotesetting = $flavour->content_footnote;

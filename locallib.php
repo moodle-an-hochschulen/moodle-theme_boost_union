@@ -23,6 +23,7 @@
  */
 
 use theme_boost_union\coursesettings\coursesettings;
+use theme_boost_union\flavours\flavours;
 
 /**
  * Get the options array for Yes / No select settings.
@@ -2186,7 +2187,7 @@ function theme_boost_union_get_scss_navbar($theme, $flavourid = null) {
 
     // If a flavour applies.
     if ($flavourid != null) {
-        $navbarcolorflavour = theme_boost_union_get_flavour_config_item_for_flavourid($flavourid, 'look_navbarcolor');
+        $navbarcolorflavour = flavours::get_flavour_config_item_for_flavourid($flavourid, 'look_navbarcolor');
         if (!empty($navbarcolorflavour) && $navbarcolorflavour != THEME_BOOST_UNION_SETTING_SELECT_NOCHANGE) {
             $navbarcolorsetting = $navbarcolorflavour;
         }
@@ -2212,7 +2213,7 @@ function theme_boost_union_get_scss_navbar($theme, $flavourid = null) {
 
         // If a flavour applies.
         if ($flavourid != null) {
-            $navbartintflavour = theme_boost_union_get_flavour_config_item_for_flavourid($flavourid, 'look_navbartint');
+            $navbartintflavour = flavours::get_flavour_config_item_for_flavourid($flavourid, 'look_navbartint');
             if (!empty($navbartintflavour)) {
                 $navbartintsetting = $navbartintflavour;
             }

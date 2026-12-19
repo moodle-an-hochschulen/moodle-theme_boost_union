@@ -30,7 +30,6 @@ require(__DIR__ . '/../../../config.php');
 // Require plugin libraries.
 require_once($CFG->dirroot . '/theme/boost_union/lib.php');
 require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
 
 // Get parameters.
 $action = required_param('action', PARAM_TEXT);
@@ -144,10 +143,10 @@ switch ($action) {
             );
 
             // Get the files again to remember the filenames (and ignore the dot folder in the filearea).
-            $looklogofilename = theme_boost_union_flavours_get_filename('look_logo', $id);
-            $looklogocompactfilename = theme_boost_union_flavours_get_filename('look_logocompact', $id);
-            $faviconfilename = theme_boost_union_flavours_get_filename('look_favicon', $id);
-            $backgroundimagefilename = theme_boost_union_flavours_get_filename('look_backgroundimage', $id);
+            $looklogofilename = \theme_boost_union\flavours\flavours::get_filename('look_logo', $id);
+            $looklogocompactfilename = \theme_boost_union\flavours\flavours::get_filename('look_logocompact', $id);
+            $faviconfilename = \theme_boost_union\flavours\flavours::get_filename('look_favicon', $id);
+            $backgroundimagefilename = \theme_boost_union\flavours\flavours::get_filename('look_backgroundimage', $id);
 
             // Update the database record to include the file names.
             $updaterecord = $DB->get_record('theme_boost_union_flavours', ['id' => $id]);
@@ -248,10 +247,10 @@ switch ($action) {
             );
 
             // Get the files again to remember the filenames (and ignore the dot folder in the filearea).
-            $looklogofilename = theme_boost_union_flavours_get_filename('look_logo', $id);
-            $looklogocompactfilename = theme_boost_union_flavours_get_filename('look_logocompact', $id);
-            $faviconfilename = theme_boost_union_flavours_get_filename('look_favicon', $id);
-            $backgroundimagefilename = theme_boost_union_flavours_get_filename('look_backgroundimage', $id);
+            $looklogofilename = \theme_boost_union\flavours\flavours::get_filename('look_logo', $id);
+            $looklogocompactfilename = \theme_boost_union\flavours\flavours::get_filename('look_logocompact', $id);
+            $faviconfilename = \theme_boost_union\flavours\flavours::get_filename('look_favicon', $id);
+            $backgroundimagefilename = \theme_boost_union\flavours\flavours::get_filename('look_backgroundimage', $id);
 
             // Update the database record to include the file names.
             $updaterecord = $DB->get_record('theme_boost_union_flavours', ['id' => $id]);

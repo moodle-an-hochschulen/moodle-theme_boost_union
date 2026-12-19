@@ -36,6 +36,7 @@ use core\hook\output\before_standard_footer_html_generation;
 use core\output\html_writer;
 use core_block\output\block_contents;
 use theme_boost_union\coursesettings\coursesettings;
+use theme_boost_union\flavours\flavours;
 use theme_boost_union\util\course;
 
 defined('MOODLE_INTERNAL') || die();
@@ -101,11 +102,8 @@ class core_renderer extends core_renderer_intermediate {
 
             // Otherwise.
         } else {
-            // Require flavours library.
-            require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
-
             // If any flavour applies to this page.
-            $flavour = theme_boost_union_get_flavour_which_applies();
+            $flavour = flavours::get_flavour_which_applies();
             if ($flavour != null) {
                 // If the flavour has a favicon set.
                 if ($flavour->look_favicon != null) {
@@ -210,11 +208,8 @@ class core_renderer extends core_renderer_intermediate {
 
             // Otherwise.
         } else {
-            // Require flavours library.
-            require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
-
             // If any flavour applies to this page.
-            $flavour = theme_boost_union_get_flavour_which_applies();
+            $flavour = flavours::get_flavour_which_applies();
             if ($flavour != null) {
                 // If the flavour has a logo set.
                 if ($flavour->look_logo != null) {
@@ -348,11 +343,8 @@ class core_renderer extends core_renderer_intermediate {
 
             // Otherwise.
         } else {
-            // Require flavours library.
-            require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
-
             // If any flavour applies to this page.
-            $flavour = theme_boost_union_get_flavour_which_applies();
+            $flavour = flavours::get_flavour_which_applies();
             if ($flavour != null) {
                 // If the flavour has a compact logo set.
                 if ($flavour->look_logocompact != null) {
@@ -463,7 +455,6 @@ class core_renderer extends core_renderer_intermediate {
 
         // Require local libraries.
         require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-        require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
 
         if (!is_array($additionalclasses)) {
             $additionalclasses = explode(' ', $additionalclasses);
@@ -493,7 +484,7 @@ class core_renderer extends core_renderer_intermediate {
         // If there is a flavour applied to this page, add the flavour ID as additional body class.
         // Boost Union itself does not need this class for applying the flavour to the page (yet).
         // However, theme designers might want to use it.
-        $flavour = theme_boost_union_get_flavour_which_applies();
+        $flavour = flavours::get_flavour_which_applies();
         if ($flavour != null) {
             $additionalclasses[] = 'flavour' . '-' . $flavour->id;
         }

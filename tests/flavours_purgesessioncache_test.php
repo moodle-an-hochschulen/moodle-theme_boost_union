@@ -17,6 +17,7 @@
 namespace theme_boost_union;
 
 use advanced_testcase;
+use theme_boost_union\flavours\flavours;
 
 /**
  * Theme Boost Union - Tests for the flag to purge the flavours session cache.
@@ -43,12 +44,12 @@ final class flavours_purgesessioncache_test extends advanced_testcase {
      * Test that the flag to purge the flavours session cache is set when the cohort membership of a user changes
      * and that it is removed again after the flavour which applies has been determined for this user.
      *
-     * The test has to run in a separate process as theme_boost_union_get_flavour_which_applies() remembers
+     * The test has to run in a separate process as flavours::get_flavour_which_applies() remembers
      * the flavour which applies in static variables.
      *
      * @covers \theme_boost_union\eventobservers::cohort_member_added
      * @covers \theme_boost_union\eventobservers::cohort_member_removed
-     * @covers ::theme_boost_union_get_flavour_which_applies
+     * @covers \theme_boost_union\flavours\flavours::get_flavour_which_applies
      * @dataProvider cohort_membership_change_provider
      * @runInSeparateProcess
      *
@@ -59,7 +60,6 @@ final class flavours_purgesessioncache_test extends advanced_testcase {
         global $CFG, $DB, $PAGE;
 
         require_once($CFG->dirroot . '/cohort/lib.php');
-        require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
 
         $this->resetAfterTest();
 
@@ -95,7 +95,7 @@ final class flavours_purgesessioncache_test extends advanced_testcase {
         $this->setUser($user);
         $PAGE->set_url('/my/');
         $PAGE->set_course(get_site());
-        theme_boost_union_get_flavour_which_applies();
+        flavours::get_flavour_which_applies();
 
         // Afterwards, the flag must be removed again, both from the database and from the user's preferences.
         $this->assertFalse($DB->record_exists('user_preferences', $params));
