@@ -27,9 +27,6 @@ defined('MOODLE_INTERNAL') || die();
 // Require course library.
 require_once($CFG->dirroot . '/course/lib.php');
 
-// Require own locallib.php.
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-
 /**
  * Class for composing the additional block regions for the mustach templates.
  *
@@ -45,13 +42,13 @@ class additionalregions {
 
     /**
      * Constructor.
-     * Get the all regions in theme_boost_union_get_additional_regions function.
+     * Get the all regions in \theme_boost_union\util\blockregions::get_additional_regions method.
      */
     public function __construct() {
         global $PAGE;
 
         $pageregions = $PAGE->blocks->get_regions();
-        $this->regions = theme_boost_union_get_additional_regions($pageregions);
+        $this->regions = \theme_boost_union\util\blockregions::get_additional_regions($pageregions);
     }
 
     /**

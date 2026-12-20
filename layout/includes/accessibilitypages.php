@@ -25,9 +25,6 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-// Require the necessary libraries.
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-
 $config = get_config('theme_boost_union');
 
 // The accessibility pages to be supported.
@@ -91,7 +88,8 @@ foreach ($pages as $page) {
         }
 
         // Add the page link and page title to the templatecontext.
-        $templatecontext['accessibility' . $page . 'link'] = theme_boost_union_get_accessibility_link($page);
-        $templatecontext['accessibility' . $page . 'pagetitle'] = theme_boost_union_get_accessibility_pagetitle($page);
+        $templatecontext['accessibility' . $page . 'link'] = \theme_boost_union\util\accessibility::get_accessibility_link($page);
+        $templatecontext['accessibility' . $page . 'pagetitle'] =
+                \theme_boost_union\util\accessibility::get_accessibility_pagetitle($page);
     }
 }

@@ -27,7 +27,6 @@ require_once(__DIR__ . '/../../config.php');
 
 // Require the necessary libraries.
 require_once($CFG->dirroot . '/theme/boost_union/lib.php');
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
 
 // Require login and sesskey.
 require_login();
@@ -56,7 +55,7 @@ if (get_config('theme_boost_union', 'infobanner' . $no . 'dismissible') != true)
 // If we already have a confirmation.
 if ($confirm == true) {
     // Reset visibility of the given info banner.
-    $resetresult = theme_boost_union_infobanner_reset_visibility($no);
+    $resetresult = \theme_boost_union\util\infobanner::infobanner_reset_visibility($no);
 
     // Redirect with a nice message.
     $redirecturl = new core\url(

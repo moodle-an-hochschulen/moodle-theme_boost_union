@@ -27,8 +27,11 @@ defined('MOODLE_INTERNAL') || die();
 // Let codechecker ignore this file. We prefer being able to diff this file easily than to make codechecker happy.
 // phpcs:disable NormalizedArrays.Arrays.CommaAfterLast.MissingMultiLine
 
-// Require own locallib.php.
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
+// Actively require the block regions class file.
+// We use require_once() to load the class actively, bypassing Moodle's autoloader and its class cache.
+// As this file is processed on every page, this avoids a fatal error on every page if the plugin files were updated
+// from a release without this class to a release with this class, but the Moodle upgrade has not been run yet.
+require_once($CFG->dirroot . '/theme/boost_union/classes/util/blockregions.php');
 
 $THEME->name = 'boost_union';
 $THEME->sheets = [];
@@ -63,58 +66,58 @@ $THEME->layouts = [
     // Standard layout with blocks.
     'standard' => [
         'file' => 'drawers.php',
-        'regions' => theme_boost_union_get_block_regions('standard'),
+        'regions' => \theme_boost_union\util\blockregions::get_block_regions('standard'),
         'defaultregion' => 'side-pre',
     ],
     // Main course page.
     'course' => [
         'file' => 'drawers.php',
-        'regions' => theme_boost_union_get_block_regions('course'),
+        'regions' => \theme_boost_union\util\blockregions::get_block_regions('course'),
         'defaultregion' => 'side-pre',
         'options' => ['langmenu' => true],
     ],
     'coursecategory' => [
         'file' => 'drawers.php',
-        'regions' => theme_boost_union_get_block_regions('coursecategory'),
+        'regions' => \theme_boost_union\util\blockregions::get_block_regions('coursecategory'),
         'defaultregion' => 'side-pre',
     ],
     // Part of course, typical for modules - default page layout if $cm specified in require_login().
     'incourse' => [
         'file' => 'drawers.php',
-        'regions' => theme_boost_union_get_block_regions('incourse'),
+        'regions' => \theme_boost_union\util\blockregions::get_block_regions('incourse'),
         'defaultregion' => 'side-pre',
     ],
     // The site home page.
     'frontpage' => [
         'file' => 'drawers.php',
-        'regions' => theme_boost_union_get_block_regions('frontpage'),
+        'regions' => \theme_boost_union\util\blockregions::get_block_regions('frontpage'),
         'defaultregion' => 'side-pre',
         'options' => ['nonavbar' => true],
     ],
     // Server administration scripts.
     'admin' => [
         'file' => 'drawers.php',
-        'regions' => theme_boost_union_get_block_regions('admin'),
+        'regions' => \theme_boost_union\util\blockregions::get_block_regions('admin'),
         'defaultregion' => 'side-pre',
     ],
     // My courses page.
     'mycourses' => [
         'file' => 'drawers.php',
-        'regions' => theme_boost_union_get_block_regions('mycourses'),
+        'regions' => \theme_boost_union\util\blockregions::get_block_regions('mycourses'),
         'defaultregion' => 'side-pre',
         'options' => ['nonavbar' => true],
     ],
     // My dashboard page.
     'mydashboard' => [
         'file' => 'drawers.php',
-        'regions' => theme_boost_union_get_block_regions('mydashboard'),
+        'regions' => \theme_boost_union\util\blockregions::get_block_regions('mydashboard'),
         'defaultregion' => 'side-pre',
         'options' => ['nonavbar' => true, 'langmenu' => true],
     ],
     // My public page.
     'mypublic' => [
         'file' => 'drawers.php',
-        'regions' => theme_boost_union_get_block_regions('mypublic'),
+        'regions' => \theme_boost_union\util\blockregions::get_block_regions('mypublic'),
         'defaultregion' => 'side-pre',
     ],
     'login' => [
@@ -176,7 +179,7 @@ $THEME->layouts = [
     // The pagelayout used for reports.
     'report' => [
         'file' => 'drawers.php',
-        'regions' => theme_boost_union_get_block_regions('report'),
+        'regions' => \theme_boost_union\util\blockregions::get_block_regions('report'),
         'defaultregion' => 'side-pre',
     ],
     // The pagelayout used for safebrowser and securewindow.

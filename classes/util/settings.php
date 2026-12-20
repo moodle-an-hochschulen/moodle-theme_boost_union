@@ -372,19 +372,6 @@ class settings {
     }
 
     /**
-     * Helper function which returns an array of login methods on the login page.
-     *
-     * @return array
-     */
-    public static function get_loginpage_methods() {
-        return [1 => 'local',
-                2 => 'idp',
-                3 => 'firsttimesignup',
-                4 => 'guest',
-        ];
-    }
-
-    /**
      * Helper function to generate HTML for an alert when Boost Union is not the active theme,
      * but someone tries to access Boost Union's settings.
      *
@@ -667,5 +654,97 @@ class settings {
 
         // And remember that fact.
         $initialized = true;
+    }
+
+    /**
+     * Helper function to compare either infobanner or tiles or slides orders.
+     *
+     * @param int $a The first value
+     * @param int $b The second value
+     *
+     * @return boolean.
+     */
+    public static function compare_order($a, $b) {
+        // If the same 'order' attribute is given to both items.
+        if ($a->order == $b->order) {
+            // We have to compare the 'no' attribute.
+            // This way, we make sure that the item which is presented first in the admin settings is still placed first in the
+            // ordered list even if the same order is configured.
+            return ($a->no < $b->no) ? -1 : 1;
+        }
+
+        // Otherwise, compare both items based on their 'order' attribute.
+        return ($a->order < $b->order) ? -1 : 1;
+    }
+
+    /**
+     * Helper function which extracts and returns the pluginname for the given callback name.
+     * This function simply differentiates between real plugins and core components.
+     * The result is especially used in the footersuppressstandardfooter_* feature.
+     *
+     * @param array $callback The callback.
+     * @return string
+     */
+    public static function get_pluginname_from_callbackname($callback) {
+        // If the component is 'core', things are somehow different.
+        if ($callback['component'] == 'core') {
+            $hookexplode = explode('::', $callback['callback']);
+            $pluginname = array_shift($hookexplode);
+        } else {
+            $pluginname = $callback['component'];
+        }
+
+        return $pluginname;
+    }
+
+    /**
+     * Helper function to check if a hook callback is disabled via $CFG->hooks_callback_overrides.
+     *
+     * @param string $callbackstring The callback string to check (e.g. 'tool_dataprivacy\\hook_callbacks::standard_footer_html')
+     * @return bool True if the callback is disabled in config.php, false otherwise.
+     */
+    public static function is_callback_disabled_in_config($callbackstring) {
+        global $CFG;
+
+        // Check if the callback is disabled via $CFG->hooks_callback_overrides.
+        if (
+            isset($CFG->hooks_callback_overrides[\core\hook\output\before_standard_footer_html_generation::class]) &&
+            // phpcs:disable moodle.Files.LineLength.TooLong
+            isset($CFG->hooks_callback_overrides[\core\hook\output\before_standard_footer_html_generation::class][$callbackstring]) &&
+            isset($CFG->hooks_callback_overrides[\core\hook\output\before_standard_footer_html_generation::class][$callbackstring]['disabled']) &&
+            // phpcs:disable moodle.Files.LineLength.TooLong
+            $CFG->hooks_callback_overrides[\core\hook\output\before_standard_footer_html_generation::class][$callbackstring]['disabled'] === true
+        ) {
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
+     * Helper function which is called from settings.php as callback if a footersuppressstandardfooter_ setting has changed.
+     * It checks all Boost Union settings to determine if any hook suppression settings are active and caches the result.
+     *
+     * @return bool True if there are hook suppression settings active, false otherwise.
+     */
+    public static function reset_hooksuppress_cache() {
+        // Get the cache.
+        $cache = \cache::make('theme_boost_union', 'hooksuppress');
+
+        // Check all Boost Union settings to determine if any hook suppression settings are active.
+        $boostunionconfig = get_config('theme_boost_union');
+        $hashooksuppresssettings = false;
+        foreach ($boostunionconfig as $key => $value) {
+            if (str_starts_with($key, 'footersuppressstandardfooter_') && $value == THEME_BOOST_UNION_SETTING_SELECT_YES) {
+                $hashooksuppresssettings = true;
+                break;
+            }
+        }
+
+        // Cache the result (as integer: 1 = true, 0 = false, because cache returns false for empty values).
+        $cache->set('hashooksuppresssettings', $hashooksuppresssettings ? 1 : 0);
+
+        // Return the result.
+        return $hashooksuppresssettings;
     }
 }

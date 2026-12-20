@@ -25,9 +25,6 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-// Require the necessary libraries.
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-
 // Get theme config.
 $config = get_config('theme_boost_union');
 
@@ -64,7 +61,7 @@ for ($i = 1; $i <= THEME_BOOST_UNION_SETTING_ADVERTISEMENTTILES_COUNT; $i++) {
         }
 
         // Get and set the tile's background image.
-        $bgimage = theme_boost_union_get_urloftilebackgroundimage($i);
+        $bgimage = \theme_boost_union\util\advertisementtiles::get_urloftilebackgroundimage($i);
 
         // Get and set the tile's background image position.
         $bgimageposition = $config->{'tile' . $i . 'backgroundimageposition'};
@@ -149,7 +146,7 @@ if ($templatecontext['showadvtiles'] == true) {
     $templatecontext['advtileslayoutclass'] = $colclass;
 
     // Reorder the tiles based on their order settings.
-    usort($advertisementtiles, 'theme_boost_union_compare_order');
+    usort($advertisementtiles, [\theme_boost_union\util\settings::class, 'compare_order']);
 
     // Add advertisement tiles data to templatecontext.
     $templatecontext['advtiles'] = $advertisementtiles;

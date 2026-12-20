@@ -24,9 +24,6 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-// Require the necessary libraries.
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-
 $config = get_config('theme_boost_union');
 
 // The static pages to be supported.
@@ -74,7 +71,7 @@ foreach ($staticpages as $staticpage) {
         }
 
         // Add the page link and page title to the templatecontext.
-        $templatecontext[$staticpage . 'link'] = theme_boost_union_get_staticpage_link($staticpage);
-        $templatecontext[$staticpage . 'pagetitle'] = theme_boost_union_get_staticpage_pagetitle($staticpage);
+        $templatecontext[$staticpage . 'link'] = \theme_boost_union\util\staticpages::get_staticpage_link($staticpage);
+        $templatecontext[$staticpage . 'pagetitle'] = \theme_boost_union\util\staticpages::get_staticpage_pagetitle($staticpage);
     }
 }

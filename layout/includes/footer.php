@@ -205,7 +205,7 @@ if (
         // Add marker to show this link.
         $templatecontext['accessibilitybutton'] = true;
         $templatecontext['accessibilitybuttonlink'] = new \core\url('/theme/boost_union/accessibility/support.php');
-        $templatecontext['accessibilitybuttonsrlinktitle'] = theme_boost_union_get_accessibility_srlinktitle();
+        $templatecontext['accessibilitybuttonsrlinktitle'] = \theme_boost_union\util\accessibility::get_accessibility_srlinktitle();
     }
 
     // Otherwise.

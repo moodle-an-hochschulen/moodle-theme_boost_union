@@ -35,18 +35,32 @@ namespace theme_boost_union\local\hook\output;
  */
 class before_standard_top_of_body_html_generation {
     /**
-     * Callback to add body elements.
+     * Callback to add body elements on top.
+     *
+     * We use this callback
+     * -> to add the accessibility form link
      *
      * @param \core\hook\output\before_standard_top_of_body_html_generation $hook
      */
     public static function callback(\core\hook\output\before_standard_top_of_body_html_generation $hook): void {
         global $CFG;
 
-        // Require libraries.
+        // Require library.
         require_once($CFG->dirroot . '/theme/boost_union/lib.php');
-        require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
 
-        // Call callback implementation.
-        theme_boost_union_callbackimpl_before_standard_top_of_body_html($hook);
+        // Initialize HTML.
+        $html = '';
+
+        // If a theme other than Boost Union or a child theme of it is active, return directly.
+        // This is necessary as the callback is called regardless of the active theme.
+        if (theme_boost_union_is_active_theme() != true) {
+            return;
+        }
+
+        // Add the accessibility support skip link to the page.
+        $html .= \theme_boost_union\util\accessibility::get_accessibility_support_skip_link();
+
+        // Add the HTML code to the hook.
+        $hook->add_html($html);
     }
 }

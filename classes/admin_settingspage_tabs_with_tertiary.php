@@ -27,7 +27,8 @@ namespace theme_boost_union;
 
 // Require admin lib.
 // While this is not needed for the class itself, it is required for the tertiary navigation to work properly
-// as the admin_settingpage class was not found when called from theme_boost_union_callbackimpl_before_standard_html().
+// as the admin_settingpage class was not found when called from
+// \theme_boost_union\local\hook\output\before_standard_head_html_generation::callback().
 // Let codechecker ignore the next line because otherwise it would complain about a missing login check
 // after requiring config.php which is really not needed.
 // phpcs:disable moodle.Files.RequireLogin.Missing,moodle.Files.MoodleInternal.MoodleInternalGlobalState

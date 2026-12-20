@@ -112,9 +112,6 @@ class scss {
             return '';
         }
 
-        // Require local library.
-        require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-
         // Pick the active flavour from the global scope.
         // This global variable is set in /theme/boost_union/flavour/styles.php.
         // It is only set by that file and only needed in this and another single function in this file.
@@ -711,7 +708,7 @@ class scss {
         $scss = '';
 
         // Get all files from filearea.
-        $files = theme_boost_union_get_loginbackgroundimage_files();
+        $files = login::get_loginbackgroundimage_files();
 
         // Get the login page arrangement setting to generate only the necessary CSS.
         $loginarrangement = get_config('theme_boost_union', 'loginarrangement');

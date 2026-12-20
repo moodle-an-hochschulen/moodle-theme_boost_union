@@ -363,7 +363,6 @@ class coursesettings {
 
         // Require own libraries.
         require_once($CFG->dirroot . '/theme/boost_union/lib.php');
-        require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
 
         switch ($name) {
             case 'courseheaderenabled':
