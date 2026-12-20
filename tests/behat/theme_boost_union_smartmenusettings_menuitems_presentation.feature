@@ -373,15 +373,20 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, app
     And ".<faicon>" "css_element" should exist in the ".boost-union-menubar .dropdown-item" "css_element"
     And ".<faicon>" "css_element" should exist in the "#usermenu-carousel .carousel-item.submenu .dropdown-item" "css_element"
     And I <desktoptextcheck> see "Resources" in the ".primary-navigation .dropdown-item.menu-item-heading" "css_element"
+    And I change viewport size to "mobile"
+    And I click on "Side panel" "button"
+    And I click on "Quick links" "link" in the "theme_boost-drawers-primary" "region"
+    Then ".<faicon>" "css_element" in the "theme_boost-drawers-primary" "region" should be visible
+    And I <mobiletextcheck> see "Resources" in the "theme_boost-drawers-primary" "region"
 
     Examples:
-      | presentationtitle                                      | iconname          | iconvalue                        | iconbadge         | faicon         | desktoptextcheck |
-      | Show text and icon as title                            | fa-circle-info    | theme_boost_union:fa-circle-info | FontAwesome Solid | fa-circle-info | should           |
-      | Show text and icon as title                            | core:i/circleinfo | core:i/circleinfo                | Moodle core       | fa-circle-info | should           |
-      | Hide title text and show only icon (on all devices)    | fa-circle-info    | theme_boost_union:fa-circle-info | FontAwesome Solid | fa-circle-info | should not       |
-      | Hide title text and show only icon (on all devices)    | core:i/circleinfo | core:i/circleinfo                | Moodle core       | fa-circle-info | should not       |
-      | Hide title text and show only icon (on mobile devices) | fa-circle-info    | theme_boost_union:fa-circle-info | FontAwesome Solid | fa-circle-info | should           |
-      | Hide title text and show only icon (on mobile devices) | core:i/circleinfo | core:i/circleinfo                | Moodle core       | fa-circle-info | should           |
+      | presentationtitle                                      | iconname          | iconvalue                        | iconbadge         | faicon         | desktoptextcheck | mobiletextcheck |
+      | Show text and icon as title                            | fa-circle-info    | theme_boost_union:fa-circle-info | FontAwesome Solid | fa-circle-info | should           | should          |
+      | Show text and icon as title                            | core:i/circleinfo | core:i/circleinfo                | Moodle core       | fa-circle-info | should           | should          |
+      | Hide title text and show only icon (on all devices)    | fa-circle-info    | theme_boost_union:fa-circle-info | FontAwesome Solid | fa-circle-info | should not       | should not      |
+      | Hide title text and show only icon (on all devices)    | core:i/circleinfo | core:i/circleinfo                | Moodle core       | fa-circle-info | should not       | should not      |
+      | Hide title text and show only icon (on mobile devices) | fa-circle-info    | theme_boost_union:fa-circle-info | FontAwesome Solid | fa-circle-info | should           | should not      |
+      | Hide title text and show only icon (on mobile devices) | core:i/circleinfo | core:i/circleinfo                | Moodle core       | fa-circle-info | should           | should not      |
 
   @javascript
   Scenario: Smartmenus: Menu items: Presentation - Normalize the size of oversized (big) icons in all locations

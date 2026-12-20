@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-20 - Tests: Restore the Behat checks for the smart menu item rules and for the smart menu item title on mobile devices which were dropped together with the bottom bar on Moodle 5.3, resolves #1547.
 * 2026-12-18 - Internal changes: Move the class \theme_boost_union\smartmenu_helper from smartmenus/menulib.php to classes/smartmenu_helper.php so that it is loaded by the Moodle autoloader.\
                Please note: The file smartmenus/menulib.php does not exist anymore. Child themes and plugins which include this file have to remove the include, the class is available without it.
 * 2026-12-18 - Improvement: Turn the smart menu locations (main navigation, menu bar, user menu) and the smart menu presentation types (list) into providers and allow other plugins to add further locations and presentation types (including settings of their own in the smart menu and smart menu item edit forms) with the new hook \theme_boost_union\hook\smartmenu\collect_providers, as Moodle themes cannot have subplugins. The card presentation type as well as the bottom bar location which has been removed from Boost Union will be available again soon on top of this provider API, relates to #1464.\
