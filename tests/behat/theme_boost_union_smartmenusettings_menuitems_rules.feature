@@ -94,6 +94,8 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, app
     And "Resources" "theme_boost_union > Smart menu item" <adminshouldorshouldnot> exist in the "Quick links" "theme_boost_union > Main menu smart menu"
     And "Resources" "theme_boost_union > Smart menu item" <adminshouldorshouldnot> exist in the "Quick links" "theme_boost_union > Menu bar smart menu"
     And "Resources" "theme_boost_union > Smart menu item" <adminshouldorshouldnot> exist in the "Quick links" "theme_boost_union > User menu smart menu"
+    When I am logged in as "student1"
+    Then "Resources" "theme_boost_union > Smart menu item" <student1shouldorshouldnot> exist in the "Quick links" "theme_boost_union > Main menu smart menu"
 
     Examples:
       | byadmin          | adminshouldorshouldnot | student1shouldorshouldnot |
@@ -122,6 +124,12 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, app
     And "Resources" "theme_boost_union > Smart menu item" should not exist in the "Quick links" "theme_boost_union > Main menu smart menu"
     And "Resources" "theme_boost_union > Smart menu item" should not exist in the "Quick links" "theme_boost_union > Menu bar smart menu"
     And "Resources" "theme_boost_union > Smart menu item" should not exist in the "Quick links" "theme_boost_union > User menu smart menu"
+    When I am logged in as "student1"
+    Then "Resources" "theme_boost_union > Smart menu item" <student1shouldorshouldnot> exist in the "Quick links" "theme_boost_union > Main menu smart menu"
+    When I am logged in as "student2"
+    Then "Resources" "theme_boost_union > Smart menu item" <student2shouldorshouldnot> exist in the "Quick links" "theme_boost_union > Main menu smart menu"
+    When I am logged in as "teacher"
+    Then "Resources" "theme_boost_union > Smart menu item" <teachershouldorshouldnot> exist in the "Quick links" "theme_boost_union > Main menu smart menu"
 
     Examples:
       | bycohort | student1shouldorshouldnot | student2shouldorshouldnot | teachershouldorshouldnot |
@@ -150,6 +158,12 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, app
     And "Resources" "theme_boost_union > Smart menu item" should not exist in the "Quick links" "theme_boost_union > Main menu smart menu"
     And "Resources" "theme_boost_union > Smart menu item" should not exist in the "Quick links" "theme_boost_union > Menu bar smart menu"
     And "Resources" "theme_boost_union > Smart menu item" should not exist in the "Quick links" "theme_boost_union > User menu smart menu"
+    When I am logged in as "student1"
+    Then "Resources" "theme_boost_union > Smart menu item" <student1shouldorshouldnot> exist in the "Quick links" "theme_boost_union > Main menu smart menu"
+    When I am logged in as "student2"
+    Then "Resources" "theme_boost_union > Smart menu item" <student2shouldorshouldnot> exist in the "Quick links" "theme_boost_union > Main menu smart menu"
+    When I am logged in as "teacher"
+    Then "Resources" "theme_boost_union > Smart menu item" <teachershouldorshouldnot> exist in the "Quick links" "theme_boost_union > Main menu smart menu"
 
     Examples:
       | bycohorts | operator | student1shouldorshouldnot | student2shouldorshouldnot | teachershouldorshouldnot |
@@ -171,6 +185,14 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, app
     Then "Resources" "theme_boost_union > Smart menu item" <student1shouldorshouldnot> exist in the "Quick links" "theme_boost_union > Main menu smart menu"
     And "Resources" "theme_boost_union > Smart menu item" <student1shouldorshouldnot> exist in the "Quick links" "theme_boost_union > Menu bar smart menu"
     And "Resources" "theme_boost_union > Smart menu item" <student1shouldorshouldnot> exist in the "Quick links" "theme_boost_union > User menu smart menu"
+    When I am logged in as "student2"
+    And I follow "Language" in the user menu
+    And I click on "Français" "link"
+    Then "Resources" "theme_boost_union > Smart menu item" <student2shouldorshouldnot> exist in the "Quick links" "theme_boost_union > Main menu smart menu"
+    When I am logged in as "teacher"
+    And I follow "Language" in the user menu
+    And I click on "Deutsch" "link"
+    Then "Resources" "theme_boost_union > Smart menu item" <teachershouldorshouldnot> exist in the "Quick links" "theme_boost_union > Main menu smart menu"
 
     Examples:
       | bylanguage | student1shouldorshouldnot | student2shouldorshouldnot | teachershouldorshouldnot |
@@ -325,6 +347,14 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, app
     Then "Resources" "theme_boost_union > Smart menu item" <student1shouldorshouldnot> exist in the "Quick links" "theme_boost_union > Main menu smart menu"
     And "Resources" "theme_boost_union > Smart menu item" <student1shouldorshouldnot> exist in the "Quick links" "theme_boost_union > Menu bar smart menu"
     And "Resources" "theme_boost_union > Smart menu item" <student1shouldorshouldnot> exist in the "Quick links" "theme_boost_union > User menu smart menu"
+    When I am logged in as "student2"
+    And I follow "Language" in the user menu
+    And I click on "Français" "link"
+    Then "Resources" "theme_boost_union > Smart menu item" <student2shouldorshouldnot> exist in the "Quick links" "theme_boost_union > Main menu smart menu"
+    When I am logged in as "teacher"
+    And I follow "Language" in the user menu
+    And I click on "Deutsch" "link"
+    Then "Resources" "theme_boost_union > Smart menu item" <teachershouldorshouldnot> exist in the "Quick links" "theme_boost_union > Main menu smart menu"
 
     Examples:
       | byrole                           | bycohort | bylanguage | student1shouldorshouldnot | student2shouldorshouldnot | teachershouldorshouldnot |
