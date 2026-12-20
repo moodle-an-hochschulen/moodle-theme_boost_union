@@ -60,12 +60,7 @@ class get_fontawesome_icons extends external_api {
      * @return array
      */
     public static function execute(string $query): array {
-        global $CFG, $DB, $PAGE;
-
-        // Require lib.php (to ensure the theme_boost_union_build_fa_icon_map function is available).
-        // Normally, lib.php is autoloaded by Moodle core, but in PHPUnit tests it may not be the case.
-        require_once($CFG->dirroot . '/theme/boost_union/lib.php');
-        require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
+        global $PAGE;
 
         $params = external_api::validate_parameters(self::execute_parameters(), [
             'query' => $query,
@@ -73,12 +68,12 @@ class get_fontawesome_icons extends external_api {
         $query = clean_param($params['query'], PARAM_TEXT);
 
         // Set the page context.
-        // Otherwise, the theme_boost_union_build_fa_icon_map() function will complain.
+        // Otherwise, the \theme_boost_union\util\icons::build_fa_icon_map() method will complain.
         $systemcontext = \context_system::instance();
         $PAGE->set_context($systemcontext);
 
         // Get the icon map using the existing function.
-        $iconmap = theme_boost_union_build_fa_icon_map();
+        $iconmap = \theme_boost_union\util\icons::build_fa_icon_map();
 
         // Filter icons based on the search query if provided.
         $results = [];

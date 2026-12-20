@@ -206,8 +206,8 @@ class admin_settingspage_tabs_with_tertiary extends \theme_boost_admin_settingsp
         $output .= $this->render_tertiary_navigation();
 
         // Boost Union page alerts.
-        $output .= theme_boost_union_is_not_active_alert();
-        $output .= theme_boost_union_recommendations_alert();
+        $output .= \theme_boost_union\util\settings::is_not_active_alert();
+        $output .= \theme_boost_union\util\settings::recommendations_alert();
 
         // Append parent output.
         $output .= parent::output_html();

@@ -22,6 +22,8 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use theme_boost_union\util\settings;
+
 // Require config.
 require(__DIR__ . '/../../../config.php');
 
@@ -124,8 +126,8 @@ if ($action !== null && confirm_sesskey()) {
 }
 
 // Further prepare the page.
-$PAGE->set_title(theme_boost_union_get_externaladminpage_title(get_string('smartmenus', 'theme_boost_union')));
-$PAGE->set_heading(theme_boost_union_get_externaladminpage_heading());
+$PAGE->set_title(settings::get_externaladminpage_title(get_string('smartmenus', 'theme_boost_union')));
+$PAGE->set_heading(settings::get_externaladminpage_heading());
 
 // Build smart menu items table.
 $table = new theme_boost_union\table\smartmenus_items($menu->id);

@@ -30,9 +30,6 @@ defined('MOODLE_INTERNAL') || die();
 require_once($CFG->libdir . '/formslib.php');
 require_once($CFG->dirroot . '/cohort/lib.php');
 
-// Require own locallib.php.
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-
 use theme_boost_union\smartmenu\smartmenu_item;
 use theme_boost_union\smartmenu\provider_registry;
 use theme_boost_union\smartmenu\smartmenu;
@@ -329,7 +326,7 @@ class smartmenu_item_edit_form extends \moodleform {
         $mform->setExpanded('presentationheader');
 
         // Add icon as autocomplete element.
-        $iconmap = theme_boost_union_build_fa_icon_map();
+        $iconmap = \theme_boost_union\util\icons::build_fa_icon_map();
         $options = [
             'multiple' => false,
             'ajax' => 'theme_boost_union/fontawesome_icon_selector',

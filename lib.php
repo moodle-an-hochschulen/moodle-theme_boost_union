@@ -861,17 +861,34 @@ function theme_boost_union_parse_uploaded_sippets() {
 }
 
 /**
+ * Callback which is called from settings.php if the custom activity icons files setting has changed.
+ *
+ * @return void
+ */
+function theme_boost_union_place_mod_icons() {
+    // The icons are placed by the icons utility class.
+    // This function is the callback which is called by the admin setting, as file upload settings only accept functions.
+    \theme_boost_union\util\icons::place_mod_icons();
+}
+
+/**
+ * Callback which is called from settings.php if the touch icon files for iOS setting has changed.
+ *
+ * @return void
+ */
+function theme_boost_union_touchicons_for_ios_checkin() {
+    // The icons are checked in by the icons utility class.
+    // This function is the callback which is called by the admin setting, as file upload settings only accept functions.
+    \theme_boost_union\util\icons::touchicons_for_ios_checkin();
+}
+
+/**
  * Map icons for font-awesome themes.
  * This function is only processed when the Moodle cache is cleared and not on every page load.
  * That's why we created the theme_boost_union_reset_fontawesome_icon_map function and call it everytime a smart menu item
  * is saved with an icon.
  */
 function theme_boost_union_get_fontawesome_icon_map() {
-    global $CFG;
-
-    // Require own locallib.php.
-    require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-
     // Init icon mapping with icons which are included in any case.
     $iconmapping = [
         'theme_boost_union:info' => 'fa-info-circle',
@@ -891,7 +908,7 @@ function theme_boost_union_get_fontawesome_icon_map() {
     $faicons = \theme_boost_union\smartmenu\smartmenu_item::get_all_fa_icons();
 
     // Get the list of all Font Awesome icons.
-    $allicons = theme_boost_union_build_fa_icon_map();
+    $allicons = \theme_boost_union\util\icons::build_fa_icon_map();
 
     // Process the icons one by one.
     foreach ($faicons as $i) {

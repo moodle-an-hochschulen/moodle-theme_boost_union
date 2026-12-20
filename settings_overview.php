@@ -22,6 +22,8 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use theme_boost_union\util\settings;
+
 // Require config.
 require(__DIR__ . '/../../config.php');
 
@@ -50,8 +52,8 @@ echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('settingsoverview_title', 'theme_boost_union'));
 
 // Boost Union page alerts.
-echo theme_boost_union_is_not_active_alert();
-echo theme_boost_union_recommendations_alert();
+echo settings::is_not_active_alert();
+echo settings::recommendations_alert();
 
 // First, compose template context for Boost Union setting pages.
 $templatecontext['cards'][] = [
