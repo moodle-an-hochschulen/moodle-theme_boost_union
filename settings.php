@@ -24,19 +24,6 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-// Force auto-loading of some Boost Union classes to fix rare edge cases (during plugin updates) when the classes are
-// instantiated further below but the Moodle class autoloader has an outdated cache.
-require_once($CFG->dirroot . '/theme/boost_union/classes/admin_settingspage_tabs_with_tertiary.php');
-require_once($CFG->dirroot . '/theme/boost_union/classes/admin_settingspage_tabs_with_external_and_tertiary.php');
-require_once($CFG->dirroot . '/theme/boost_union/classes/admin_externalpage_in_tab.php');
-require_once($CFG->dirroot . '/theme/boost_union/classes/snippets/snippets.php');
-require_once($CFG->dirroot . '/theme/boost_union/classes/coursesettings/coursesettings.php');
-require_once($CFG->dirroot . '/theme/boost_union/classes/util/accessibility.php');
-require_once($CFG->dirroot . '/theme/boost_union/classes/util/icons.php');
-require_once($CFG->dirroot . '/theme/boost_union/classes/util/login.php');
-require_once($CFG->dirroot . '/theme/boost_union/classes/util/settings.php');
-require_once($CFG->dirroot . '/theme/boost_union/classes/util/staticpages.php');
-
 use theme_boost_union\admin_setting_configdatetime;
 use theme_boost_union\admin_setting_configstoredfilealwayscallback;
 use theme_boost_union\admin_setting_configtext_url;

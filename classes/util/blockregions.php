@@ -63,8 +63,6 @@ class blockregions {
      * @return array $regions
      */
     public static function get_block_regions($layout) {
-        global $CFG;
-
         // During the initial installation, we can't access the config table yet, so we return the default regions only.
         if (during_initial_install()) {
             return ['side-pre'];
@@ -85,9 +83,6 @@ class blockregions {
         // is not loaded at this early stage of the bootstrap.
         $hardenblockregions = get_config('theme_boost_union', 'hardenblockregions');
         if (!empty($hardenblockregions) && $hardenblockregions == 'yes') {
-            // Require the custom block manager implementation.
-            require_once($CFG->dirroot . '/theme/boost_union/classes/boostunion_block_manager.php');
-
             // Harden the regions.
             $regions = \theme_boost_union\boostunion_block_manager::harden_block_regions($regions, $settings);
         }
