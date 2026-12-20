@@ -2286,7 +2286,7 @@ class smartmenu_item {
 
             // Reset the fontawesome mapping cache if an icon was newly set or changed.
             if (!empty($record->menuicon) && $oldrecord->menuicon != $record->menuicon) {
-                theme_boost_union_reset_fontawesome_icon_map();
+                \theme_boost_union\util\icons::reset_fontawesome_icon_map();
             }
 
             // Delete the cached data of its menu. Menu will recreate with this item.
@@ -2311,7 +2311,7 @@ class smartmenu_item {
 
             // Reset the fontawesome mapping cache if an icon was set.
             if (!empty($record->menuicon)) {
-                theme_boost_union_reset_fontawesome_icon_map();
+                \theme_boost_union\util\icons::reset_fontawesome_icon_map();
             }
 
             // Delete the cached data of its menu. Menu will recreate with this item.
