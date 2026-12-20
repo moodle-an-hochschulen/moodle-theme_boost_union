@@ -31,6 +31,8 @@ require_once($CFG->dirroot . '/theme/boost_union/classes/admin_settingspage_tabs
 require_once($CFG->dirroot . '/theme/boost_union/classes/admin_externalpage_in_tab.php');
 require_once($CFG->dirroot . '/theme/boost_union/classes/snippets/snippets.php');
 require_once($CFG->dirroot . '/theme/boost_union/classes/coursesettings/coursesettings.php');
+require_once($CFG->dirroot . '/theme/boost_union/classes/util/icons.php');
+require_once($CFG->dirroot . '/theme/boost_union/classes/util/settings.php');
 
 use theme_boost_union\admin_setting_configdatetime;
 use theme_boost_union\admin_setting_configstoredfilealwayscallback;
@@ -41,6 +43,8 @@ use theme_boost_union\admin_externalpage_in_tab;
 use theme_boost_union\coursesettings\coursesettings;
 use theme_boost_union\recommendation\manager as recommendation_manager;
 use theme_boost_union\snippets\snippets;
+use theme_boost_union\util\icons;
+use theme_boost_union\util\settings;
 use core\di;
 use core\hook\manager as hook_manager;
 
@@ -175,7 +179,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         require_once($CFG->dirroot . '/course/lib.php');
 
         // Prepare options array for select settings.
-        $yesnooption = theme_boost_union_get_yesno_options();
+        $yesnooption = settings::get_yesno_options();
 
         // Prepare regular expression for checking if the value is a percent number (from 0% to 100%) or a pixel number
         // (with 3 or 4 digits) or a viewport width number (from 0 to 100).
@@ -323,7 +327,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $name = 'theme_boost_union/scsspre';
         $title = get_string('rawscsspre', 'theme_boost', null, true);
         $description = get_string('rawscsspre_desc', 'theme_boost', null, true);
-        $description .= theme_boost_union_render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, true);
+        $description .= settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, true);
         $default = '';
         $setting = new admin_setting_scsscode($name, $title, $description, $default, PARAM_RAW);
         $setting->set_updatedcallback('theme_reset_all_caches');
@@ -334,7 +338,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $title = get_string('rawscss', 'theme_boost', null, true);
         $description = get_string('rawscss_desc', 'theme_boost', null, true);
         $description .=
-                theme_boost_union_render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, true);
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, true);
         $default = '';
         $setting = new admin_setting_scsscode($name, $title, $description, $default, PARAM_RAW);
         $setting->set_updatedcallback('theme_reset_all_caches');
@@ -570,7 +574,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $title = get_string('logosetting', 'theme_boost_union', null, true);
         $description = get_string('logosetting_desc', 'theme_boost_union', null, true);
         $description .=
-                theme_boost_union_render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
         $description .= recommendation_manager::render_recommendation_notification('corelogo');
         $setting = new admin_setting_configstoredfile(
             $name,
@@ -588,7 +592,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $title = get_string('logocompactsetting', 'theme_boost_union', null, true);
         $description = get_string('logocompactsetting_desc', 'theme_boost_union', null, true);
         $description .=
-                theme_boost_union_render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
         $description .= recommendation_manager::render_recommendation_notification('corecompactlogo');
         $setting = new admin_setting_configstoredfile(
             $name,
@@ -612,7 +616,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $title = get_string('faviconsetting', 'theme_boost_union', null, true);
         $description = get_string('faviconsetting_desc', 'theme_boost_union', null, true);
         $description .=
-                theme_boost_union_render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
         $description .= recommendation_manager::render_recommendation_notification('corefavicon');
         $setting = new admin_setting_configstoredfile(
             $name,
@@ -635,7 +639,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $name = 'theme_boost_union/backgroundimage';
         $title = get_string('backgroundimagesetting', 'theme_boost_union', null, true);
         $description = get_string('backgroundimagesetting_desc', 'theme_boost_union', null, true);
-        $description .= theme_boost_union_render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
+        $description .= settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
         $setting = new admin_setting_configstoredfile(
             $name,
             $title,
@@ -651,7 +655,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $name = 'theme_boost_union/backgroundimageposition';
         $title = get_string('backgroundimagepositionsetting', 'theme_boost_union', null, true);
         $description = get_string('backgroundimagepositionsetting_desc', 'theme_boost_union', null, true);
-        $description .= theme_boost_union_render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
+        $description .= settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
         $backgroundimagepositionoptions = [
                 THEME_BOOST_UNION_SETTING_IMAGEPOSITION_CENTER_CENTER =>
                         get_string('imageposition_center_center', 'theme_boost_union'),
@@ -693,7 +697,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $title = get_string('brandcolor', 'theme_boost_union', null, true);
         $description = get_string('brandcolor_desc', 'theme_boost_union', null, true);
         $description .=
-                theme_boost_union_render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
         $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
         $setting->set_updatedcallback('theme_reset_all_caches');
         $tab->add($setting);
@@ -703,7 +707,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $title = get_string('brandedgraytones', 'theme_boost_union', null, true);
         $description = get_string('brandedgraytones_desc', 'theme_boost_union', null, true);
         $description .=
-                theme_boost_union_render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
         $setting = new admin_setting_configselect($name, $title, $description, THEME_BOOST_UNION_SETTING_SELECT_NO, $yesnooption);
         $setting->set_updatedcallback('theme_reset_all_caches');
         $tab->add($setting);
@@ -719,7 +723,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $title = get_string('linkcolorsetting', 'theme_boost_union', null, true);
         $description = get_string('linkcolorsetting_desc', 'theme_boost_union', null, true);
         $description .=
-                theme_boost_union_render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
         $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
         $setting->set_updatedcallback('theme_reset_all_caches');
         $tab->add($setting);
@@ -729,7 +733,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $title = get_string('buttonbrandcolorsetting', 'theme_boost_union', null, true);
         $description = get_string('buttonbrandcolorsetting_desc', 'theme_boost_union', null, true);
         $description .=
-                theme_boost_union_render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
         $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
         $setting->set_updatedcallback('theme_reset_all_caches');
         $tab->add($setting);
@@ -744,7 +748,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $name = 'theme_boost_union/bootstrapcolorsuccess';
         $title = get_string('bootstrapcolorsuccesssetting', 'theme_boost_union', null, true);
         $description = get_string('bootstrapcolorsuccesssetting_desc', 'theme_boost_union', null, true);
-        $description .= theme_boost_union_render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
+        $description .= settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
         $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
         $setting->set_updatedcallback('theme_reset_all_caches');
         $tab->add($setting);
@@ -753,7 +757,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $name = 'theme_boost_union/bootstrapcolorinfo';
         $title = get_string('bootstrapcolorinfosetting', 'theme_boost_union', null, true);
         $description = get_string('bootstrapcolorinfosetting_desc', 'theme_boost_union', null, true);
-        $description .= theme_boost_union_render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
+        $description .= settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
         $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
         $setting->set_updatedcallback('theme_reset_all_caches');
         $tab->add($setting);
@@ -762,7 +766,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $name = 'theme_boost_union/bootstrapcolorwarning';
         $title = get_string('bootstrapcolorwarningsetting', 'theme_boost_union', null, true);
         $description = get_string('bootstrapcolorwarningsetting_desc', 'theme_boost_union', null, true);
-        $description .= theme_boost_union_render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
+        $description .= settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
         $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
         $setting->set_updatedcallback('theme_reset_all_caches');
         $tab->add($setting);
@@ -771,7 +775,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $name = 'theme_boost_union/bootstrapcolordanger';
         $title = get_string('bootstrapcolordangersetting', 'theme_boost_union', null, true);
         $description = get_string('bootstrapcolordangersetting_desc', 'theme_boost_union', null, true);
-        $description .= theme_boost_union_render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
+        $description .= settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
         $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
         $setting->set_updatedcallback('theme_reset_all_caches');
         $tab->add($setting);
@@ -805,9 +809,9 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $title = get_string('navbarcolorsetting', 'theme_boost_union', null, true);
         $description = get_string('navbarcolorsetting_desc', 'theme_boost_union', null, true);
         $description .=
-                theme_boost_union_render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
         $description .=
-                theme_boost_union_render_setting_darkmode_notification(
+                settings::render_setting_darkmode_notification(
                     get_string('navbarcolorsetting_darkmode', 'theme_boost_union', null, true)
                 );
         $navbarcoloroptions = [
@@ -834,9 +838,9 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $title = get_string('navbartintsetting', 'theme_boost_union', null, true);
         $description = get_string('navbartintsetting_desc', 'theme_boost_union', null, true);
         $description .=
-                theme_boost_union_render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
         $description .=
-                theme_boost_union_render_setting_darkmode_notification(
+                settings::render_setting_darkmode_notification(
                     get_string('navbarcolorsetting_darkmode', 'theme_boost_union', null, true)
                 );
         $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
@@ -867,7 +871,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $tab->add($setting);
 
         // Define all activity icon purposes (without the 'other' purpose as this is not branded).
-        $purposes = theme_boost_union_get_activity_purposes(false);
+        $purposes = settings::get_activity_purposes(false);
         // Iterate over all purposes.
         foreach ($purposes as $purpose) {
             // Setting: Activity icon color.
@@ -875,7 +879,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
             $title = get_string('activityiconcolor' . $purpose . 'setting', 'theme_boost_union', null, true);
             $description = get_string('activityiconcolor' . $purpose . 'setting_desc', 'theme_boost_union', null, true);
             $description .=
-                    theme_boost_union_render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
+                    settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
             $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
             $setting->set_updatedcallback('theme_reset_all_caches');
             $tab->add($setting);
@@ -896,7 +900,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $tab->add($setting);
 
         // Prepare activity purposes (including the 'other' purpose).
-        $purposes = theme_boost_union_get_activity_purposes(true);
+        $purposes = settings::get_activity_purposes(true);
         $purposesoptions = [];
         foreach ($purposes as $purpose) {
             $purposesoptions[$purpose] = get_string('activitypurpose' . $purpose, 'theme_boost_union');
@@ -939,7 +943,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $title = get_string('modiconsenablesetting', 'theme_boost_union', null, true);
         $description = get_string('modiconsenablesetting_desc', 'theme_boost_union', null, true);
         $setting = new admin_setting_configselect($name, $title, $description, THEME_BOOST_UNION_SETTING_SELECT_NO, $yesnooption);
-        $setting->set_updatedcallback('theme_boost_union_check_mod_icons_cleanup');
+        $setting->set_updatedcallback([icons::class, 'check_mod_icons_cleanup']);
         $tab->add($setting);
 
         // Setting: Custom icon files.
@@ -981,7 +985,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
             $description = get_string('modiconlistsetting_desc', 'theme_boost_union', null, true);
 
             // Append the file list to the description.
-            $templatecontext = ['files' => theme_boost_union_get_modicon_templatecontext()];
+            $templatecontext = ['files' => icons::get_modicon_templatecontext()];
             $description .= $OUTPUT->render_from_template('theme_boost_union/settings-modicon-filelist', $templatecontext);
 
             // Finish the widget.
@@ -1185,7 +1189,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $description = get_string('loginbackgroundimage_desc', 'theme_boost_union', null, true);
         $description .= ' ' . get_string('loginbackgroundimage_note', 'theme_boost_union', null, true);
         $description .=
-                theme_boost_union_render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_MWP, false);
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_MWP, false);
         $setting = new admin_setting_configstoredfilealwayscallback(
             $name,
             $title,
@@ -1499,7 +1503,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $tab->add($setting);
 
         // Create the login order settings without code duplication.
-        $loginmethods = theme_boost_union_get_loginpage_methods();
+        $loginmethods = settings::get_loginpage_methods();
         $loginmethodsoptions = [];
         foreach ($loginmethods as $key => $lm) {
             $loginmethodsoptions[$key] = $key;
@@ -3600,7 +3604,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $tab->add($setting);
 
         // Get HTML E-Mail preview.
-        $htmlpreview = theme_boost_union_get_emailbrandinghtmlpreview();
+        $htmlpreview = settings::get_emailbrandinghtmlpreview();
 
         // If the HTML E-Mails are customized.
         if ($htmlpreview != null) {
@@ -3637,7 +3641,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $tab->add($setting);
 
         // Get Plaintext E-Mail preview.
-        $textpreview = theme_boost_union_get_emailbrandingtextpreview();
+        $textpreview = settings::get_emailbrandingtextpreview();
 
         // If the Plaintext E-Mails are customized.
         if ($textpreview != null) {
@@ -3707,7 +3711,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
                     get_string('resourcescachecontrolnote', 'theme_boost_union', null, true);
 
             // Append the file list to the description.
-            $templatecontext = ['files' => theme_boost_union_get_additionalresources_templatecontext()];
+            $templatecontext = ['files' => settings::get_additionalresources_templatecontext()];
             $description .= $OUTPUT->render_from_template(
                 'theme_boost_union/settings-additionalresources-filelist',
                 $templatecontext
@@ -3727,7 +3731,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         // Register the webfonts file types for filtering the uploads in the subsequent admin settings.
         // This function call may return false. In this case, the filetypes were not registered and we
         // can't restrict the filetypes in the subsequent admin settings unfortunately.
-        $registerfontsresult = theme_boost_union_register_webfonts_filetypes();
+        $registerfontsresult = settings::register_webfonts_filetypes();
 
         // Setting: Custom fonts.
         $name = 'theme_boost_union/customfonts';
@@ -3740,7 +3744,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
                 $description,
                 'customfonts',
                 0,
-                ['maxfiles' => -1, 'accepted_types' => theme_boost_union_get_webfonts_extensions()]
+                ['maxfiles' => -1, 'accepted_types' => settings::get_webfonts_extensions()]
             );
         } else {
             $setting = new admin_setting_configstoredfile(
@@ -3763,7 +3767,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
             $description = get_string('customfontslistsetting_desc', 'theme_boost_union', null, true);
 
             // Append the file list to the description.
-            $templatecontext = ['files' => theme_boost_union_get_customfonts_templatecontext()];
+            $templatecontext = ['files' => settings::get_customfonts_templatecontext()];
             $description .= $OUTPUT->render_from_template('theme_boost_union/settings-customfonts-filelist', $templatecontext);
 
             // Finish the widget.
@@ -3866,7 +3870,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         // Using admin_setting_scsscode is not 100% right here as this setting does not support SCSS.
         // However, is shouldn't harm if the CSS code is parsed by the setting.
         $setting = new admin_setting_scsscode($name, $title, $description, '', PARAM_RAW);
-        $setting->set_updatedcallback('theme_boost_union_set_mobilecss_url');
+        $setting->set_updatedcallback([settings::class, 'set_mobilecss_url']);
         $tab->add($setting);
 
         // Heading: Mobile appearance.
@@ -3878,7 +3882,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         // Setting: Touch icon files for iOS.
         $name = 'theme_boost_union/touchiconfilesios';
         $title = get_string('touchiconfilesios', 'theme_boost_union', null, true);
-        $touchiconsios = theme_boost_union_get_touchicons_for_ios();
+        $touchiconsios = icons::get_touchicons_for_ios();
         $description = get_string('touchiconfilesios_desc', 'theme_boost_union', null, true) . '<br />';
         $description .= get_string('touchiconfilesios_recommended', 'theme_boost_union', null, true) . ' ';
         $description .= $touchiconsios['filenameprefix'] .
@@ -3921,7 +3925,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
             $description = get_string('touchiconfilesioslist_desc', 'theme_boost_union', null, true);
 
             // Append the icon list to the description.
-            $templatecontext = ['files' => theme_boost_union_get_touchicons_for_ios_templatecontext()];
+            $templatecontext = ['files' => icons::get_touchicons_for_ios_templatecontext()];
             $description .= $OUTPUT->render_from_template('theme_boost_union/settings-touchiconsios-filelist', $templatecontext);
 
             // Finish the widget.
@@ -4698,7 +4702,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $title = get_string('footnotesetting', 'theme_boost_union', null, true);
         $description = get_string('footnotesetting_desc', 'theme_boost_union', null, true);
         $description .=
-                theme_boost_union_render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
         $description .= recommendation_manager::render_recommendation_notification('footnoteloginpagesidebyside');
         $setting = new admin_setting_confightmleditor($name, $title, $description, '');
         $tab->add($setting);

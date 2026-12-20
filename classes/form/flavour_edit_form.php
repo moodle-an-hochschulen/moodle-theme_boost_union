@@ -395,7 +395,7 @@ class flavour_edit_form extends \moodleform {
         );
 
         // Define all activity icon purposes (without the 'other' purpose as this is not branded).
-        $purposes = theme_boost_union_get_activity_purposes(false);
+        $purposes = \theme_boost_union\util\settings::get_activity_purposes(false);
         // Iterate over all purposes.
         foreach ($purposes as $purpose) {
             // Setting: Activity icon color.

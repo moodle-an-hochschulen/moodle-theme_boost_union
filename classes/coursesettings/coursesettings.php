@@ -367,7 +367,7 @@ class coursesettings {
 
         switch ($name) {
             case 'courseheaderenabled':
-                return theme_boost_union_get_yesno_options();
+                return \theme_boost_union\util\settings::get_yesno_options();
             case 'courseheaderlayout':
                 return self::get_courseheaderlayout_options($forcourseform);
             case 'courseheaderheight':

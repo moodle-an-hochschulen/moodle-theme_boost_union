@@ -267,7 +267,7 @@ class scss {
 
         // Set variables which are influenced by the activityiconcolor* settings (without the 'other' purpose as this is not
         // branded).
-        $purposes = theme_boost_union_get_activity_purposes(false);
+        $purposes = settings::get_activity_purposes(false);
         // Iterate over all purposes.
         foreach ($purposes as $purpose) {
             // Get color setting from global settings.
@@ -766,7 +766,7 @@ class scss {
 
         // Get the activity purposes which are supported by Boost Union (including the 'other' purpose as an activity can be
         // configured to be not branded at all).
-        $supportedpurposes = theme_boost_union_get_activity_purposes(true);
+        $supportedpurposes = settings::get_activity_purposes(true);
 
         // Iterate over all existing activities.
         foreach ($installedactivities as $modname => $modinfo) {
