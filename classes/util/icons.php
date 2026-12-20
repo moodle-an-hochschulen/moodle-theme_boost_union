@@ -543,4 +543,67 @@ class icons {
         // Return icon map.
         return $iconmap;
     }
+
+    /**
+     * Map icons for font-awesome themes.
+     * This function is only processed when the Moodle cache is cleared and not on every page load.
+     * That's why we created the self::reset_fontawesome_icon_map() method and call it everytime a smart menu item
+     * is saved with an icon.
+     */
+    public static function get_fontawesome_icon_map() {
+        // Init icon mapping with icons which are included in any case.
+        $iconmapping = [
+            'theme_boost_union:info' => 'fa-info-circle',
+            'theme_boost_union:viewall' => 'fa-list-check',
+            'theme_boost_union:autofix' => 'fa-wand-magic-sparkles',
+            'theme_boost_union:muted' => 'fa-bell-slash',
+            'theme_boost_union:unmuted' => 'fa-bell',
+            'theme_boost_union:flavours' => 'fa-pepper-hot',
+            'theme_boost_union:tenants' => 'fa-shapes',
+            // DEVELOPER NOTE:
+            // If you add any new icons to this mapping,
+            // do not forget to add a SVG fallback as well to avoid that the
+            // test_get_fontawesome_icon_map unit test in Moodle core breaks.
+        ];
+
+        // Get the FontAwesome icons which are used by smart menus currently.
+        $faicons = \theme_boost_union\smartmenu\smartmenu_item::get_all_fa_icons();
+
+        // Get the list of all Font Awesome icons.
+        $allicons = self::build_fa_icon_map();
+
+        // Process the icons one by one.
+        foreach ($faicons as $i) {
+            // Determine the fa class.
+            $faclass = str_replace('theme_boost_union:', '', $i);
+
+            // Append known icon source.
+            if ($allicons[$i]['source'] == 'fasolid') {
+                $faclass .= ' fas';
+            } else if ($allicons[$i]['source'] == 'fabrand') {
+                $faclass .= ' fab';
+            }
+
+            // Add the icon to the mapping.
+            $iconmapping[$i] = $faclass;
+        }
+
+        // Return.
+        return $iconmapping;
+    }
+
+    /**
+     * Helper function to reset the icon system used as callback function when saving a smart menu item with an icon.
+     */
+    public static function reset_fontawesome_icon_map() {
+        // Reset the icon system cache.
+        // There is the function \core\output\icon_system::reset_caches() which does seem to be only usable in unit tests.
+        // Thus, we clear the icon system cache brutally.
+        $instance = \core\output\icon_system::instance(\core\output\icon_system::FONTAWESOME);
+        $cache = \cache::make('core', 'fontawesomeiconmapping');
+        $mapkey = 'mapping_' . preg_replace('/[^a-zA-Z0-9_]/', '_', get_class($instance));
+        $cache->delete($mapkey);
+        // And rebuild it brutally.
+        $instance->get_icon_name_map();
+    }
 }
