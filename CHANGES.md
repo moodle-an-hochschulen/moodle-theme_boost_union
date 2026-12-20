@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-20 - Improvement: Add a fallback autoloader for the classes of Boost Union. Up to now, a site showed a 'Class not found' error on every page if the plugin files were updated to a release which brings new classes, but the Moodle upgrade had not been run yet, as Moodle's autoloader does not know new classes until the upgrade is run. Helps to resolve #1231.
 * 2026-12-20 - Internal changes: Move the code which composes and resets the FontAwesome icon map from lib.php to the class \theme_boost_union\util\icons so that it is loaded by the Moodle autoloader, helps to resolve #1231.\
                Please note: The function theme_boost_union_get_fontawesome_icon_map() in lib.php still exists and works as before, as it is the callback for Moodle core. But the function theme_boost_union_reset_fontawesome_icon_map() does not exist in lib.php anymore. Child themes and plugins which call this function have to switch to the method of the class (i.e. \theme_boost_union\util\icons::reset_fontawesome_icon_map() instead of theme_boost_union_reset_fontawesome_icon_map()).
 * 2026-12-20 - Internal changes: Move the code which serves the files of Boost Union from lib.php to the class \theme_boost_union\util\pluginfile so that it is loaded by the Moodle autoloader, helps to resolve #1231.\

@@ -37,7 +37,8 @@ namespace theme_boost_union\local\hook;
  */
 class after_config {
     /**
-     * Register the custom block manager class if the harden block regions feature is enabled.
+     * Register the fallback autoloader for the classes of Boost Union and
+     * register the custom block manager class if the harden block regions feature is enabled.
      *
      * @param \core\hook\after_config $hook
      */
@@ -48,6 +49,17 @@ class after_config {
         if (during_initial_install()) {
             return;
         }
+
+        // Register the fallback autoloader for the classes of Boost Union.
+        // This avoids a fatal error on every page if the plugin files were updated to a release with new classes,
+        // but the Moodle upgrade has not been run yet and Moodle core's autoloader does not know these classes yet.
+        // We use require_once() to load the autoloader class actively, bypassing Moodle core's autoloader and its
+        // class cache, as the autoloader class itself might be one of these unknown classes.
+        // As this hook fires right after setup.php is loaded, the fallback autoloader is in place before any other
+        // code of Boost Union is run.
+        // This is not needed during initial installation as Moodle core builds its class cache from scratch there.
+        require_once($CFG->dirroot . '/theme/boost_union/classes/util/autoloader.php');
+        \theme_boost_union\util\autoloader::register();
 
         // Check if the harden block regions feature is enabled.
         // We intentionally use the literal 'yes' value here instead of the

@@ -27,12 +27,6 @@ defined('MOODLE_INTERNAL') || die();
 // Let codechecker ignore this file. We prefer being able to diff this file easily than to make codechecker happy.
 // phpcs:disable NormalizedArrays.Arrays.CommaAfterLast.MissingMultiLine
 
-// Actively require the block regions class file.
-// We use require_once() to load the class actively, bypassing Moodle's autoloader and its class cache.
-// As this file is processed on every page, this avoids a fatal error on every page if the plugin files were updated
-// from a release without this class to a release with this class, but the Moodle upgrade has not been run yet.
-require_once($CFG->dirroot . '/theme/boost_union/classes/util/blockregions.php');
-
 $THEME->name = 'boost_union';
 $THEME->sheets = [];
 $THEME->editor_sheets = [];
@@ -194,15 +188,6 @@ $THEME->layouts = [
         ],
     ]
 ];
-
-// Actively require the mwp class file.
-// We use require_once() to load the class actively, bypassing Moodle's autoloader and MUC class cache.
-// This avoids a fatal error if the plugin files were updated from a release without MWP support to a release with MWP support,
-// but without purging caches.
-$mwpclassfile = $CFG->dirroot . '/theme/boost_union/classes/local/mwp.php';
-if (file_exists($mwpclassfile)) {
-    require_once($mwpclassfile);
-}
 
 // If we are on MWP and the Workplace theme is present.
 if (

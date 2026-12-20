@@ -869,11 +869,6 @@ class core_renderer extends core_renderer_intermediate {
      * @return string the HTML to be output.
      */
     public function block(block_contents $bc, $region) {
-        global $CFG;
-
-        // Require own block manager.
-        require_once($CFG->dirroot . '/theme/boost_union/classes/boostunion_block_manager.php');
-
         $bc = clone($bc); // Avoid messing up the object passed in.
         if (empty($bc->blockinstanceid) || !strip_tags($bc->title)) {
             $bc->collapsible = block_contents::NOT_HIDEABLE;
