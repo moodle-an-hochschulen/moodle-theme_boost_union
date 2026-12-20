@@ -30,7 +30,6 @@ require(__DIR__ . '/../../../config.php'); // phpcs:disable moodle.Files.Require
 
 // Require the necessary libraries.
 require_once($CFG->dirroot . '/theme/boost_union/lib.php');
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
 
 // Set page URL.
 $PAGE->set_url('/theme/boost_union/accessibility/support.php');
@@ -71,7 +70,7 @@ if (
 }
 
 // Set page title.
-$PAGE->set_title(theme_boost_union_get_accessibility_pagetitle('support'));
+$PAGE->set_title(\theme_boost_union\util\accessibility::get_accessibility_pagetitle('support'));
 
 // Initialize the accessibility support form.
 $form = new \theme_boost_union\form\accessibilitysupport_form();
@@ -201,7 +200,7 @@ $PAGE->requires->js_call_amd('theme_boost_union/accessibilitysupportform', 'init
 echo $OUTPUT->header();
 
 // Show page heading.
-echo $OUTPUT->heading(theme_boost_union_get_accessibility_pagetitle('support'));
+echo $OUTPUT->heading(\theme_boost_union\util\accessibility::get_accessibility_pagetitle('support'));
 
 // Output accessibility support page content.
 echo format_text($config->accessibilitysupportcontent, FORMAT_MOODLE, ['trusted' => true, 'noclean' => true]);

@@ -30,7 +30,6 @@ require(__DIR__ . '/../../../config.php'); // phpcs:disable moodle.Files.Require
 
 // Require the necessary libraries.
 require_once($CFG->dirroot . '/theme/boost_union/lib.php');
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
 
 // Set page URL.
 $PAGE->set_url('/theme/boost_union/accessibility/declaration.php');
@@ -61,13 +60,13 @@ if ($config->enableaccessibilitydeclaration != THEME_BOOST_UNION_SETTING_SELECT_
 }
 
 // Set page title.
-$PAGE->set_title(theme_boost_union_get_accessibility_pagetitle('declaration'));
+$PAGE->set_title(\theme_boost_union\util\accessibility::get_accessibility_pagetitle('declaration'));
 
 // Start page output.
 echo $OUTPUT->header();
 
 // Show page heading.
-echo $OUTPUT->heading(theme_boost_union_get_accessibility_pagetitle('declaration'));
+echo $OUTPUT->heading(\theme_boost_union\util\accessibility::get_accessibility_pagetitle('declaration'));
 
 // Output declaration of accessibility page content.
 echo format_text($config->accessibilitydeclarationcontent, FORMAT_MOODLE, ['trusted' => true, 'noclean' => true]);

@@ -31,8 +31,11 @@ require_once($CFG->dirroot . '/theme/boost_union/classes/admin_settingspage_tabs
 require_once($CFG->dirroot . '/theme/boost_union/classes/admin_externalpage_in_tab.php');
 require_once($CFG->dirroot . '/theme/boost_union/classes/snippets/snippets.php');
 require_once($CFG->dirroot . '/theme/boost_union/classes/coursesettings/coursesettings.php');
+require_once($CFG->dirroot . '/theme/boost_union/classes/util/accessibility.php');
 require_once($CFG->dirroot . '/theme/boost_union/classes/util/icons.php');
+require_once($CFG->dirroot . '/theme/boost_union/classes/util/login.php');
 require_once($CFG->dirroot . '/theme/boost_union/classes/util/settings.php');
+require_once($CFG->dirroot . '/theme/boost_union/classes/util/staticpages.php');
 
 use theme_boost_union\admin_setting_configdatetime;
 use theme_boost_union\admin_setting_configstoredfilealwayscallback;
@@ -43,8 +46,11 @@ use theme_boost_union\admin_externalpage_in_tab;
 use theme_boost_union\coursesettings\coursesettings;
 use theme_boost_union\recommendation\manager as recommendation_manager;
 use theme_boost_union\snippets\snippets;
+use theme_boost_union\util\accessibility;
 use theme_boost_union\util\icons;
+use theme_boost_union\util\login;
 use theme_boost_union\util\settings;
+use theme_boost_union\util\staticpages;
 use core\di;
 use core\hook\manager as hook_manager;
 
@@ -175,7 +181,6 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
     } else if ($ADMIN->fulltree) {
         // Require the necessary libraries.
         require_once($CFG->dirroot . '/theme/boost_union/lib.php');
-        require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
         require_once($CFG->dirroot . '/course/lib.php');
 
         // Prepare options array for select settings.
@@ -1503,7 +1508,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $tab->add($setting);
 
         // Create the login order settings without code duplication.
-        $loginmethods = settings::get_loginpage_methods();
+        $loginmethods = login::get_loginpage_methods();
         $loginmethodsoptions = [];
         foreach ($loginmethods as $key => $lm) {
             $loginmethodsoptions[$key] = $key;
@@ -4908,10 +4913,10 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         // Iterate over all plugins.
         foreach ($pluginswithcallback as $callback) {
             // Extract the pluginname.
-            $pluginname = theme_boost_union_get_pluginname_from_callbackname($callback);
+            $pluginname = settings::get_pluginname_from_callbackname($callback);
 
             // Check if this callback is already disabled via $CFG->hooks_callback_overrides.
-            if (theme_boost_union_is_callback_disabled_in_config($callback['callback'])) {
+            if (settings::is_callback_disabled_in_config($callback['callback'])) {
                 // If yes, show a static information setting instead of a configurable select.
                 $name = 'theme_boost_union/footersuppressstandardfooter_' . $pluginname;
                 if ($callback['component'] == 'core') {
@@ -4952,7 +4957,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
                     THEME_BOOST_UNION_SETTING_SELECT_NO,
                     $yesnooption
                 );
-                $setting->set_updatedcallback('theme_boost_union_reset_hooksuppress_cache');
+                $setting->set_updatedcallback([settings::class, 'reset_hooksuppress_cache']);
                 $tab->add($setting);
                 $page->hide_if(
                     'theme_boost_union/footersuppressstandardfooter_' . $pluginname,
@@ -4990,7 +4995,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
                     THEME_BOOST_UNION_SETTING_SELECT_NO,
                     $yesnooption
                 );
-                $setting->set_updatedcallback('theme_boost_union_reset_hooksuppress_cache');
+                $setting->set_updatedcallback([settings::class, 'reset_hooksuppress_cache']);
                 $tab->add($setting);
                 $page->hide_if(
                     'theme_boost_union/footersuppressstandardfooter_' . $plugintype . '_' . $pluginname,
@@ -5101,7 +5106,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
             // Setting: Page link position.
             $name = 'theme_boost_union/' . $staticpage . 'linkposition';
             $title = get_string($staticpage . 'linkpositionsetting', 'theme_boost_union', null, true);
-            $staticpageurl = theme_boost_union_get_staticpage_link($staticpage);
+            $staticpageurl = staticpages::get_staticpage_link($staticpage);
             $description = get_string(
                 $staticpage . 'linkpositionsetting_desc',
                 'theme_boost_union',
@@ -6322,7 +6327,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         // Setting: Declaration of accessibility page link position.
         $name = 'theme_boost_union/accessibilitydeclarationlinkposition';
         $title = get_string('accessibilitydeclarationlinkpositionsetting', 'theme_boost_union', null, true);
-        $pageurl = theme_boost_union_get_accessibility_link('declaration');
+        $pageurl = accessibility::get_accessibility_link('declaration');
         $description = get_string(
             'accessibilitydeclarationlinkpositionsetting_desc',
             'theme_boost_union',
@@ -6415,7 +6420,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         // Setting: Accessibility support page link position.
         $name = 'theme_boost_union/accessibilitysupportlinkposition';
         $title = get_string('accessibilitysupportlinkpositionsetting', 'theme_boost_union', null, true);
-        $pageurl = theme_boost_union_get_accessibility_link('support');
+        $pageurl = accessibility::get_accessibility_link('support');
         $description = get_string(
             'accessibilitysupportlinkpositionsetting_desc',
             'theme_boost_union',

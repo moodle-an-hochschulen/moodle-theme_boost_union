@@ -28,9 +28,6 @@ use theme_boost_union\util\settings;
 // Require config.
 require(__DIR__ . '/../../../config.php');
 
-// Require plugin libraries.
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-
 // Get parameters.
 $flavourid = required_param('id', PARAM_INT);
 

@@ -48,13 +48,8 @@ class boostunion_block_manager extends \block_manager {
      * @return bool
      */
     public static function can_user_edit_region($region, $context) {
-        global $CFG;
-
-        // Require own locallib.php.
-        require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-
         // Get additional regions available in Boost Union.
-        $additionalregions = theme_boost_union_get_additional_regions();
+        $additionalregions = \theme_boost_union\util\blockregions::get_additional_regions();
 
         // Check if region is an additional region.
         $regioncapname = array_search($region, $additionalregions);

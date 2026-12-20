@@ -27,9 +27,6 @@ use theme_boost_union\util\settings;
 // Require config.
 require(__DIR__ . '/../../../config.php');
 
-// Require plugin libraries.
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-
 // Require admin library.
 require_once($CFG->libdir . '/adminlib.php');
 

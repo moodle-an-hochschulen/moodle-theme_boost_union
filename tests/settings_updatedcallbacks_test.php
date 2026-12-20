@@ -93,5 +93,16 @@ final class settings_updatedcallbacks_test extends advanced_testcase {
         $this->assertSame('theme_boost_union_parse_uploaded_sippets', $fileuploadcallbacks['uploadedsnippets']);
         $this->assertSame([\theme_boost_union\util\icons::class, 'check_mod_icons_cleanup'], $callbacks['modiconsenable']);
         $this->assertSame([\theme_boost_union\util\settings::class, 'set_mobilecss_url'], $callbacks['mobilescss']);
+
+        // And make sure that the settings for suppressing the footer output of other plugins have been checked as well.
+        $hooksuppresscallbacks = array_filter(
+            $callbacks,
+            fn($settingname) => str_starts_with($settingname, 'footersuppressstandardfooter_'),
+            ARRAY_FILTER_USE_KEY
+        );
+        $this->assertNotEmpty($hooksuppresscallbacks);
+        foreach ($hooksuppresscallbacks as $callback) {
+            $this->assertSame([\theme_boost_union\util\settings::class, 'reset_hooksuppress_cache'], $callback);
+        }
     }
 }

@@ -24,9 +24,6 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-// Require the necessary libraries.
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-
 // Get theme config.
 $config = get_config('theme_boost_union');
 
@@ -44,7 +41,7 @@ for ($i = 1; $i <= THEME_BOOST_UNION_SETTING_SLIDES_COUNT; $i++) {
             $config->{'slide' . $i . 'enabled'} == THEME_BOOST_UNION_SETTING_SELECT_YES
     ) {
         // Get and set the slide's background image.
-        $bgimage = theme_boost_union_get_urlofslidebackgroundimage($i);
+        $bgimage = \theme_boost_union\util\slider::get_urlofslidebackgroundimage($i);
 
         // If the slide does not have a background image set, skip it.
         if ($bgimage == null) {
@@ -255,16 +252,16 @@ if ($templatecontext['showslider'] == true) {
     }
 
     // Getting and setting the slider's keyboard setting.
-    $generalslidersettings->keyboard = theme_boost_union_yesno_to_boolstring($config->{'sliderkeyboard'});
+    $generalslidersettings->keyboard = \theme_boost_union\util\slider::yesno_to_boolstring($config->{'sliderkeyboard'});
 
     // Getting and setting the slider's wrap setting.
-    $generalslidersettings->wrap = theme_boost_union_yesno_to_boolstring($config->{'sliderwrap'});
+    $generalslidersettings->wrap = \theme_boost_union\util\slider::yesno_to_boolstring($config->{'sliderwrap'});
 
     // Add general slider settings to templatecontext.
     $templatecontext['slidergeneralsettings'] = $generalslidersettings;
 
     // Reorder the slides based on their order settings.
-    usort($slides, 'theme_boost_union_compare_order');
+    usort($slides, [\theme_boost_union\util\settings::class, 'compare_order']);
 
     // Add a slideto attribute to each slide.
     // This is needed for the slide controls, based on the latest ordering and starting from 0.

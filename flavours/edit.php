@@ -31,7 +31,6 @@ require(__DIR__ . '/../../../config.php');
 
 // Require plugin libraries.
 require_once($CFG->dirroot . '/theme/boost_union/lib.php');
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
 
 // Get parameters.
 $action = required_param('action', PARAM_TEXT);
