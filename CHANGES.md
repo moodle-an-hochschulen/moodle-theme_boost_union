@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-20 - Cleanup: Remove the stored value of the recentlyaccesseditemstintenabled setting which was left behind when the setting was removed for Moodle 5.0, resolves #1548.
 * 2026-12-18 - Bugfix: The course category breadcrumbs were shown twice (completely or partly) in the course header if the Moodle core navigation setting "Show my course categories" was enabled and the user was enrolled in the course or in another course in one of its parent categories (regression from #704), resolves #1544.
 * 2026-12-16 - Bugfix: The Bootstrap color for "danger" of a flavour was also used for all calendar event colors and for the calendar icons color on pages where the flavour applied, resolves #1540.
 * 2026-12-17 - Tests: Override the Moodle core Behat step which picks an item from an autocomplete list to scroll the autocomplete field into view first, as the step failed if the suggestion was outside of the viewport since MDL-84646. This is a workaround until MDL-91003 is fixed in Moodle core, resolves #1542.

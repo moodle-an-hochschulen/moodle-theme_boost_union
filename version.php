@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_boost_union';
-$plugin->version = 2026042027;
+$plugin->version = 2026042028;
 $plugin->release = 'v5.2-r19';
 $plugin->requires = 2026042005;
 $plugin->supported = [502, 502];
