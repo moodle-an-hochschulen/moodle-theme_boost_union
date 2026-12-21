@@ -25,6 +25,7 @@
 namespace theme_boost_union\local\hook\course;
 
 use theme_boost_union\coursesettings\coursesettings;
+use theme_boost_union\util\imagepicker;
 
 /**
  * Course form definition hook callback class.
@@ -206,7 +207,7 @@ class after_form_definition {
             // It uses the enhanced image picker element if tool_imagepicker is available and falls back to the plain core
             // file manager element otherwise, so tool_imagepicker is only a soft dependency.
             $courseheaderimagefilemanager = $mform->createElement(
-                theme_boost_union_get_imagepicker_element_type(),
+                imagepicker::get_element_type(),
                 'theme_boost_union_courseheaderimage_filemanager',
                 get_string('courseheaderimage', 'theme_boost_union'),
                 null,

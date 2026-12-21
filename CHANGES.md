@@ -6,6 +6,8 @@ Changes
 
 ### Unreleased
 
+* 2026-12-21 - Cleanup: Move the image picker helper functions from lib.php to the class \theme_boost_union\util\imagepicker so that they are loaded by the Moodle autoloader, resolves #1552.\
+               Please note: The functions theme_boost_union_is_imagepicker_available() and theme_boost_union_get_imagepicker_element_type() do not exist in lib.php anymore. Child themes and plugins which call these functions have to switch to the methods of the new class (i.e. \theme_boost_union\util\imagepicker::is_available() instead of theme_boost_union_is_imagepicker_available() and \theme_boost_union\util\imagepicker::get_element_type() instead of theme_boost_union_get_imagepicker_element_type()).
 * 2026-12-21 - Cleanup: Remove the leftovers of the activity navigation setting, the card presentation of the smart menus and the bottom bar which were left behind when these features were removed for Moodle 5.3, resolves #1550.
 * 2026-12-20 - Cleanup: Remove the stored value of the recentlyaccesseditemstintenabled setting which was left behind when the setting was removed for Moodle 5.0, resolves #1548.
 * 2026-12-20 - Improvement: Add a fallback autoloader for the classes of Boost Union. Up to now, a site showed a 'Class not found' error on every page if the plugin files were updated to a release which brings new classes, but the Moodle upgrade had not been run yet, as Moodle's autoloader does not know new classes until the upgrade is run. Helps to resolve #1231.
