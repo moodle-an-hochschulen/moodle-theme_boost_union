@@ -28,11 +28,6 @@ namespace theme_boost_union\table;
 
 use theme_boost_union\snippets\snippets;
 
-defined('MOODLE_INTERNAL') || die();
-
-// Require table library.
-require_once($CFG->libdir . '/tablelib.php');
-
 /**
  * List of SCSS snippets.
  *
@@ -42,7 +37,7 @@ require_once($CFG->libdir . '/tablelib.php');
  * @copyright  2024 Bart den Hoed, Avetica <b.denhoed@avetica.nl>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class snippets_overview extends \table_sql {
+class snippets_overview extends \core_table\sql_table {
     /**
      * @var int $count Snippets count.
      */

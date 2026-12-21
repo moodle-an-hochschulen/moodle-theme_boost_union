@@ -27,11 +27,6 @@ namespace theme_boost_union\table;
 use core\output\html_writer;
 use theme_boost_union\smartmenu\smartmenu_item;
 
-defined('MOODLE_INTERNAL') || die();
-
-// Require table library.
-require_once($CFG->libdir . '/tablelib.php');
-
 /**
  * List of smart menu items.
  *
