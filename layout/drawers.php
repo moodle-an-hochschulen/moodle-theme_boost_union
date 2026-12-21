@@ -20,7 +20,6 @@
  * This layoutfile is based on theme/boost/layout/drawers.php
  *
  * Modifications compared to this layout file:
- * * Include activity navigation
  * * Include course related hints
  * * Include back to top button
  * * Include scroll spy

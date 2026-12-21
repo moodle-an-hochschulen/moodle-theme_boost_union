@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-21 - Cleanup: Remove the leftovers of the activity navigation setting, the card presentation of the smart menus and the bottom bar which were left behind when these features were removed for Moodle 5.3, resolves #1550.
 * 2026-12-20 - Cleanup: Remove the stored value of the recentlyaccesseditemstintenabled setting which was left behind when the setting was removed for Moodle 5.0, resolves #1548.
 * 2026-12-20 - Improvement: Add a fallback autoloader for the classes of Boost Union. Up to now, a site showed a 'Class not found' error on every page if the plugin files were updated to a release which brings new classes, but the Moodle upgrade had not been run yet, as Moodle's autoloader does not know new classes until the upgrade is run. Helps to resolve #1231.
 * 2026-12-20 - Internal changes: Move the code which composes and resets the FontAwesome icon map from lib.php to the class \theme_boost_union\util\icons so that it is loaded by the Moodle autoloader, helps to resolve #1231.\

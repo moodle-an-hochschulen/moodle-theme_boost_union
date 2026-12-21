@@ -151,10 +151,6 @@ class smartmenu {
     public const ANY = 2;
 
     /**
-     * Class constants for specifying image dimensions
-     */
-
-    /**
      * Constants for controlling the display of the "More" menu.
      * Default position (below main menu)
      * @var int
