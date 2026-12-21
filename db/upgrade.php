@@ -1287,6 +1287,15 @@ function xmldb_theme_boost_union_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2025100657, 'theme', 'boost_union');
     }
 
+    if ($oldversion < 2025100661) {
+        // Remove the recentlyaccesseditemstintenabled setting from Boost Union.
+        // The setting was already removed for Moodle 5.0, but its stored value was left behind.
+        unset_config('recentlyaccesseditemstintenabled', 'theme_boost_union');
+
+        // Boost Union savepoint reached.
+        upgrade_plugin_savepoint(true, 2025100661, 'theme', 'boost_union');
+    }
+
     // Load the builtin SCSS snippets into the database.
     // This is done with every plugin update, regardless of the plugin version.
     snippets::add_builtin_snippets();
