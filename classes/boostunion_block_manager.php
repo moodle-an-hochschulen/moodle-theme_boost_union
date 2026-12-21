@@ -453,8 +453,6 @@ class boostunion_block_manager extends \block_manager {
      * @throws \moodle_exception If user doesn't have the permission to edit the target region
      */
     public function process_url_edit() {
-        global $CFG;
-
         // Get the block instance ID from URL parameters.
         $blockid = optional_param('bui_editid', null, PARAM_INT);
 
