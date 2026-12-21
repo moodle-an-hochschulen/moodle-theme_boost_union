@@ -17,6 +17,7 @@
 namespace theme_boost_union;
 
 use advanced_testcase;
+use theme_boost_union\flavours\flavours;
 
 /**
  * Theme Boost Union - Tests for the URLs of the flavour logos.
@@ -50,7 +51,7 @@ final class flavours_logo_url_test extends advanced_testcase {
      * ID, the size, the theme revision and the filename from the path (in this order). If one of these path segments
      * was missing, the flavour ID would be mistaken as size and the file would be searched in the wrong item ID.
      *
-     * The test has to run in a separate process as theme_boost_union_get_flavour_which_applies() and the logo URL
+     * The test has to run in a separate process as flavours::get_flavour_which_applies() and the logo URL
      * functions remember their results in static variables.
      *
      * @covers \theme_boost_union\output\core_renderer::get_logo_url
@@ -73,7 +74,6 @@ final class flavours_logo_url_test extends advanced_testcase {
         global $CFG, $DB, $PAGE;
 
         require_once($CFG->dirroot . '/cohort/lib.php');
-        require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
 
         $this->resetAfterTest();
 

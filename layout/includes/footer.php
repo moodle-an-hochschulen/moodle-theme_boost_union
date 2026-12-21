@@ -24,9 +24,6 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-// Require flavours library.
-require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
-
 $footersetting = get_config('theme_boost_union', 'enablefooterbutton');
 
 // If the footer button is enabled.
@@ -165,7 +162,7 @@ if ($footerquestionmark != THEME_BOOST_UNION_SETTING_ENABLEFOOTER_NONE) {
     }
 
     // Get the flavour which applies to this page (if any).
-    $flavour = theme_boost_union_get_flavour_which_applies();
+    $flavour = \theme_boost_union\flavours\flavours::get_flavour_which_applies();
 
     // Iterate over the additional content settings for the beginning and the end of the footer popover.
     foreach (['start', 'end'] as $position) {
@@ -208,7 +205,7 @@ if (
         // Add marker to show this link.
         $templatecontext['accessibilitybutton'] = true;
         $templatecontext['accessibilitybuttonlink'] = new \core\url('/theme/boost_union/accessibility/support.php');
-        $templatecontext['accessibilitybuttonsrlinktitle'] = theme_boost_union_get_accessibility_srlinktitle();
+        $templatecontext['accessibilitybuttonsrlinktitle'] = \theme_boost_union\util\accessibility::get_accessibility_srlinktitle();
     }
 
     // Otherwise.

@@ -48,13 +48,8 @@ class boostunion_block_manager extends \block_manager {
      * @return bool
      */
     public static function can_user_edit_region($region, $context) {
-        global $CFG;
-
-        // Require own locallib.php.
-        require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-
         // Get additional regions available in Boost Union.
-        $additionalregions = theme_boost_union_get_additional_regions();
+        $additionalregions = \theme_boost_union\util\blockregions::get_additional_regions();
 
         // Check if region is an additional region.
         $regioncapname = array_search($region, $additionalregions);
@@ -76,7 +71,7 @@ class boostunion_block_manager extends \block_manager {
      * @return array
      */
     public static function harden_block_regions(array $regions, array $settings): array {
-        global $CFG, $DB, $PAGE;
+        global $DB, $PAGE;
 
         // Check if we're in a block editing context.
         // This can happen in two ways:
@@ -215,9 +210,6 @@ class boostunion_block_manager extends \block_manager {
             }
 
             // Remove regions the user has no permission to edit from the regions array.
-            // Require the block manager class for access to the helper.
-            require_once($CFG->dirroot . '/theme/boost_union/classes/boostunion_block_manager.php');
-
             // Iterate over the regions defined in the admin setting for this layout.
             foreach ($settings as $region) {
                 // Use the helper method to check if user can edit this region.

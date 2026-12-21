@@ -314,7 +314,7 @@ Feature: Backup and restore course-specific Boost Union settings
     And I navigate to "Settings" in current page administration
     And I expand all fieldsets
     # Course settings which are registered without a 'restorecontrolledby' in
-    # \theme_boost_union\coursesettings::get_course_settings_config() are not
+    # \theme_boost_union\coursesettings\coursesettings::get_course_settings_config() are not
     # gated by any restore checkbox. They are therefore always restored.
     # When adding a new course setting without a 'restorecontrolledby', add it to the Background and to these examples.
     Then the field "<settingfield>" matches value "<settingvalue>"

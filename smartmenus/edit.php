@@ -22,11 +22,10 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use theme_boost_union\util\settings;
+
 // Require config.
 require(__DIR__ . '/../../../config.php');
-
-// Require plugin libraries.
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
 
 // Require admin library.
 require_once($CFG->libdir . '/adminlib.php');
@@ -51,7 +50,7 @@ $PAGE->navbar->add(get_string('pluginname', 'theme_boost_union'), new core\url(
     ['category' => 'theme_boost_union']
 ));
 $PAGE->navbar->add(get_string('smartmenus', 'theme_boost_union'), new core\url('/theme/boost_union/smartmenus/menus.php'));
-$PAGE->set_title(theme_boost_union_get_externaladminpage_title(get_string('smartmenus', 'theme_boost_union')));
+$PAGE->set_title(settings::get_externaladminpage_title(get_string('smartmenus', 'theme_boost_union')));
 if ($id !== null && $id > 0) {
     $PAGE->set_heading(get_string('smartmenusmenuedit', 'theme_boost_union'));
     $PAGE->navbar->add(get_string('smartmenusmenuedit', 'theme_boost_union'));
@@ -78,7 +77,7 @@ if ($id != null) {
 if ($data = $form->get_data()) {
     // Handle form results.
     // The location and presentation providers of the menu process their form elements while the menu is saved.
-    $menuid = theme_boost_union\smartmenu::manage_instance($data, true);
+    $menuid = theme_boost_union\smartmenu\smartmenu::manage_instance($data, true);
 
     // After the menu data was saved, let's redirect to configure items for this menu.
     if (isset($data->saveanddisplay) && $data->saveanddisplay) {
@@ -99,9 +98,9 @@ if ($data = $form->get_data()) {
 // If a menu ID is given.
 if ($id !== null && $id > 0) {
     // Fetch the data for the menu.
-    if ($record = theme_boost_union\smartmenu::get_menu($id)) {
+    if ($record = theme_boost_union\smartmenu\smartmenu::get_menu($id)) {
         // Add the settings of the location and presentation providers to the menu data.
-        $record = theme_boost_union\smartmenu::add_provider_form_data($record);
+        $record = theme_boost_union\smartmenu\smartmenu::add_provider_form_data($record);
 
         // Set the menu data to the menu edit form.
         $form->set_data($record);
@@ -119,7 +118,7 @@ if ($id !== null && $id > 0) {
 // Otherwise, if a new menu is created.
 if ($id === null || $id <= 0) {
     // Let the location and presentation providers prepare their form elements (e.g. their draft file areas).
-    $form->set_data(theme_boost_union\smartmenu::add_provider_form_data());
+    $form->set_data(theme_boost_union\smartmenu\smartmenu::add_provider_form_data());
 }
 
 // Start page output.

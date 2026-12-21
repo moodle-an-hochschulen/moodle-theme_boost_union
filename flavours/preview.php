@@ -23,12 +23,10 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use theme_boost_union\util\settings;
+
 // Require config.
 require(__DIR__ . '/../../../config.php');
-
-// Require plugin libraries.
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
 
 // Get parameters.
 $flavourid = required_param('id', PARAM_INT);
@@ -49,7 +47,7 @@ $PAGE->navbar->add(get_string('pluginname', 'theme_boost_union'), new core\url(
     ['category' => 'theme_boost_union']
 ));
 $PAGE->navbar->add(get_string('flavoursflavours', 'theme_boost_union'), new core\url('/theme/boost_union/flavours/overview.php'));
-$PAGE->set_title(theme_boost_union_get_externaladminpage_title(get_string('flavourspreviewflavour', 'theme_boost_union')));
+$PAGE->set_title(settings::get_externaladminpage_title(get_string('flavourspreviewflavour', 'theme_boost_union')));
 $PAGE->set_heading(get_string('flavourspreviewflavour', 'theme_boost_union'));
 $PAGE->navbar->add(get_string('flavourspreviewflavour', 'theme_boost_union'));
 

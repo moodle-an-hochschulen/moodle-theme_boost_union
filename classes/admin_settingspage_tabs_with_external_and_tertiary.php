@@ -83,8 +83,8 @@ class admin_settingspage_tabs_with_external_and_tertiary extends \theme_boost_un
         $output .= $this->render_tertiary_navigation();
 
         // Boost Union page alerts.
-        $output .= theme_boost_union_is_not_active_alert();
-        $output .= theme_boost_union_recommendations_alert();
+        $output .= \theme_boost_union\util\settings::is_not_active_alert();
+        $output .= \theme_boost_union\util\settings::recommendations_alert();
 
         $activetab = optional_param('activetab', '', PARAM_TEXT);
         $context = ['tabs' => []];

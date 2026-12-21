@@ -22,12 +22,13 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use theme_boost_union\util\settings;
+
 // Require config.
 require(__DIR__ . '/../../../config.php');
 
 // Require plugin libraries.
 require_once($CFG->dirroot . '/theme/boost_union/lib.php');
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
 
 // Require admin library.
 require_once($CFG->libdir . '/adminlib.php');
@@ -82,15 +83,15 @@ if ($action !== null && confirm_sesskey()) {
 }
 
 // Further prepare the page.
-$PAGE->set_title(theme_boost_union_get_externaladminpage_title(get_string('recommendations', 'theme_boost_union')));
-$PAGE->set_heading(theme_boost_union_get_externaladminpage_heading());
+$PAGE->set_title(settings::get_externaladminpage_title(get_string('recommendations', 'theme_boost_union')));
+$PAGE->set_heading(settings::get_externaladminpage_heading());
 
 // Start page output.
 echo $OUTPUT->header();
 echo \theme_boost_union\admin_settingspage_tabs_with_tertiary::get_tertiary_navigation_for_externalpage();
 
 // Show alert if Boost Union is not the active theme.
-echo theme_boost_union_is_not_active_alert();
+echo settings::is_not_active_alert();
 
 // Show recommendations intro.
 $intro = new \core\output\notification(

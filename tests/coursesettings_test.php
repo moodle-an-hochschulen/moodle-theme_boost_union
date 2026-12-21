@@ -17,7 +17,8 @@
 namespace theme_boost_union;
 
 use advanced_testcase;
-use theme_boost_union\util\course_settings_transfer;
+use theme_boost_union\coursesettings\coursesettings;
+use theme_boost_union\coursesettings\course_settings_transfer;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -56,7 +57,7 @@ final class coursesettings_test extends advanced_testcase {
      * coursesettings::get_course_settings_config() fetches its options from coursesettings::get_course_setting_options().
      * If this test fails, a course setting was added to the former without mapping its options in the latter.
      *
-     * @covers \theme_boost_union\coursesettings::get_course_setting_options
+     * @covers \theme_boost_union\coursesettings\coursesettings::get_course_setting_options
      *
      * @return void
      */
@@ -78,7 +79,7 @@ final class coursesettings_test extends advanced_testcase {
      * Test the validation of course setting values.
      *
      * @dataProvider is_valid_course_setting_value_provider
-     * @covers \theme_boost_union\coursesettings::is_valid_course_setting_value
+     * @covers \theme_boost_union\coursesettings\coursesettings::is_valid_course_setting_value
      *
      * @param string $name The name of the setting.
      * @param mixed $value The value to check.
@@ -116,7 +117,7 @@ final class coursesettings_test extends advanced_testcase {
     /**
      * Test that values which are not an option of the setting are not transferred into a course.
      *
-     * @covers \theme_boost_union\util\course_settings_transfer::transfer_course_setting
+     * @covers \theme_boost_union\coursesettings\course_settings_transfer::transfer_course_setting
      *
      * @return void
      */
@@ -156,7 +157,7 @@ final class coursesettings_test extends advanced_testcase {
      * Test that a value which is already stored in the database but which is not an option of the setting
      * is not returned as course override, but that the global setting is returned instead.
      *
-     * @covers \theme_boost_union\coursesettings::get_config_with_course_override
+     * @covers \theme_boost_union\coursesettings\coursesettings::get_config_with_course_override
      *
      * @return void
      */

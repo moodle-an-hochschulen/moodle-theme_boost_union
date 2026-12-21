@@ -24,7 +24,7 @@
 
 namespace theme_boost_union\local\hook\course;
 
-use theme_boost_union\coursesettings;
+use theme_boost_union\coursesettings\coursesettings;
 
 /**
  * Course form definition after data hook callback class.
@@ -44,7 +44,6 @@ class after_form_definition_after_data {
 
         // Require libraries.
         require_once($CFG->dirroot . '/theme/boost_union/lib.php');
-        require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
 
         // If a theme other than Boost Union or a child theme of it is active, return directly.
         // This is necessary as the callback is called regardless of the active theme.

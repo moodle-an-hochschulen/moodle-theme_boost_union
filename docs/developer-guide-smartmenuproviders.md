@@ -220,7 +220,7 @@ Registration:
 * The built-in providers are instantiated directly by `\theme_boost_union\smartmenu\provider_registry`, they are not added with the `collect_providers` hook. They always come first in the lists of locations and presentation types, the providers of other plugins follow in the order in which their hook callbacks are called.
 * The keys `main`, `menu`, `user` and `list` are reserved. A provider of another plugin which uses one of these keys is ignored.
 * The built-in providers return `self::API_VERSION` in `get_api_version()` as they are always shipped together with the API. A provider of another plugin has to return a fixed number (see above).
-* The keys of the built-in providers are available as constants (`\theme_boost_union\smartmenu::LOCATION_*` and `\theme_boost_union\smartmenu::PRESENTATION_LIST`) and are known to the upgrade steps of Boost Union which migrated the menus from the former data model.
+* The keys of the built-in providers are available as constants (`\theme_boost_union\smartmenu\smartmenu::LOCATION_*` and `\theme_boost_union\smartmenu\smartmenu::PRESENTATION_LIST`) and are known to the upgrade steps of Boost Union which migrated the menus from the former data model.
 
 The list presentation:
 

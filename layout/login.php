@@ -65,7 +65,7 @@ if ($loginarrangement == THEME_BOOST_UNION_SETTING_LOGINARRANGEMENT_LEGACY) {
 }
 
 // Get the login background image text and color.
-[$loginbackgroundimagetext, $loginbackgroundimagetextcolor] = theme_boost_union_get_loginbackgroundimage_text();
+[$loginbackgroundimagetext, $loginbackgroundimagetextcolor] = \theme_boost_union\util\login::get_loginbackgroundimage_text();
 
 // Left-panel instructions. Use the Boost Union side instructions settings if configured;
 // if empty, nothing is shown in the left panel (no fallback to the Moodle default welcome content).

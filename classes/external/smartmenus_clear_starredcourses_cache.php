@@ -62,8 +62,8 @@ class smartmenus_clear_starredcourses_cache extends external_api {
         // Get the menu items which are dynamic and have the starred courses client handling enabled.
         // These are the only ones which require cache invalidation after starring or unstarring courses.
         $params = [
-            'type' => \theme_boost_union\smartmenu_item::TYPEDYNAMIC,
-            'starredcourses' => \theme_boost_union\smartmenu_item::STARREDCOURSES_ONLY_CLIENT,
+            'type' => \theme_boost_union\smartmenu\smartmenu_item::TYPEDYNAMIC,
+            'starredcourses' => \theme_boost_union\smartmenu\smartmenu_item::STARREDCOURSES_ONLY_CLIENT,
         ];
         $items = $DB->get_records('theme_boost_union_menuitems', $params, '', 'id,menu');
 
@@ -76,13 +76,13 @@ class smartmenus_clear_starredcourses_cache extends external_api {
         // During this loop, also collect the affected menu ids to invalidate the cache for the whole menu as well, to be sure.
         $menuids = [];
         foreach ($items as $item) {
-            \theme_boost_union\smartmenu_helper::remove_user_cacheitem((int) $item->id, 0, (int) $USER->id);
+            \theme_boost_union\smartmenu\smartmenu_helper::remove_user_cacheitem((int) $item->id, 0, (int) $USER->id);
             $menuids[(int) $item->menu] = true;
         }
 
         // Now invalidate the cache for the whole menu as well, to be sure.
         foreach (array_keys($menuids) as $menuid) {
-            \theme_boost_union\smartmenu_helper::remove_user_cachemenu((int) $menuid, 0, (int) $USER->id);
+            \theme_boost_union\smartmenu\smartmenu_helper::remove_user_cachemenu((int) $menuid, 0, (int) $USER->id);
         }
 
         // Done.

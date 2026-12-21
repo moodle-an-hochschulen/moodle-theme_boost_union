@@ -24,12 +24,13 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use theme_boost_union\util\settings;
+
 // Require config.
 require(__DIR__ . '/../../../config.php');
 
 // Require plugin libraries.
 require_once($CFG->dirroot . '/theme/boost_union/lib.php');
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
 
 // Require admin library.
 require_once($CFG->libdir . '/adminlib.php');
@@ -151,8 +152,8 @@ if ($action !== null && confirm_sesskey()) {
 }
 
 // Further prepare the page.
-$PAGE->set_title(theme_boost_union_get_externaladminpage_title(get_string('snippetssnippets', 'theme_boost_union')));
-$PAGE->set_heading(theme_boost_union_get_externaladminpage_heading());
+$PAGE->set_title(settings::get_externaladminpage_title(get_string('snippetssnippets', 'theme_boost_union')));
+$PAGE->set_heading(settings::get_externaladminpage_heading());
 
 // Build snippets table.
 $table = new \theme_boost_union\table\snippets_overview();
@@ -163,8 +164,8 @@ echo $OUTPUT->header();
 echo \theme_boost_union\admin_settingspage_tabs_with_tertiary::get_tertiary_navigation_for_externalpage();
 
 // Boost Union page alerts.
-echo theme_boost_union_is_not_active_alert();
-echo theme_boost_union_recommendations_alert();
+echo settings::is_not_active_alert();
+echo settings::recommendations_alert();
 
 // Create and render the tab tree.
 $tabtree = new \theme_boost_union\admin_externalpage_tabs();

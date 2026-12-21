@@ -25,9 +25,6 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-// Require the necessary libraries.
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-
 $config = get_config('theme_boost_union');
 
 // Initialize info banners data for templatecontext.
@@ -41,7 +38,7 @@ $dismissibleamdneeded = false;
 // Iterate over all info banners.
 for ($i = 1; $i <= THEME_BOOST_UNION_SETTING_INFOBANNER_COUNT; $i++) {
     // If the info banner (is enabled and) should be shown on this page.
-    if (theme_boost_union_infobanner_is_shown_on_page($i)) {
+    if (\theme_boost_union\util\infobanner::infobanner_is_shown_on_page($i)) {
         // Gather this info banner's data.
         // Info banner content.
         $formatoptions = ['noclean' => true, 'newlines' => false];
@@ -102,9 +99,9 @@ for ($i = 1; $i <= THEME_BOOST_UNION_SETTING_INFOBANNER_COUNT; $i++) {
 }
 
 // Reorder the info banners based on their order settings.
-usort($infobanners, 'theme_boost_union_compare_order');
-usort($infobannersabove, 'theme_boost_union_compare_order');
-usort($infobannersbelow, 'theme_boost_union_compare_order');
+usort($infobanners, [\theme_boost_union\util\settings::class, 'compare_order']);
+usort($infobannersabove, [\theme_boost_union\util\settings::class, 'compare_order']);
+usort($infobannersbelow, [\theme_boost_union\util\settings::class, 'compare_order']);
 
 // Add info banners data to templatecontext.
 $templatecontext['infobanners'] = $infobanners;

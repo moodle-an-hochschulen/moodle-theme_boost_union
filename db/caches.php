@@ -48,7 +48,7 @@ $definitions = [
         // -- is called with an invalidationevent which purges the cache for all users).
         // 4. When a user is added to / removed from a category
         // -- (this is realized with an event observer which sets a user preference flag, followed by a check in
-        // -- theme_boost_union_get_flavour_which_applies() which purges the cache for the affected user).
+        // -- \theme_boost_union\flavours\flavours::get_flavour_which_applies() which purges the cache for the affected user).
         'flavours' => [
                 'mode' => \core_cache\store::MODE_SESSION,
                 'simplekeys' => true,

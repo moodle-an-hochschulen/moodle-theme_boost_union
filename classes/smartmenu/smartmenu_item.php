@@ -22,17 +22,12 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace theme_boost_union;
-
-defined('MOODLE_INTERNAL') || die();
+namespace theme_boost_union\smartmenu;
 
 use stdClass;
 use cache;
 use core\output\html_writer;
 use context_course;
-use theme_boost_union\smartmenu\provider_registry;
-
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
 
 /**
  * The item controller handles actions related to managing items.
@@ -2291,7 +2286,7 @@ class smartmenu_item {
 
             // Reset the fontawesome mapping cache if an icon was newly set or changed.
             if (!empty($record->menuicon) && $oldrecord->menuicon != $record->menuicon) {
-                theme_boost_union_reset_fontawesome_icon_map();
+                \theme_boost_union\util\icons::reset_fontawesome_icon_map();
             }
 
             // Delete the cached data of its menu. Menu will recreate with this item.
@@ -2316,7 +2311,7 @@ class smartmenu_item {
 
             // Reset the fontawesome mapping cache if an icon was set.
             if (!empty($record->menuicon)) {
-                theme_boost_union_reset_fontawesome_icon_map();
+                \theme_boost_union\util\icons::reset_fontawesome_icon_map();
             }
 
             // Delete the cached data of its menu. Menu will recreate with this item.

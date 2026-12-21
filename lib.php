@@ -261,7 +261,8 @@ define('THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS', 0);
 define('THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP', 1);
 define('THEME_BOOST_UNION_SETTING_TARGETPLATFORM_MWP', 2);
 
-use theme_boost_union\snippets;
+use theme_boost_union\flavours\flavours;
+use theme_boost_union\snippets\snippets;
 
 /**
  * Helper function to check if Boost Union or a child theme of Boost Union is active.
@@ -408,65 +409,9 @@ function theme_boost_union_get_imagepicker_element_type(): string {
  * @return string
  */
 function theme_boost_union_get_main_scss_content($theme) {
-    global $CFG;
-
-    // Require Boost Core library.
-    require_once($CFG->dirroot . '/theme/boost/lib.php');
-
-    // Initialize SCSS code.
-    $scss = '';
-
-    // If we are on MWP.
-    if (\theme_boost_union\local\mwp::extension_present() == true) {
-        // Call the MWP function only if the function exists.
-        if (function_exists('theme_workplace_get_main_scss_content')) {
-            // Get and include the main SCSS from Theme Workplace.
-            $scss .= theme_workplace_get_main_scss_content(\core\output\theme_config::load('workplace'));
-        }
-
-        // Otherwise.
-    } else {
-        // Get and include the main SCSS from Boost Core.
-        // This particularly covers the theme preset which is set in Boost Core and not Boost Union.
-        $scss .= theme_boost_get_main_scss_content(\core\output\theme_config::load('boost'));
-    }
-
-    // Include post.scss from Boost Union.
-    $scss .= file_get_contents($CFG->dirroot . '/theme/boost_union/scss/boost_union/post.scss');
-
-    // If we are on MWP.
-    if (\theme_boost_union\local\mwp::extension_present() == true) {
-        // Call the BU MWP class method only if the class and method exist.
-        if (
-            class_exists('\\local_boost_union_mwp\\local\\branding') &&
-                method_exists('\\local_boost_union_mwp\\local\\branding', 'get_post_scss')
-        ) {
-            // Get and include the post SCSS from BU MWP.
-            $scss .= \local_boost_union_mwp\local\branding::get_post_scss();
-        }
-    }
-
-    // Get and include the post SCSS of the smart menu location and presentation providers.
-    foreach (\theme_boost_union\smartmenu\provider_registry::get_all_providers() as $smartmenuprovider) {
-        $scss .= "\n" . $smartmenuprovider->get_post_scss();
-    }
-
-    // Get and include the external Post SCSS.
-    // This should actually be in theme_boost_union_get_extra_scss().
-    // But as the *_get_extra_scss() functions work in practice, this is not possible as the external Raw SCSS code
-    // would end of _after_ the code from theme_boost_get_extra_scss() and not _before_.
-    // Thus, we sadly have to get and include the external Post SCSS here already.
-    $scss .= theme_boost_union_get_external_scss('post');
-
-    // Get and include the SCSS of the enabled SCSS snippets.
-    // But include the snippets only if the snippets table exists in the database.
-    // It's ok to query the database here as this function is only called during a theme cache refresh
-    // and not during each page load.
-    if (snippets::table_exists()) {
-        $scss .= snippets::get_enabled_snippet_scss();
-    }
-
-    return $scss;
+    // The main SCSS content is composed in the SCSS utility class.
+    // This function is the callback which is called by Moodle core and by Boost Union child themes.
+    return \theme_boost_union\util\scss::get_main_scss_content($theme);
 }
 
 /**
@@ -476,356 +421,9 @@ function theme_boost_union_get_main_scss_content($theme) {
  * @return string
  */
 function theme_boost_union_get_pre_scss($theme) {
-    global $CFG;
-
-    // During the initial installation, we can't access the config table yet, so we return an empty string.
-    if (during_initial_install()) {
-        return '';
-    }
-
-    // Require local library.
-    require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-
-    // Pick the active flavour from the global scope.
-    // This global variable is set in /theme/boost_union/flavour/styles.php.
-    // It is only set by that file and only needed in this and another single function in this file.
-    // This approach feels a bit hacky but it is the most efficient way to get the flavour ID into this function.
-    global $themeboostunionappliedflavour;
-    if (isset($themeboostunionappliedflavour)) {
-        $flavourid = $themeboostunionappliedflavour;
-    } else {
-        $flavourid = null;
-    }
-
-    // If any flavour applies to this page.
-    if ($flavourid != null) {
-        // Require flavours library.
-        require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
-    }
-
-    // Initialize SCSS code.
-    $scss = '';
-
-    // You might think that this pre SCSS function is only called for the activated theme.
-    // However, due to the way how the theme_*_get_pre_scss callback functions are searched and called within Boost child theme
-    // hierarchy Boost Union not only gets the pre SCSS from this function here but only from theme_boost_get_pre_scss as well.
-    //
-    // There, the custom Pre SCSS from $theme->settings->scsspre (which hits the SCSS settings from theme_boost_union even though
-    // the code is within theme_boost) is already added to the SCSS codebase.
-    //
-    // We have to accept this fact here and must not copy the code from theme_boost_get_pre_scss into this function.
-    // Instead, we must only add additionally CSS code which is based on any Boost Union-only functionality.
-
-    // But, well, there is one exception: Boost Union Child themes.
-    // Due to the described call chain, Boost Union Child won't get all the necessary pre SCSS.
-    // Thus, we fetch Boost's pre SCSS if the current theme is not Union itself (i.e. a Boost Union Child theme is active).
-    if (theme_boost_union_is_active_childtheme() == true) {
-        $scss .= theme_boost_get_pre_scss(\core\output\theme_config::load('boost_union'));
-    }
-
-    // Include pre.scss from Boost Union.
-    $scss .= file_get_contents($CFG->dirroot . '/theme/boost_union/scss/boost_union/pre.scss');
-
-    // If we are on MWP.
-    if (\theme_boost_union\local\mwp::extension_present() == true) {
-        // Call the BU MWP class method only if the class and method exist.
-        if (
-            class_exists('\\local_boost_union_mwp\\local\\branding') &&
-                method_exists('\\local_boost_union_mwp\\local\\branding', 'get_pre_scss')
-        ) {
-            // Get and include the pre SCSS from BU MWP.
-            $scss .= \local_boost_union_mwp\local\branding::get_pre_scss();
-        }
-    }
-
-    // Get and include the pre SCSS of the smart menu location and presentation providers.
-    foreach (\theme_boost_union\smartmenu\provider_registry::get_all_providers() as $smartmenuprovider) {
-        $scss .= "\n" . $smartmenuprovider->get_pre_scss();
-    }
-
-    // Add SCSS constants for evaluating select setting values in SCSS code.
-    $scss .= '$boostunionsettingyes: ' . THEME_BOOST_UNION_SETTING_SELECT_YES . ";\n";
-    $scss .= '$boostunionsettingno: ' . THEME_BOOST_UNION_SETTING_SELECT_NO . ";\n";
-
-    $configurable = [
-        // Config key => [variableName, ...].
-        'brandcolor' => ['primary'],
-        'linkcolor' => ['link-color'],
-        'bootstrapcolorsuccess' => ['success'],
-        'bootstrapcolorinfo' => ['info'],
-        'bootstrapcolorwarning' => ['warning'],
-        'bootstrapcolordanger' => ['danger'],
-        'calendareventcolormaincategory' => ['calendarEventCategoryColor'],
-        'calendareventcolorbordercategory' => ['calendarEventCategoryBorderColor'],
-        'calendareventcolormaincourse' => ['calendarEventCourseColor'],
-        'calendareventcolorbordercourse' => ['calendarEventCourseBorderColor'],
-        'calendareventcolormaingroup' => ['calendarEventGroupColor'],
-        'calendareventcolorbordergroup' => ['calendarEventGroupBorderColor'],
-        'calendareventcolormainsite' => ['calendarEventGlobalColor'],
-        'calendareventcolorbordersite' => ['calendarEventGlobalBorderColor'],
-        'calendareventcolormainuser' => ['calendarEventUserColor'],
-        'calendareventcolorborderuser' => ['calendarEventUserBorderColor'],
-        'calendareventcolormainother' => ['calendarEventOtherColor'],
-        'calendareventcolorborderother' => ['calendarEventOtherBorderColor'],
-        'calendariconscolor' => ['calendarEventColor'],
-    ];
-
-    // Define the configurables which can be overridden by flavours.
-    // The key is the configurable and the value is the field name in mdl_theme_boost_union_flavours.
-    $flavourconfigurable = [
-        'brandcolor' => 'look_brandcolor',
-        'linkcolor' => 'look_linkcolor',
-        'bootstrapcolorsuccess' => 'look_bootstrapcolorsuccess',
-        'bootstrapcolorinfo' => 'look_bootstrapcolorinfo',
-        'bootstrapcolorwarning' => 'look_bootstrapcolorwarning',
-        'bootstrapcolordanger' => 'look_bootstrapcolordanger',
-    ];
-
-    // Prepend variables first.
-    foreach ($configurable as $configkey => $targets) {
-        // Get the global config value for the given config key.
-        $value = get_config('theme_boost_union', $configkey);
-
-        // If we are on MWP.
-        if (\theme_boost_union\local\mwp::extension_present() == true) {
-            // Call the BU MWP class method only if the class and method exist.
-            if (
-                class_exists('\\local_boost_union_mwp\\local\\branding') &&
-                    method_exists('\\local_boost_union_mwp\\local\\branding', 'get_pre_scss_configurable_value')
-            ) {
-                // Get the potentially branding-overridden value for this configurable.
-                $value = \local_boost_union_mwp\local\branding::get_pre_scss_configurable_value($configkey, $value);
-            }
-        }
-
-        // If any flavour applies to this page and if the configurable can be overridden by flavours.
-        if ($flavourid != null && array_key_exists($configkey, $flavourconfigurable)) {
-            // Get the flavour config value for the given flavour id.
-            $flavourvalue = theme_boost_union_get_flavour_config_item_for_flavourid(
-                $flavourid,
-                $flavourconfigurable[$configkey]
-            );
-            // If a flavour value is set.
-            if ($flavourvalue != null && !empty($flavourvalue)) {
-                // Override the global config value with the flavour value.
-                $value = $flavourvalue;
-            }
-        }
-
-        // If the value is not set, continue.
-        if (!($value)) {
-            continue;
-        }
-
-        // Otherwise, set the SCSS variable.
-        array_map(function ($target) use (&$scss, $value) {
-            $scss .= '$' . $target . ': ' . $value . ";\n";
-        }, (array) $targets);
-    }
-
-    // Overwrite Boost core SCSS variables which need units and thus couldn't be added to $configurable above.
-    // Set variables which are influenced by the coursecontentmaxwidth setting.
-    if (get_config('theme_boost_union', 'coursecontentmaxwidth')) {
-        $scss .= '$course-content-maxwidth: ' . get_config('theme_boost_union', 'coursecontentmaxwidth') . ";\n";
-    }
-    // Set variables which are influenced by the h5pcontentmaxwidth setting.
-    if (get_config('theme_boost_union', 'h5pcontentmaxwidth')) {
-        $scss .= '$h5p-content-maxwidth: ' . get_config('theme_boost_union', 'h5pcontentmaxwidth') . ";\n";
-    }
-    // Set variables which are influenced by the courseindexdrawerwidth setting.
-    if (get_config('theme_boost_union', 'courseindexdrawerwidth')) {
-        $scss .= '$drawer-width: ' . get_config('theme_boost_union', 'courseindexdrawerwidth') . ";\n";
-        $scss .= '$drawer-left-width: ' . get_config('theme_boost_union', 'courseindexdrawerwidth') . ";\n";
-    }
-    // Set variables which are influenced by the blockdrawerwidth setting.
-    if (get_config('theme_boost_union', 'blockdrawerwidth')) {
-        $scss .= '$drawer-right-width: ' . get_config('theme_boost_union', 'blockdrawerwidth') . ";\n";
-    }
-
-    // Set variables which are influenced by the activityiconcolor* settings (without the 'other' purpose as this is not branded).
-    $purposes = theme_boost_union_get_activity_purposes(false);
-    // Iterate over all purposes.
-    foreach ($purposes as $purpose) {
-        // Get color setting from global settings.
-        $activityiconcolor = get_config('theme_boost_union', 'activityiconcolor' . $purpose);
-
-        // If any flavour applies to this page.
-        if ($flavourid != null) {
-            // Get color setting from flavour.
-            $activityiconcolorflavour = theme_boost_union_get_flavour_config_item_for_flavourid(
-                $flavourid,
-                'look_aicol' . $purpose
-            );
-
-            // If a flavour color is set.
-            if (!empty($activityiconcolorflavour)) {
-                // Override the global color setting with the flavour color setting.
-                $activityiconcolor = $activityiconcolorflavour;
-            }
-        }
-
-        // If a color is set.
-        if (!empty($activityiconcolor)) {
-            // Set the activity-icon-*-bg variable which will be replaced with the CSS filters by Moodle core.
-            $scss .= '$activity-icon-' . $purpose . '-bg: ' . $activityiconcolor . ";\n";
-        }
-    }
-
-    // Set custom Boost Union SCSS variable: Primary button color.
-    // If no dedicated button color is configured, the variable is not added to the stack.
-    // In this case, the default color from Boost (i.e. the primary color) will be applied to the buttons.
-    $buttonbrandcolor = get_config('theme_boost_union', 'buttonbrandcolor');
-
-    // If we are on MWP.
-    if (\theme_boost_union\local\mwp::extension_present() == true) {
-        // Call the BU MWP class method only if the class and method exist.
-        if (
-            class_exists('\\local_boost_union_mwp\\local\\branding') &&
-                method_exists('\\local_boost_union_mwp\\local\\branding', 'get_overridden_buttonbrandcolor')
-        ) {
-            // Get the potentially branding-overridden value for buttonbrandcolor.
-            $buttonbrandcolor = \local_boost_union_mwp\local\branding::get_overridden_buttonbrandcolor(
-                $buttonbrandcolor
-            );
-        }
-    }
-
-    // If any flavour applies to this page.
-    if ($flavourid != null) {
-        $buttonbrandcolorflavour = theme_boost_union_get_flavour_config_item_for_flavourid($flavourid, 'look_buttonbrandcolor');
-        if (!empty($buttonbrandcolorflavour)) {
-            $buttonbrandcolor = $buttonbrandcolorflavour;
-        }
-    }
-
-    // If a button brand color is set now.
-    if (!empty($buttonbrandcolor)) {
-        $scss .= '$bu-button-brand-color: ' . $buttonbrandcolor . ";\n";
-    }
-
-    // Set custom Boost Union SCSS variables: Branded gray tones.
-    // When enabled, Bootstrap's $gray-100 to $gray-900 are derived from the primary brand color
-    // instead of neutral grays, creating a subtle brand-color harmony across gray elements.
-    $brandedgraytones = get_config('theme_boost_union', 'brandedgraytones');
-
-    // If we are on MWP.
-    if (\theme_boost_union\local\mwp::extension_present() == true) {
-        // Call the BU MWP class method only if the class and method exist.
-        if (
-            class_exists('\\local_boost_union_mwp\\local\\branding') &&
-                method_exists('\\local_boost_union_mwp\\local\\branding', 'get_overridden_brandedgraytones')
-        ) {
-            // Get the potentially branding-overridden value for brandedgraytones.
-            $brandedgraytones = \local_boost_union_mwp\local\branding::get_overridden_brandedgraytones(
-                $brandedgraytones
-            );
-        }
-    }
-
-    // If any flavour applies to this page.
-    if ($flavourid != null) {
-        $brandedgraytonesflavour = theme_boost_union_get_flavour_config_item_for_flavourid($flavourid, 'look_brandedgraytones');
-        if (!empty($brandedgraytonesflavour) && $brandedgraytonesflavour !== THEME_BOOST_UNION_SETTING_SELECT_NOCHANGE) {
-            $brandedgraytones = $brandedgraytonesflavour;
-        }
-    }
-
-    // If branded gray tones are enabled now.
-    if ($brandedgraytones == THEME_BOOST_UNION_SETTING_SELECT_YES) {
-        // Get the brand color setting.
-        $effectivebrandcolor = get_config('theme_boost_union', 'brandcolor');
-
-        // If we are on MWP.
-        if (\theme_boost_union\local\mwp::extension_present() == true) {
-            // Check if a brand color is set in the MWP tenant.
-            if (
-                class_exists('\\local_boost_union_mwp\\local\\branding') &&
-                    method_exists('\\local_boost_union_mwp\\local\\branding', 'get_pre_scss_configurable_value')
-            ) {
-                $effectivebrandcolor = \local_boost_union_mwp\local\branding::get_pre_scss_configurable_value(
-                    'brandcolor',
-                    $effectivebrandcolor
-                );
-            }
-        }
-
-        // If any flavour applies to this page.
-        if ($flavourid != null) {
-            // Check if a brand color is set in the flavour.
-            $flavourbrandcolor = theme_boost_union_get_flavour_config_item_for_flavourid($flavourid, 'look_brandcolor');
-            if (!empty($flavourbrandcolor)) {
-                $effectivebrandcolor = $flavourbrandcolor;
-            }
-        }
-        // Only add the branded gray tones SCSS if a brand color is actually configured,
-        // because the SCSS functions below require $primary to be defined in the pre-SCSS stack.
-        if (!empty($effectivebrandcolor)) {
-            $scss .= <<<'SCSS'
-// Extract the hue from the primary brand color and use it to tint all
-// Bootstrap gray steps, giving them a subtle brand-color harmony.
-$bu-brand-hue: hue($primary);
-
-@function bu-brand-gray($lightness) {
-    @return hsl($bu-brand-hue, 10%, $lightness);
-}
-
-$gray-100: bu-brand-gray(92%);
-$gray-200: bu-brand-gray(86%);
-$gray-300: bu-brand-gray(80%);
-$gray-400: bu-brand-gray(74%);
-$gray-500: bu-brand-gray(64%);
-$gray-600: bu-brand-gray(42%);
-$gray-700: bu-brand-gray(31%);
-$gray-800: bu-brand-gray(23%);
-$gray-900: bu-brand-gray(15%);
-SCSS;
-        }
-    }
-
-    // Set custom Boost Union SCSS variable: The login container width.
-    $logincontainerwidth = get_config('theme_boost_union', 'logincontainerwidth');
-    // If the setting is not set.
-    if (!$logincontainerwidth) {
-        // Set the variable to the default setting to make sure that the SCSS variable does not remain uninitialized.
-        $logincontainerwidth = '500px';
-    }
-    $scss .= '$bu-logincontainer-width: ' . $logincontainerwidth . ";\n";
-
-    // Set custom Boost Union SCSS variable: The block region outside left width.
-    $blockregionoutsideleftwidth = get_config('theme_boost_union', 'blockregionoutsideleftwidth');
-    // If the setting is not set.
-    if (!$blockregionoutsideleftwidth) {
-        // Set the variable to the default setting to make sure that the SCSS variable does not remain uninitialized.
-        $blockregionoutsideleftwidth = '300px';
-    }
-    $scss .= '$bu-blockregionoutsideleftwidth: ' . $blockregionoutsideleftwidth . ";\n";
-
-    // Set custom Boost Union SCSS variable: The block region outside right width.
-    $blockregionoutsiderightwidth = get_config('theme_boost_union', 'blockregionoutsiderightwidth');
-    // If the setting is not set.
-    if (!$blockregionoutsiderightwidth) {
-        // Set the variable to the default setting to make sure that the SCSS variable does not remain uninitialized.
-        $blockregionoutsiderightwidth = '300px';
-    }
-    $scss .= '$bu-blockregionoutsiderightwidth: ' . $blockregionoutsiderightwidth . ";\n";
-
-    // Add custom Boost Union SCSS variable as goody for designers: $themerev.
-    $scss .= '$themerev: ' . $CFG->themerev . ";\n";
-
-    // Get and include the external Pre SCSS.
-    $scss .= theme_boost_union_get_external_scss('pre');
-
-    // If any flavour applies to this page.
-    if ($flavourid != null) {
-        // If there is any raw Pre SCSS in the flavour.
-        $flavourrawscsspre = theme_boost_union_get_flavour_config_item_for_flavourid($flavourid, 'look_rawscsspre');
-        // Append it to the SCSS stack.
-        if ($flavourrawscsspre != null && !empty($flavourrawscsspre)) {
-            $scss .= $flavourrawscsspre;
-        }
-    }
-
-    return $scss;
+    // The pre SCSS is composed in the SCSS utility class.
+    // This function is the callback which is called by Moodle core and by Boost Union child themes.
+    return \theme_boost_union\util\scss::get_pre_scss($theme);
 }
 
 /**
@@ -835,249 +433,9 @@ SCSS;
  * @return string
  */
 function theme_boost_union_get_extra_scss($theme) {
-    global $CFG;
-
-    // During the initial installation, we can't access the config table yet, so we return an empty string.
-    if (during_initial_install()) {
-        return '';
-    }
-
-    // Require the necessary libraries.
-    require_once($CFG->dirroot . '/course/lib.php');
-
-    // Pick the active flavour from the global scope.
-    // This global variable is set in /theme/boost_union/flavour/styles.php.
-    // It is only set by that file and only needed in this and another single function in this file.
-    // This approach feels a bit hacky but it is the most efficient way to get the flavour ID into this function.
-    global $themeboostunionappliedflavour;
-    if (isset($themeboostunionappliedflavour)) {
-        $flavourid = $themeboostunionappliedflavour;
-    } else {
-        $flavourid = null;
-    }
-
-    // If any flavour applies to this page.
-    if ($flavourid != null) {
-        // Require flavours library.
-        require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
-    }
-
-    // Initialize extra SCSS.
-    $content = '';
-
-    // You might think that this extra SCSS function is only called for the activated theme.
-    // However, due to the way how the theme_*_get_extra_scss callback functions are searched and called within Boost child theme
-    // hierarchy Boost Union not only gets the extra SCSS from this function here but only from theme_boost_get_extra_scss as well.
-    //
-    // There, the SCSS snippets for the background image and the login background images are added already to the SCSS codebase.
-    // Additionally, the custom SCSS from $theme->settings->scss (which hits the SCSS settings from theme_boost_union even though
-    // the code is within theme_boost) is already added to the SCSS codebase as well.
-    //
-    // We have to accept this fact here and must not copy the code from theme_boost_get_extra_scss into this function.
-    // Instead, we must only add additionally CSS code which is based on any Boost Union-only functionality.
-
-    // But, well, there is one exception: Boost Union Child themes.
-    // Due to the described call chain, Boost Union Child won't get all the necessary extra SCSS.
-    // Thus, we fetch Boost's extra SCSS if the current theme is not Union itself (i.e. a Boost Union Child theme is active).
-    if (theme_boost_union_is_active_childtheme() == true) {
-        $content .= theme_boost_get_extra_scss(\core\output\theme_config::load('boost_union'));
-    }
-
-    // Now, in contrast to Boost core, Boost Union should add the login page background to the body element as well.
-    // Thus, check if a login background image is set.
-    $loginbackgroundimagepresent = get_config('theme_boost_union', 'loginbackgroundimage');
-    $loginarrangement = get_config('theme_boost_union', 'loginarrangement');
-
-    // If we are on MWP.
-    if (\theme_boost_union\local\mwp::extension_present() == true) {
-        // Call the BU MWP class method only if the class and method exist.
-        if (
-            class_exists('\\local_boost_union_mwp\\local\\branding') &&
-                method_exists('\\local_boost_union_mwp\\local\\branding', 'get_overridden_loginbackground_present')
-        ) {
-            // Check as well if a login background image is set in the MWP branding settings.
-            [$loginbackgroundimagepresent, $brandingloginbackgroundimagepresent] =
-                    \local_boost_union_mwp\local\branding::get_overridden_loginbackground_present($loginbackgroundimagepresent);
-        }
-    }
-
-    if (!empty($loginbackgroundimagepresent)) {
-        if ($loginarrangement == THEME_BOOST_UNION_SETTING_LOGINARRANGEMENT_LEGACY) {
-            // Legacy arrangement: same behaviour as before Moodle 5.2.
-            // We first have to revert the background which is set to #page on the login page by Boost core already.
-            // Doing this, we also have to make the background of the #page element transparent on the login page.
-            $content .= 'body.pagelayout-login #page { ';
-            $content .= "background-image: none !important;";
-            $content .= "background-color: transparent !important;";
-            $content .= '}';
-
-            // Afterwards, we set the background-size attribute for the body element again.
-            $content .= 'body.pagelayout-login { ';
-            $content .= "background-size: cover;";
-            $content .= '}';
-        } else {
-            // Side-by-side arrangement: the background image must appear on the left (decorative) panel only.
-            // Boost core generates 'body.pagelayout-login #page .login-layout-left { background-image: ...; }' with
-            // specificity (1,2,1). We suppress it here with specificity (1,3,1) so that only Boost Union's
-            // class-based image selection (loginbackgroundimageN) takes effect.
-            $content .= 'body.pagelayout-login.loginbackgroundimage #page .login-layout-left { ';
-            $content .= "background-image: none;";
-            $content .= "background-size: cover;";
-            $content .= '}';
-        }
-
-        // Finally, get all possible background image urls which will be picked based on the (random) loginpageimage class.
-        $loginbackgroundimagescss = theme_boost_union_get_loginbackgroundimage_scss();
-
-        // If we are on MWP.
-        if (\theme_boost_union\local\mwp::extension_present() == true) {
-            // Call the BU MWP class method only if the class and method exist.
-            if (
-                class_exists('\\local_boost_union_mwp\\local\\branding') &&
-                    method_exists('\\local_boost_union_mwp\\local\\branding', 'get_overridden_loginbackground_scss')
-            ) {
-                // Get the login background image SCSS from the MWP branding as well, and add it to the SCSS code.
-                $content .= \local_boost_union_mwp\local\branding::get_overridden_loginbackground_scss(
-                    $loginbackgroundimagescss
-                );
-            }
-
-            // Otherwise.
-        } else {
-            // Add the login background image urls to the SCSS code.
-            $content .= $loginbackgroundimagescss;
-        }
-    }
-
-    // Boost core has the behaviour that the normal background image is not shown on the login page, only the login background image
-    // is shown on the login page.
-    // This is fine, but it is done improperly as the normal background image is still there on the login page and just overlaid
-    // with a grey color in the #page element. This can result in flickering during the page load.
-    // We try to avoid this by removing the background image from the body tag if no login background image is set.
-    if (empty($loginbackgroundimagepresent)) {
-        $content .= 'body.pagelayout-login { ';
-        $content .= "background-image: none !important;";
-        $content .= '}';
-    }
-
-    // If a login background image is present, we set its background image position.
-    if (!empty($loginbackgroundimagepresent)) {
-        $loginbackgroundimageposition = get_config('theme_boost_union', 'loginbackgroundimageposition');
-        // Differentiate between side-by-side and legacy layout.
-        switch ($loginarrangement) {
-            case THEME_BOOST_UNION_SETTING_LOGINARRANGEMENT_LEGACY:
-                // Legacy arrangement:
-                // Apply background-position to the body element.
-                $content .= 'body.pagelayout-login { ';
-                $content .= "background-position: " . $loginbackgroundimageposition . ";";
-                $content .= '}';
-                break;
-
-            default:
-                // Side-by-side arrangement:
-                // Apply background-position to the left panel only.
-                // Use .loginbackgroundimage and #page in the selector to reach specificity (1,3,1),
-                // which beats Boost core's 'body.pagelayout-login #page .login-layout-left' at (1,2,1).
-                $content .= 'body.pagelayout-login.loginbackgroundimage #page .login-layout-left { ';
-                $content .= "background-position: " . $loginbackgroundimageposition . ";";
-                $content .= '}';
-                break;
-        }
-    }
-    // And we set the normal background image position in any case.
-    $content .= 'body { ';
-    $content .= "background-position: " . get_config('theme_boost_union', 'backgroundimageposition') . ";";
-
-    // Lastly, we make sure that the (normal and login) background image is fixed and not repeated. Just to be sure.
-    $content .= "background-repeat: no-repeat;";
-    $content .= "background-attachment: fixed;";
-    $content .= '}';
-
-    // One more thing: Boost Union is also capable of overriding the background image and background image position in its flavours.
-    // So, if any flavour applies to this page.
-    if ($flavourid != null) {
-        // And if the flavour has a background image.
-        $backgroundimage = theme_boost_union_get_flavour_config_item_for_flavourid($flavourid, 'look_backgroundimage');
-        if ($backgroundimage != null && !empty($backgroundimage)) {
-            // Compose the URL to the flavour's background image.
-            $backgroundimageurl = moodle_url::make_pluginfile_url(
-                context_system::instance()->id,
-                'theme_boost_union',
-                'flavours_look_backgroundimage',
-                $flavourid,
-                '/' . theme_get_revision(),
-                '/' . $backgroundimage
-            );
-
-            // And add it to the SCSS code, adhering the fact that we must not overwrite the login page background image again.
-            $content .= 'body:not(.pagelayout-login) { ';
-            $content .= 'background-image: url("' . $backgroundimageurl . '");';
-            $content .= "background-size: cover;";
-            $content .= '}';
-        }
-        // And if a background image position is set in the flavour.
-        $backgroundimageposition = theme_boost_union_get_flavour_config_item_for_flavourid(
-            $flavourid,
-            'look_backgroundimagepos'
-        );
-        if ($backgroundimageposition != null && $backgroundimageposition != THEME_BOOST_UNION_SETTING_SELECT_NOCHANGE) {
-            // Set the background position in the SCSS code, adhering the fact that we must not overwrite the login page
-            // background image position again.
-            $content .= 'body:not(.pagelayout-login) { ';
-            $content .= "background-position: " . $backgroundimageposition . ";";
-            $content .= '}';
-        }
-    }
-
-    // If we are on MWP.
-    if (\theme_boost_union\local\mwp::extension_present() == true) {
-        // Call the BU MWP class method only if the class and method exist.
-        if (
-            class_exists('\\local_boost_union_mwp\\local\\branding') &&
-                method_exists('\\local_boost_union_mwp\\local\\branding', 'get_extra_scss_custom_scss')
-        ) {
-            // Get the custom SCSS from the tenant branding and add it to the SCSS code.
-            $content .= \local_boost_union_mwp\local\branding::get_extra_scss_custom_scss();
-        }
-    }
-
-    // Now we want to add the custom SCSS from the flavour.
-    // If any flavour applies to this page.
-    if ($flavourid != null) {
-        // If there is any raw SCSS in the flavour.
-        $flavourrawscss = theme_boost_union_get_flavour_config_item_for_flavourid($flavourid, 'look_rawscss');
-        // Append it to the SCSS stack.
-        if ($flavourrawscss != null && !empty($flavourrawscss)) {
-            $content .= $flavourrawscss;
-        }
-    }
-
-    // For the rest of this function, we add SCSS snippets to the SCSS stack based on enabled admin settings.
-    // This is done here as it is quite easy to do. As an alternative, it could also been done in post.scss by using
-    // SCSS variables with @if conditions and SCSS variables. However, we preferred to do it here in a single place.
-
-    // Setting: Activity icon purpose.
-    $content .= theme_boost_union_get_scss_for_activity_icon_purpose($theme);
-
-    // Setting: Navbar styles.
-    $content .= theme_boost_union_get_scss_navbar($theme, $flavourid);
-
-    // Setting: Login page.
-    $content .= theme_boost_union_get_scss_loginpage();
-
-    // Setting: Mark external links.
-    $content .= theme_boost_union_get_scss_to_mark_external_links($theme);
-
-    // Setting: Mark mailto links.
-    $content .= theme_boost_union_get_scss_to_mark_mailto_links($theme);
-
-    // Setting: Mark broken links.
-    $content .= theme_boost_union_get_scss_to_mark_broken_links($theme);
-
-    // Setting: Course overview block.
-    $content .= theme_boost_union_get_scss_courseoverview_block($theme);
-
-    return $content;
+    // The extra SCSS is composed in the SCSS utility class.
+    // This function is the callback which is called by Moodle core and by Boost Union child themes.
+    return \theme_boost_union\util\scss::get_extra_scss($theme);
 }
 
 /**
@@ -1093,264 +451,17 @@ function theme_boost_union_get_extra_scss($theme) {
  * @return bool
  */
 function theme_boost_union_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
-    global $CFG;
-
-    // Serve the (general) logo files or favicon file from the theme settings.
-    // This code is copied and modified from core_admin_pluginfile() in admin/lib.php.
-    if (in_array($filearea, ['logo', 'logocompact', 'favicon'])) {
-        $size = array_shift($args); // The path hides the size.
-        $itemid = clean_param(array_shift($args), PARAM_INT);
-        $filename = clean_param(array_shift($args), PARAM_FILE);
-        $themerev = theme_get_revision();
-        if ($themerev <= 0) {
-            // Normalise to 0 as -1 doesn't place well with paths.
-            $themerev = 0;
-        }
-
-        // Extract the requested width and height.
-        $maxwidth = 0;
-        $maxheight = 0;
-        if (preg_match('/^\d+x\d+$/', $size)) {
-            [$maxwidth, $maxheight] = explode('x', $size);
-            $maxwidth = clean_param($maxwidth, PARAM_INT);
-            $maxheight = clean_param($maxheight, PARAM_INT);
-        }
-
-        $lifetime = 0;
-        if ($itemid > 0 && $themerev == $itemid) {
-            // The itemid is $CFG->themerev, when 0 or less no caching. Also no caching when they don't match.
-            $lifetime = DAYSECS * 60;
-        }
-
-        // Anyone, including guests and non-logged in users, can view the logos.
-        $options = ['cacheability' => 'public'];
-
-        // Check if we've got a cached file to return. When lifetime is 0 then we don't want to cached one.
-        $candidate = $CFG->localcachedir . "/theme_boost_union/$themerev/$filearea/{$maxwidth}x{$maxheight}/$filename";
-        if (file_exists($candidate) && $lifetime > 0) {
-            send_file($candidate, $filename, $lifetime, 0, false, false, '', false, $options);
-        }
-
-        // Unlock session during file serving (and before the image is possibly resized).
-        \core\session\manager::write_close();
-
-        // Find the original file.
-        $fs = get_file_storage();
-        $filepath = "/{$context->id}/theme_boost_union/{$filearea}/0/{$filename}";
-        if (!$file = $fs->get_file_by_hash(sha1($filepath))) {
-            send_file_not_found();
-        }
-
-        // Check whether width/height are specified, and we can resize the image (some types such as ICO cannot be resized).
-        if (
-            ($maxwidth === 0 && $maxheight === 0) ||
-                !$filedata = $file->resize_image($maxwidth, $maxheight)
-        ) {
-            if ($lifetime) {
-                file_safe_save_content($file->get_content(), $candidate);
-            }
-            send_stored_file($file, $lifetime, 0, false, $options);
-        }
-
-        // If we don't want to cached the file, serve now and quit.
-        if (!$lifetime) {
-            send_content_uncached($filedata, $filename);
-        }
-
-        // Save, serve and quit.
-        file_safe_save_content($filedata, $candidate);
-        send_file($candidate, $filename, $lifetime, 0, false, false, '', false, $options);
-
-        // Serve all other (general) image and resource files from the theme settings.
-        // This code is copied and modified from theme_boost_pluginfile() in theme/boost/lib.php.
-    } else if (
-        $context->contextlevel == CONTEXT_SYSTEM && ($filearea === 'backgroundimage' ||
-        $filearea === 'loginbackgroundimage' || $filearea === 'additionalresources' ||
-                $filearea === 'customfonts' || $filearea === 'courseheaderimageglobal' ||
-                $filearea === 'courseoverviewimagefallback' ||
-                $filearea === 'touchiconsios' || $filearea === 'uploadedsnippets' ||
-                preg_match('/^tile\d+backgroundimage$/', $filearea) ||
-                preg_match('/^slide\d+backgroundimage$/', $filearea))
-    ) {
-        // Unlock session during file serving.
-        \core\session\manager::write_close();
-
-        $theme = \core\output\theme_config::load('boost_union');
-        // By default, theme files must be cache-able by both browsers and proxies.
-        if (!array_key_exists('cacheability', $options)) {
-            $options['cacheability'] = 'public';
-        }
-        return $theme->setting_file_serve($filearea, $args, $forcedownload, $options);
-
-        // Serve course header image files from course context.
-    } else if ($context->contextlevel == CONTEXT_COURSE && $filearea === 'courseheaderimage') {
-        // Check if the user is allowed to access the course.
-        // The course header is only shown on course pages which require access to the course anyway,
-        // thus the course header image must not be served to anybody else (regardless of the forcelogin setting).
-        // Do not set the wantsurl session variable for this file request.
-        // Otherwise, if require_login() decided to redirect the user (to the login page, for example), the user would
-        // be redirected to this image file afterwards instead of the page which he wanted to visit initially.
-        require_login($course, setwantsurltome: false);
-
-        // Unlock session during file serving.
-        \core\session\manager::write_close();
-
-        // Get file storage.
-        $fs = get_file_storage();
-
-        // Get the file from the filestorage.
-        $filename = clean_param(array_pop($args), PARAM_FILE);
-        $itemid = clean_param(array_pop($args), PARAM_INT);
-
-        if (
-            (!$file = $fs->get_file($context->id, 'theme_boost_union', $filearea, $itemid, '/', $filename)) ||
-                $file->is_directory()
-        ) {
-            send_file_not_found();
-        }
-
-        // Send the file.
-        send_stored_file($file, null, 0, $forcedownload, $options);
-
-        // Serve the background files from the theme flavours.
-        // This code is copied and modified from the best practices in lib/filelib.php.
-    } else if ($filearea === 'flavours_look_backgroundimage') {
-        // Check if the user is allowed to request the file and get the file serving options.
-        $serveoptions = theme_boost_union_flavours_require_login_for_file();
-
-        // Get file storage.
-        $fs = get_file_storage();
-
-        // Get the file from the filestorage.
-        $filename = clean_param(array_pop($args), PARAM_FILE);
-        array_pop($args); // This is the themerev number in the $args array which is used for browser caching, here we ignore it.
-        $itemid = clean_param(array_pop($args), PARAM_INT);
-        if (
-            (!$file = $fs->get_file($context->id, 'theme_boost_union', $filearea, $itemid, '/', $filename)) ||
-                $file->is_directory()
-        ) {
-            send_file_not_found();
-        }
-
-        // Unlock session during file serving.
-        \core\session\manager::write_close();
-
-        // Send stored file (and cache it for 90 days, similar to other static assets within Moodle).
-        send_stored_file($file, DAYSECS * 90, 0, $forcedownload, $serveoptions);
-
-        // Serve the favicon and logo files from the theme flavours.
-        // This code is copied and modified from core_admin_pluginfile() in admin/lib.php.
-    } else if (
-        $filearea === 'flavours_look_favicon' ||
-            $filearea === 'flavours_look_logocompact' || $filearea === 'flavours_look_logo'
-    ) {
-        // Check if the user is allowed to request the file and get the file serving options.
-        $serveoptions = theme_boost_union_flavours_require_login_for_file();
-
-        // Get the parameters from the request.
-        $filename = clean_param(array_pop($args), PARAM_FILE);
-        $themerev = array_pop($args);
-        $size = array_pop($args);
-        $itemid = clean_param(array_pop($args), PARAM_INT);
-
-        // Get the current theme rev.
-        $themerevnow = theme_get_revision();
-
-        // If the theme designer mode is on (= current theme rev is -1).
-        if ($themerevnow <= 0) {
-            // Normalize it to 0 as -1 doesn't play well with paths.
-            $themerevnow = 0;
-        }
-
-        // Extract the requested width and height.
-        $maxwidth = 0;
-        $maxheight = 0;
-        if (preg_match('/^\d+x\d+$/', $size)) {
-            [$maxwidth, $maxheight] = explode('x', $size);
-            $maxwidth = clean_param($maxwidth, PARAM_INT);
-            $maxheight = clean_param($maxheight, PARAM_INT);
-        }
-
-        // Initalize lifetime as 0 = not cached.
-        $lifetime = 0;
-        // If a cached file is requested and if the requested revision matches the current revision.
-        if ($themerev > 0 && $themerevnow == $themerev) {
-            // Set lifetime with 60 days.
-            $lifetime = DAYSECS * 60;
-        }
-
-        // Check if we've got a cached file to return. When lifetime is 0 then we don't want the cached one.
-        $candidate = $CFG->localcachedir . "/theme_boost_union/$themerev/$filearea/$itemid/{$maxwidth}x{$maxheight}/$filename";
-        if (file_exists($candidate) && $lifetime > 0) {
-            send_file($candidate, $filename, $lifetime, 0, false, false, '', false, $serveoptions);
-        }
-
-        // Unlock session during file serving (and before the image is possibly resized).
-        \core\session\manager::write_close();
-
-        // Find the original file.
-        $fs = get_file_storage();
-        $filepath = "/{$context->id}/theme_boost_union/{$filearea}/{$itemid}/{$filename}";
-        if (!$file = $fs->get_file_by_hash(sha1($filepath))) {
-            send_file_not_found();
-        }
-
-        // Check whether width/height are specified, and we can resize the image (some types such as ICO cannot be resized).
-        if (
-            ($maxwidth === 0 && $maxheight === 0) ||
-                !$filedata = $file->resize_image($maxwidth, $maxheight)
-        ) {
-            if ($lifetime) {
-                file_safe_save_content($file->get_content(), $candidate);
-            }
-            send_stored_file($file, $lifetime, 0, false, $serveoptions);
-        }
-
-        // If we don't want to cache the file, serve now and quit.
-        if (!$lifetime) {
-            send_content_uncached($filedata, $filename);
-        }
-
-        // Save, serve and quit.
-        file_safe_save_content($filedata, $candidate);
-        send_file($candidate, $filename, $lifetime, 0, false, false, '', false, $serveoptions);
-    } else {
-        send_file_not_found();
-    }
-}
-
-/**
- * Helper function to check if the user is allowed to request a flavour file and to compose the file serving options.
- *
- * Please note: This function may redirect the user (and thus end the request) if he is not logged in yet.
- *
- * @return array The options which should be used to serve the flavour file.
- */
-function theme_boost_union_flavours_require_login_for_file(): array {
-    global $CFG;
-
-    // Flavour files should not be top secret.
-    // Even if they apply to particular contexts or cohorts, we do not do any hard checks if a user should be
-    // allowed to request a file.
-    // We just make sure that the forcelogin setting is respected. This is ok as there isn't any possibility
-    // to apply a flavour to the login page / for non-logged-in users at the moment.
-    if ($CFG->forcelogin) {
-        // Do not enforce the site policy for this file request.
-        // Otherwise, a user who has not accepted the site policy yet would not be able to see the flavour images
-        // on the site policy page itself.
-        if (!defined('NO_SITEPOLICY_CHECK')) {
-            define('NO_SITEPOLICY_CHECK', true);
-        }
-
-        // Do not set the wantsurl session variable for this file request.
-        // Otherwise, if require_login() decided to redirect the user (to the login page, for example), the user would
-        // be redirected to this image file afterwards instead of the page which he wanted to visit initially.
-        require_login(setwantsurltome: false);
-
-        return ['cacheability' => 'private'];
-    }
-
-    return ['cacheability' => 'public'];
+    // The files are served by the pluginfile utility class.
+    // This function is the callback which is called by Moodle core.
+    return \theme_boost_union\util\pluginfile::serve_pluginfile(
+        $course,
+        $cm,
+        $context,
+        $filearea,
+        $args,
+        $forcedownload,
+        $options
+    );
 }
 
 /**
@@ -1381,16 +492,11 @@ function theme_boost_union_user_preferences(): array {
  * @return string
  */
 function theme_boost_union_render_navbar_output() {
-    global $CFG;
-
-    // Require local library.
-    require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-
     // Initialize the navbar content.
     $content = '';
 
     // Setting: Show starred courses popover in the navbar.
-    $content .= theme_boost_union_get_navbar_starredcoursespopover();
+    $content .= \theme_boost_union\util\navbar::get_navbar_starredcoursespopover();
 
     // Return.
     return $content;
@@ -1430,15 +536,12 @@ function theme_boost_union_alter_css_urls(&$urls, $skipmwpcheck = false) {
         }
     }
 
-    // Require flavours library.
-    require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
-
     // In the original code, Bas commented: "No CSS switch during behat runs, or it will take ages to run a scenario."
     // While there is a reason for this in Bas' context, We do not have to care about this as we do only change the URL
     // if a flavour applies and in these cases, the CSS must be switched in any case.
 
     // If any flavour applies to this page.
-    $flavour = theme_boost_union_get_flavour_which_applies();
+    $flavour = flavours::get_flavour_which_applies();
     if ($flavour != null) {
         // If theme designer mode is on.
         if (!empty($CFG->themedesignermode)) {
@@ -1506,66 +609,35 @@ function theme_boost_union_parse_uploaded_sippets() {
 }
 
 /**
- * Map icons for font-awesome themes.
- * This function is only processed when the Moodle cache is cleared and not on every page load.
- * That's why we created the theme_boost_union_reset_fontawesome_icon_map function and call it everytime a smart menu item
- * is saved with an icon.
+ * Callback which is called from settings.php if the custom activity icons files setting has changed.
+ *
+ * @return void
  */
-function theme_boost_union_get_fontawesome_icon_map() {
-    // Init icon mapping with icons which are included in any case.
-    $iconmapping = [
-        'theme_boost_union:info' => 'fa-info-circle',
-        'theme_boost_union:viewall' => 'fa-list-check',
-        'theme_boost_union:autofix' => 'fa-wand-magic-sparkles',
-        'theme_boost_union:muted' => 'fa-bell-slash',
-        'theme_boost_union:unmuted' => 'fa-bell',
-        'theme_boost_union:flavours' => 'fa-pepper-hot',
-        'theme_boost_union:tenants' => 'fa-shapes',
-        // DEVELOPER NOTE:
-        // If you add any new icons to this mapping,
-        // do not forget to add a SVG fallback as well to avoid that the
-        // test_get_fontawesome_icon_map unit test in Moodle core breaks.
-    ];
-
-    // Get the FontAwesome icons which are used by smart menus currently.
-    $faicons = \theme_boost_union\smartmenu_item::get_all_fa_icons();
-
-    // Get the list of all Font Awesome icons.
-    $allicons = theme_boost_union_build_fa_icon_map();
-
-    // Process the icons one by one.
-    foreach ($faicons as $i) {
-        // Determine the fa class.
-        $faclass = str_replace('theme_boost_union:', '', $i);
-
-        // Append known icon source.
-        if ($allicons[$i]['source'] == 'fasolid') {
-            $faclass .= ' fas';
-        } else if ($allicons[$i]['source'] == 'fabrand') {
-            $faclass .= ' fab';
-        }
-
-        // Add the icon to the mapping.
-        $iconmapping[$i] = $faclass;
-    }
-
-    // Return.
-    return $iconmapping;
+function theme_boost_union_place_mod_icons() {
+    // The icons are placed by the icons utility class.
+    // This function is the callback which is called by the admin setting, as file upload settings only accept functions.
+    \theme_boost_union\util\icons::place_mod_icons();
 }
 
 /**
- * Helper function to reset the icon system used as callback function when saving a smart menu item with an icon.
+ * Callback which is called from settings.php if the touch icon files for iOS setting has changed.
+ *
+ * @return void
  */
-function theme_boost_union_reset_fontawesome_icon_map() {
-    // Reset the icon system cache.
-    // There is the function \core\output\icon_system::reset_caches() which does seem to be only usable in unit tests.
-    // Thus, we clear the icon system cache brutally.
-    $instance = \core\output\icon_system::instance(\core\output\icon_system::FONTAWESOME);
-    $cache = \cache::make('core', 'fontawesomeiconmapping');
-    $mapkey = 'mapping_' . preg_replace('/[^a-zA-Z0-9_]/', '_', get_class($instance));
-    $cache->delete($mapkey);
-    // And rebuild it brutally.
-    $instance->get_icon_name_map();
+function theme_boost_union_touchicons_for_ios_checkin() {
+    // The icons are checked in by the icons utility class.
+    // This function is the callback which is called by the admin setting, as file upload settings only accept functions.
+    \theme_boost_union\util\icons::touchicons_for_ios_checkin();
+}
+
+/**
+ * Map icons for font-awesome themes.
+ * This function is only processed when the Moodle cache is cleared and not on every page load.
+ */
+function theme_boost_union_get_fontawesome_icon_map() {
+    // The icon map is composed by the icons utility class.
+    // This function is the callback which is called by Moodle core.
+    return \theme_boost_union\util\icons::get_fontawesome_icon_map();
 }
 
 /**

@@ -22,6 +22,7 @@ use backup_controller;
 use restore_controller;
 use core\di;
 use core\hook\manager;
+use theme_boost_union\coursesettings\coursesettings;
 
 defined('MOODLE_INTERNAL') || die();
 

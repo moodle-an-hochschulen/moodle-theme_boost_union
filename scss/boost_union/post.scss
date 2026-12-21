@@ -122,8 +122,8 @@
 /* Remember the background color of the dark navbar and the colored navbar in a custom property.
    The elements which have to match the navbar color (e.g. the hovered dropdown items) consume this property.
    The values here are just the fallbacks which match the Bootstrap background utility classes of the navbar:
-   As soon as a navbar tint (or, as fallback, a brand color) is configured, theme_boost_union_get_scss_navbar() in
-   locallib.php emits a rule with the same selector which sets the property to the tint color and which is appended
+   As soon as a navbar tint (or, as fallback, a brand color) is configured, \theme_boost_union\util\scss::get_scss_navbar()
+   emits a rule with the same selector which sets the property to the tint color and which is appended
    after this file, so that it overrides the fallback. In the dark color mode, the property is reset to the body
    background (see the end of this section). */
 .navbar.bg-dark {
@@ -267,8 +267,8 @@
 
 /* In the dark color mode, the navbar is always dark, regardless of the configured navbar color.
    Reset the background to the body background (this selector is more specific than the navbar tint rule from
-   locallib.php) and reset Bootstrap's navbar custom properties to the light font color scheme which Moodle core
-   presents in the dark color mode. */
+   \theme_boost_union\util\scss::get_scss_navbar()) and reset Bootstrap's navbar custom properties to the light font
+   color scheme which Moodle core presents in the dark color mode. */
 :root[data-bs-theme="dark"] {
     .navbar.bg-dark,
     .navbar.bg-primary {
@@ -3144,7 +3144,7 @@ img.theme_boost_union-sortorderspacer {
  --------------------------------------*/
 
 /* Prepare mixin for external links to allow these styles to be use here as goody and in the
-   theme_boost_union_get_scss_to_mark_external_links() function as well. */
+   \theme_boost_union\util\scss::get_scss_to_mark_external_links() method as well. */
 @mixin externallink($dir) {
     font-family: "#{$fa-style-family}";
     content: "#{$fa-var-external-link}" !important; /* stylelint-disable-line declaration-no-important */
@@ -3158,7 +3158,7 @@ img.theme_boost_union-sortorderspacer {
 }
 
 /* Prepare mixin for mailto links to allow these styles to be use here as goody and in the
-   theme_boost_union_get_scss_to_mark_mailto_links() function as well. */
+   \theme_boost_union\util\scss::get_scss_to_mark_mailto_links() method as well. */
 @mixin mailtolink($dir) {
     font-family: "#{$fa-style-family}";
     content: "\f003" !important; /* stylelint-disable-line declaration-no-important */

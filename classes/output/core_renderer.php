@@ -35,7 +35,8 @@ use core\hook\manager as hook_manager;
 use core\hook\output\before_standard_footer_html_generation;
 use core\output\html_writer;
 use core_block\output\block_contents;
-use theme_boost_union\coursesettings;
+use theme_boost_union\coursesettings\coursesettings;
+use theme_boost_union\flavours\flavours;
 use theme_boost_union\util\course;
 
 defined('MOODLE_INTERNAL') || die();
@@ -80,8 +81,6 @@ class core_renderer extends core_renderer_intermediate {
      * @throws \moodle_exception
      */
     public function favicon() {
-        global $CFG;
-
         // Initialize static variable for the overridden favicon as this function might be called (for whatever reason)
         // multiple times during a page output.
         static $hasoverriddenfavicon, $overriddenfaviconurl;
@@ -101,11 +100,8 @@ class core_renderer extends core_renderer_intermediate {
 
             // Otherwise.
         } else {
-            // Require flavours library.
-            require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
-
             // If any flavour applies to this page.
-            $flavour = theme_boost_union_get_flavour_which_applies();
+            $flavour = flavours::get_flavour_which_applies();
             if ($flavour != null) {
                 // If the flavour has a favicon set.
                 if ($flavour->look_favicon != null) {
@@ -189,8 +185,6 @@ class core_renderer extends core_renderer_intermediate {
      * @return moodle_url|false
      */
     public function get_logo_url($maxwidth = null, $maxheight = 200) {
-        global $CFG;
-
         // Initialize static variable for the overridden logo as this function might be called (for whatever reason)
         // multiple times during a page output.
         static $hasoverriddenlogo, $overriddenlogourl;
@@ -210,11 +204,8 @@ class core_renderer extends core_renderer_intermediate {
 
             // Otherwise.
         } else {
-            // Require flavours library.
-            require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
-
             // If any flavour applies to this page.
-            $flavour = theme_boost_union_get_flavour_which_applies();
+            $flavour = flavours::get_flavour_which_applies();
             if ($flavour != null) {
                 // If the flavour has a logo set.
                 if ($flavour->look_logo != null) {
@@ -327,8 +318,6 @@ class core_renderer extends core_renderer_intermediate {
      * @return moodle_url|false
      */
     public function get_compact_logo_url($maxwidth = 300, $maxheight = 300) {
-        global $CFG;
-
         // Initialize static variable for the overridden logo as this function is called (for whatever reason)
         // multiple times during a page output.
         static $hasoverriddenlogo, $overriddenlogourl;
@@ -348,11 +337,8 @@ class core_renderer extends core_renderer_intermediate {
 
             // Otherwise.
         } else {
-            // Require flavours library.
-            require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
-
             // If any flavour applies to this page.
-            $flavour = theme_boost_union_get_flavour_which_applies();
+            $flavour = flavours::get_flavour_which_applies();
             if ($flavour != null) {
                 // If the flavour has a compact logo set.
                 if ($flavour->look_logocompact != null) {
@@ -459,12 +445,6 @@ class core_renderer extends core_renderer_intermediate {
      * @return string
      */
     public function body_attributes($additionalclasses = []) {
-        global $CFG;
-
-        // Require local libraries.
-        require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-        require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
-
         if (!is_array($additionalclasses)) {
             $additionalclasses = explode(' ', $additionalclasses);
         }
@@ -479,7 +459,7 @@ class core_renderer extends core_renderer_intermediate {
         // If this is the login page and the page has a login background image, add a class to the body attributes.
         if ($this->page->pagelayout == 'login') {
             // Generate the background image class for displaying a random image for the login page.
-            $loginimageclass = theme_boost_union_get_random_loginbackgroundimage_class();
+            $loginimageclass = \theme_boost_union\util\login::get_random_loginbackgroundimage_class();
 
             // If the background image class was returned, we can expect that a background image was set.
             // In this case, add both the general loginbackgroundimage class as well as the generated
@@ -493,7 +473,7 @@ class core_renderer extends core_renderer_intermediate {
         // If there is a flavour applied to this page, add the flavour ID as additional body class.
         // Boost Union itself does not need this class for applying the flavour to the page (yet).
         // However, theme designers might want to use it.
-        $flavour = theme_boost_union_get_flavour_which_applies();
+        $flavour = flavours::get_flavour_which_applies();
         if ($flavour != null) {
             $additionalclasses[] = 'flavour' . '-' . $flavour->id;
         }
@@ -598,7 +578,7 @@ class core_renderer extends core_renderer_intermediate {
             if (coursesettings::get_config_with_course_override('courseheaderenabled') == THEME_BOOST_UNION_SETTING_SELECT_YES) {
                 // If course headers are activated, we get the course header image url
                 // (which might be the global image depending on the course settings and theme settings).
-                $courseheaderimageurl = theme_boost_union_get_course_header_image_url();
+                $courseheaderimageurl = \theme_boost_union\util\courseheader::get_course_header_image_url();
 
                 // Get the course header background type setting.
                 $courseheaderimagerequirement = get_config('theme_boost_union', 'courseheaderimagerequirement');
@@ -889,12 +869,6 @@ class core_renderer extends core_renderer_intermediate {
      * @return string the HTML to be output.
      */
     public function block(block_contents $bc, $region) {
-        global $CFG;
-
-        // Require own locallib.php and block manager.
-        require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-        require_once($CFG->dirroot . '/theme/boost_union/classes/boostunion_block_manager.php');
-
         $bc = clone($bc); // Avoid messing up the object passed in.
         if (empty($bc->blockinstanceid) || !strip_tags($bc->title)) {
             $bc->collapsible = block_contents::NOT_HIDEABLE;
@@ -1687,8 +1661,6 @@ class core_renderer extends core_renderer_intermediate {
      * @return string HTML fragment.
      */
     public function standard_footer_html() {
-        global $CFG;
-
         // Initialize static variable to store the output for subsequent runs of this function
         // (we call it at least twice from footer.mustache).
         static $output;
@@ -1705,9 +1677,6 @@ class core_renderer extends core_renderer_intermediate {
             return '';
         }
 
-        // Require own locallib.php.
-        require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-
         // Check if there are any footersuppressstandardfooter_ settings set to YES.
         // If not, we can use the standard Moodle core hook dispatch mechanism for better performance.
         // We cache this check in the application cache to avoid iterating over hundreds of Boost Union settings on every page load.
@@ -1716,7 +1685,7 @@ class core_renderer extends core_renderer_intermediate {
 
         // If the cache is empty, call the helper function to check all settings and cache the result.
         if ($cachedhashooksuppresssettings === false) {
-            $hashooksuppresssettings = theme_boost_union_reset_hooksuppress_cache();
+            $hashooksuppresssettings = \theme_boost_union\util\settings::reset_hooksuppress_cache();
         } else {
             // Convert cached integer back to boolean.
             $hashooksuppresssettings = (bool)$cachedhashooksuppresssettings;
@@ -1749,13 +1718,13 @@ class core_renderer extends core_renderer_intermediate {
             // Iterate over all callbacks and call only those which are not suppressed.
             foreach ($callbacks as $callback) {
                 // Check if the callback is disabled via $CFG->hooks_callback_overrides.
-                if (theme_boost_union_is_callback_disabled_in_config($callback['callback'])) {
+                if (\theme_boost_union\util\settings::is_callback_disabled_in_config($callback['callback'])) {
                     // Skip this callback as it's disabled in config.php.
                     continue;
                 }
 
                 // Extract the pluginname.
-                $pluginname = theme_boost_union_get_pluginname_from_callbackname($callback);
+                $pluginname = \theme_boost_union\util\settings::get_pluginname_from_callbackname($callback);
 
                 // Check if the given plugin's output is suppressed by Boost Union's settings.
                 $suppresssetting = get_config('theme_boost_union', 'footersuppressstandardfooter_' . $pluginname);
@@ -2030,7 +1999,7 @@ class core_renderer extends core_renderer_intermediate {
                 // just return the fallback image instead of the pattern.
 
                 // Try to get and return the fallback image.
-                $fallbackimageurl = theme_boost_union_get_course_overview_fallback_image_url();
+                $fallbackimageurl = \theme_boost_union\util\courseheader::get_course_overview_fallback_image_url();
                 if ($fallbackimageurl !== null) {
                     return $fallbackimageurl->out();
                 }

@@ -41,9 +41,6 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->libdir . '/behat/lib.php');
 
-// Require own locallib.php.
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
-
 // Add block button in editing mode.
 $addblockbutton = $OUTPUT->addblockbutton();
 

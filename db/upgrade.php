@@ -23,7 +23,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use theme_boost_union\snippets;
+use theme_boost_union\snippets\snippets;
 
 /**
  * Function to upgrade theme_boost_union
@@ -513,8 +513,8 @@ function xmldb_theme_boost_union_upgrade($oldversion) {
         // This is necessary as the smart menu item mode setting has been removed from these menu item types and the
         // smart menu item form only saves the inline mode as default since then.
         $DB->execute('UPDATE {theme_boost_union_menuitems}
-                      SET mode = ' . \theme_boost_union\smartmenu_item::MODE_INLINE . '
-                      WHERE type != ' . \theme_boost_union\smartmenu_item::TYPEDYNAMIC);
+                      SET mode = ' . \theme_boost_union\smartmenu\smartmenu_item::MODE_INLINE . '
+                      WHERE type != ' . \theme_boost_union\smartmenu\smartmenu_item::TYPEDYNAMIC);
 
         // Boost_union savepoint reached.
         upgrade_plugin_savepoint(true, 2024100712, 'theme', 'boost_union');
@@ -653,12 +653,12 @@ function xmldb_theme_boost_union_upgrade($oldversion) {
         $dividers = $DB->get_records_sql(
             "SELECT * FROM {theme_boost_union_menuitems}
                 WHERE type = :type AND title LIKE :title",
-            ['type' => \theme_boost_union\smartmenu_item::TYPEHEADING, 'title' => '###%']
+            ['type' => \theme_boost_union\smartmenu\smartmenu_item::TYPEHEADING, 'title' => '###%']
         );
 
         // Update each divider to use the new divider type.
         foreach ($dividers as $divider) {
-            $divider->type = \theme_boost_union\smartmenu_item::TYPEDIVIDER;
+            $divider->type = \theme_boost_union\smartmenu\smartmenu_item::TYPEDIVIDER;
             $divider->title = ''; // Empty title to clear the existing hashes in the title.
             $DB->update_record('theme_boost_union_menuitems', $divider);
         }

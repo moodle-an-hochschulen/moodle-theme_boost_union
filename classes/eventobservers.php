@@ -24,6 +24,9 @@
 
 namespace theme_boost_union;
 
+use theme_boost_union\flavours\flavours;
+use theme_boost_union\smartmenu\smartmenu_helper;
+
 /**
  * Observer class containing methods monitoring various events.
  *
@@ -38,13 +41,8 @@ class eventobservers {
      * @param \core\event\base $event The event that triggered the handler.
      */
     public static function cohort_deleted(\core\event\base $event) {
-        global $CFG;
-
-        // Require flavours library.
-        require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
-
         // If a flavour exists which is configured to apply to the given cohort.
-        if (theme_boost_union_flavour_exists_for_cohort($event->objectid)) {
+        if (flavours::flavour_exists_for_cohort($event->objectid)) {
             // Purge the flavours cache as the users might get other flavours which apply after the cohort deletion.
             // We would have preferred using \core_cache\helper::purge_by_definition, but this just purges the session cache
             // of the current user and not for all users.
@@ -62,15 +60,10 @@ class eventobservers {
      * @param \core\event\base $event The event that triggered the handler.
      */
     public static function cohort_member_added(\core\event\base $event) {
-        global $CFG;
-
-        // Require flavours library.
-        require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
-
         // If a flavour exists which is configured to apply to the given cohort.
-        if (theme_boost_union_flavour_exists_for_cohort($event->objectid)) {
+        if (flavours::flavour_exists_for_cohort($event->objectid)) {
             // Set a flag within a user preference for the affected user as the user might get other flavours which apply
-            // after adding him to a cohort. This flag is checked in theme_boost_union_get_flavour_which_applies() where,
+            // after adding him to a cohort. This flag is checked in flavours::get_flavour_which_applies() where,
             // if set, the flavours cache for the affected user is cleared.
             // This way, we avoid that the flavours cache is purged unnecessarily for all users.
             set_user_preference('theme_boost_union_flavours_purgesessioncache', true, $event->relateduserid);
@@ -87,15 +80,10 @@ class eventobservers {
      * @param \core\event\base $event The event that triggered the handler.
      */
     public static function cohort_member_removed(\core\event\base $event) {
-        global $CFG;
-
-        // Require flavours library.
-        require_once($CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php');
-
         // If a flavour exists which is configured to apply to the given cohort.
-        if (theme_boost_union_flavour_exists_for_cohort($event->objectid)) {
+        if (flavours::flavour_exists_for_cohort($event->objectid)) {
             // Set a flag within a user preference for the affected user as the user might get other flavours which apply
-            // after removing him from a cohort. This flag is checked in theme_boost_union_get_flavour_which_applies() where,
+            // after removing him from a cohort. This flag is checked in flavours::get_flavour_which_applies() where,
             // if set, the flavours cache for the affected user is cleared.
             // This way, we avoid that the flavours cache is purged unnecessarily for all users.
             set_user_preference('theme_boost_union_flavours_purgesessioncache', true, $event->relateduserid);
@@ -240,9 +228,9 @@ class eventobservers {
         $originalsettings = $DB->get_records('theme_boost_union_course', ['courseid' => $originalcourseid]);
 
         // Transfer course settings from original course to new course.
-        \theme_boost_union\util\course_settings_transfer::transfer_course_settings($originalsettings, $newcourseid);
+        \theme_boost_union\coursesettings\course_settings_transfer::transfer_course_settings($originalsettings, $newcourseid);
 
         // Transfer course files from original course to new course.
-        \theme_boost_union\util\course_settings_transfer::transfer_course_files($originalcourseid, $newcourseid);
+        \theme_boost_union\coursesettings\course_settings_transfer::transfer_course_files($originalcourseid, $newcourseid);
     }
 }

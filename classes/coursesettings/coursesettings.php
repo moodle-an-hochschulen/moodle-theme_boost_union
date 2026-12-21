@@ -22,7 +22,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace theme_boost_union;
+namespace theme_boost_union\coursesettings;
 
 /**
  * Utility class containing static functions for dealing with course-specific settings.
@@ -363,11 +363,10 @@ class coursesettings {
 
         // Require own libraries.
         require_once($CFG->dirroot . '/theme/boost_union/lib.php');
-        require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
 
         switch ($name) {
             case 'courseheaderenabled':
-                return theme_boost_union_get_yesno_options();
+                return \theme_boost_union\util\settings::get_yesno_options();
             case 'courseheaderlayout':
                 return self::get_courseheaderlayout_options($forcourseform);
             case 'courseheaderheight':

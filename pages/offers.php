@@ -29,7 +29,6 @@ require(__DIR__ . '/../../../config.php'); // phpcs:disable moodle.Files.Require
 
 // Require the necessary libraries.
 require_once($CFG->dirroot . '/theme/boost_union/lib.php');
-require_once($CFG->dirroot . '/theme/boost_union/locallib.php');
 
 // Set page URL.
 $PAGE->set_url('/theme/boost_union/pages/offers.php');
@@ -60,13 +59,13 @@ if ($config->enableoffers != THEME_BOOST_UNION_SETTING_SELECT_YES) {
 }
 
 // Set page title.
-$PAGE->set_title(theme_boost_union_get_staticpage_pagetitle('offers'));
+$PAGE->set_title(\theme_boost_union\util\staticpages::get_staticpage_pagetitle('offers'));
 
 // Start page output.
 echo $OUTPUT->header();
 
 // Show page heading.
-echo $OUTPUT->heading(theme_boost_union_get_staticpage_pagetitle('offers'));
+echo $OUTPUT->heading(\theme_boost_union\util\staticpages::get_staticpage_pagetitle('offers'));
 
 // Output offers content.
 echo format_text($config->offerscontent, FORMAT_MOODLE, ['trusted' => true, 'noclean' => true]);

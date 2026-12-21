@@ -24,10 +24,6 @@
 
 namespace theme_boost_union\task;
 
-defined('MOODLE_INTERNAL') || die();
-
-require_once(__DIR__ . '/../../locallib.php');
-
 /**
  * The theme_boost_union purge_cache task class.
  *
