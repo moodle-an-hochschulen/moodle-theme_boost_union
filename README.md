@@ -252,12 +252,6 @@ In this section, you can modify the look & feel of the course listing on the cat
 
 With this setting, you can modify the look & feel of the category listing on the category index pages and on site home. As an alternative to the way how Moodle core presents them, you can present the category listing as a refreshed list of boxes.
 
-##### Activities block
-
-###### Tint activities activity icons
-
-With this setting, you can tint the activity icons in the activities block based on the activity purposes. By default, Moodle core displays them just as black icons.
-
 #### Tab "Course"
 
 ##### Course Header
