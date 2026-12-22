@@ -126,7 +126,7 @@ Feature: Recommendations in theme_boost_union
     And I should see "The recommendation has been fixed automatically."
     And ".action-autofix" "css_element" should not exist in the "Theme Boost preset" "table_row"
 
-  @javascript @@_file_upload
+  @javascript @_file_upload
   Scenario Outline: Verify Recommendation corelogo / corecompactlogo / corefavicon (Status check for negative case)
     Given I log in as "admin"
     And I navigate to "Appearance > Logos" in site administration
@@ -153,7 +153,7 @@ Feature: Recommendations in theme_boost_union
       | Compact logo upload |
       | Favicon upload      |
 
-  @javascript @@_file_upload
+  @javascript @_file_upload
   Scenario Outline: Verify Recommendation corelogo / corecompactlogo / corefavicon (Autofix check)
     Given I log in as "admin"
     And I navigate to "Appearance > Logos" in site administration
@@ -200,7 +200,7 @@ Feature: Recommendations in theme_boost_union
     And I should see "The recommendation has been fixed automatically."
     And ".action-autofix" "css_element" should not exist in the "Auth instructions" "table_row"
 
-  @javascript @@_file_upload
+  @javascript @_file_upload
   Scenario: Verify recommendation notification and view-all action on settings page (with the core logo recommendation as an example)
     Given I log in as "admin"
     And I navigate to "Appearance > Logos" in site administration

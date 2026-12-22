@@ -6,6 +6,8 @@ Changes
 
 ### Unreleased
 
+* 2026-12-22 - Glitch: The default value and the parameter type of the card overflow behaviour setting in the smart menu edit form were set for a misspelled element name and did not have any effect, resolves #1561.
+* 2026-12-22 - Tests: Fix three leftovers in the Behat tests (doubled @ in the file upload tag, redundant 12 second wait, wrong column names in the smart menu generator), resolves #1561.
 * 2026-12-16 - Bugfix: The Bootstrap color for "danger" of a flavour was also used for all calendar event colors and for the calendar icons color on pages where the flavour applied, resolves #1540.
 * 2026-12-13 - Glitch: The static cache for the overridden favicon, logo and compact logo in the renderer did not remember a negative result, so the check for a flavour or MWP tenant branding override was repeated with every call. The static cache for the flavour record which is used during the SCSS generation did not remember a missing flavour either and was not keyed by the flavour ID, resolves #1534.
 * 2026-12-13 - Glitch: The (non-compact) logo of a flavour could not be served as the logo URL lacked the size path segment which is expected when the file is served, resolves #1532.
