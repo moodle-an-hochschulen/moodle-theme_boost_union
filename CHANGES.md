@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-22 - Tests: Reset the smart menu provider registry in the Behat generator before it looks up the smart menu locations and presentations, as the Behat scenarios of the smart menu providers failed in the first Behat run if the registry had been filled without the test providers in an earlier scenario, resolves #1560.
 * 2026-12-21 - Cleanup: Remove the superfluous includes of tablelib.php from the table classes, as the table classes of Moodle core are loaded by the Moodle autoloader, resolves #1553.
 * 2026-12-21 - Cleanup: Move the image picker helper functions from lib.php to the class \theme_boost_union\util\imagepicker so that they are loaded by the Moodle autoloader, resolves #1552.\
                Please note: The functions theme_boost_union_is_imagepicker_available() and theme_boost_union_get_imagepicker_element_type() do not exist in lib.php anymore. Child themes and plugins which call these functions have to switch to the methods of the new class (i.e. \theme_boost_union\util\imagepicker::is_available() instead of theme_boost_union_is_imagepicker_available() and \theme_boost_union\util\imagepicker::get_element_type() instead of theme_boost_union_get_imagepicker_element_type()).
