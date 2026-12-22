@@ -775,7 +775,7 @@ class behat_theme_boost_union_base_general extends behat_base {
      *
      * Boost Union has only a soft dependency to tool_imagepicker and behaves differently depending on the fact if the
      * companion plugin is there or not. As a Behat run cannot install or uninstall a plugin on the fly, this step overrides
-     * what theme_boost_union_is_imagepicker_available() reports. That way, a scenario can cover the behaviour without
+     * what \theme_boost_union\util\imagepicker::is_available() reports. That way, a scenario can cover the behaviour without
      * tool_imagepicker regardless of the fact if tool_imagepicker is really present in the Behat installation or not.
      *
      * The opposite is not possible: The image picker element cannot be faked without the plugin. The 'installed' state
@@ -785,17 +785,12 @@ class behat_theme_boost_union_base_general extends behat_base {
      * @param string $state Either 'installed' or 'not installed'.
      */
     public function tool_imagepicker_is_simulated_to_be(string $state): void {
-        global $CFG;
-
-        // Require the theme library (for the image picker helper function).
-        require_once($CFG->dirroot . '/theme/boost_union/lib.php');
-
         switch ($state) {
             case 'installed':
                 // Make sure that a previous step within the same scenario has not simulated the opposite.
                 unset_config('theme_boost_union_toolimagepickernotinstalled');
                 // The plugin has to be really there for this state.
-                if (!theme_boost_union_is_imagepicker_available()) {
+                if (!\theme_boost_union\util\imagepicker::is_available()) {
                     throw new SkippedException('The companion plugin tool_imagepicker is not installed, ' .
                             'but this scenario requires it.');
                 }

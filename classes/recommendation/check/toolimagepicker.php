@@ -26,6 +26,7 @@ namespace theme_boost_union\recommendation\check;
 
 use core\url;
 use theme_boost_union\recommendation\recommendation;
+use theme_boost_union\util\imagepicker;
 
 /**
  * Recommendation for installing the companion plugin tool_imagepicker.
@@ -77,14 +78,9 @@ class toolimagepicker extends recommendation {
      * @return string
      */
     public function get_status(): string {
-        global $CFG;
-
-        // Require the theme library (for the image picker helper function).
-        require_once($CFG->dirroot . '/theme/boost_union/lib.php');
-
         // If the companion plugin is installed, everything is fine. Otherwise, raise the admin's awareness.
         // This is deliberately not cached in a static variable as the availability check does its own caching.
-        if (theme_boost_union_is_imagepicker_available()) {
+        if (imagepicker::is_available()) {
             return recommendation::OK;
         } else {
             return recommendation::NOTICE;
