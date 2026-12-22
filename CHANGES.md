@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-22 - Tests: Delete the course image in the Behat scenario for the "Adopt course image" button with single steps instead of the Moodle core Behat step which deletes a file from a filemanager, as the core step failed randomly because it clicked the "Yes" button in the confirmation modal before the modal was shown completely. This is a workaround until MDL-91067 is fixed in Moodle core, resolves #1558.
 * 2026-12-22 - Tests: Reset the smart menu provider registry in the Behat generator before it looks up the smart menu locations and presentations, as the Behat scenarios of the smart menu providers failed in the first Behat run if the registry had been filled without the test providers in an earlier scenario, resolves #1560.
 * 2026-12-21 - Cleanup: Remove the superfluous includes of tablelib.php from the table classes, as the table classes of Moodle core are loaded by the Moodle autoloader, resolves #1553.
 * 2026-12-21 - Cleanup: Move the image picker helper functions from lib.php to the class \theme_boost_union\util\imagepicker so that they are loaded by the Moodle autoloader, resolves #1552.\
