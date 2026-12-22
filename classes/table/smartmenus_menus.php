@@ -26,11 +26,6 @@ namespace theme_boost_union\table;
 
 use core\output\html_writer;
 
-defined('MOODLE_INTERNAL') || die();
-
-// Require table library.
-require_once($CFG->libdir . '/tablelib.php');
-
 /**
  * List of smart menus.
  *
