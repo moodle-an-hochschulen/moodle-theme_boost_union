@@ -91,7 +91,7 @@ class behat_theme_boost_union_generator extends behat_generator_base {
                     'moremenubehavior' => 'moremenubehavior',
                     'cardform' => 'cardform',
                     'cardsize' => 'cardsize',
-                    'cardoverflowbehaviour' => 'cardoverflowbehaviour',
+                    'cardoverflowbehavior' => 'cardoverflowbehavior',
                     'roles' => 'roles',
                     'rolecontext' => 'rolecontext',
                     'cohorts' => 'cohorts',
@@ -271,14 +271,14 @@ class behat_theme_boost_union_generator extends behat_generator_base {
     }
 
     /**
-     * Return the ID for the given cardoverflowbehaviour setting.
+     * Return the ID for the given cardoverflowbehavior setting.
      *
-     * @param string $cardoverflowbehaviour
+     * @param string $cardoverflowbehavior
      * @return int
      * @throws Exception
      */
-    protected function get_cardoverflowbehaviour_id(string $cardoverflowbehaviour): int {
-        return $this->option_id('cardoverflowbehaviour', $cardoverflowbehaviour, smartmenu::get_cardoverflowbehaviour_options());
+    protected function get_cardoverflowbehavior_id(string $cardoverflowbehavior): int {
+        return $this->option_id('cardoverflowbehavior', $cardoverflowbehavior, smartmenu::get_cardoverflowbehaviour_options());
     }
 
     /**

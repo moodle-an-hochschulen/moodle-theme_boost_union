@@ -168,8 +168,8 @@ class smartmenu_edit_form extends \moodleform {
             get_string('smartmenusmenucardoverflowbehavior', 'theme_boost_union'),
             $cardoverflowoptions
         );
-        $mform->setDefault('cardoverflowbehaviour', smartmenu::CARDOVERFLOWBEHAVIOUR_NOWRAP);
-        $mform->setType('cardoverflowbehaviour', PARAM_INT);
+        $mform->setDefault('cardoverflowbehavior', smartmenu::CARDOVERFLOWBEHAVIOUR_NOWRAP);
+        $mform->setType('cardoverflowbehavior', PARAM_INT);
         $mform->hideIf('cardoverflowbehavior', 'type', 'neq', smartmenu::TYPE_CARD);
         $mform->addHelpButton('cardoverflowbehavior', 'smartmenusmenucardoverflowbehavior', 'theme_boost_union');
 
