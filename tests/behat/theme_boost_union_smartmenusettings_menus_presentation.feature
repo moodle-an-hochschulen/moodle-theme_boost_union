@@ -77,9 +77,9 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, app
     And ".card-dropdown .dropdown-menu.show" "css_element" <cardmenushould> exist in the ".primary-navigation" "css_element"
 
     Examples:
-      | presentation | cardshould | cardmenushould | cardblockshould |
-      | Card         | should     | should         | should          |
-      | List         | should not | should not     | should not      |
+      | presentation | cardshould | cardmenushould |
+      | Card         | should     | should         |
+      | List         | should not | should not     |
 
   @javascript
   Scenario Outline: Smartmenu: Menus: Presentation - Display the smart menu and its menu items as cards with different sizes
@@ -123,8 +123,8 @@ Feature: Configuring the theme_boost_union plugin on the "Smart menus" page, app
 
     Examples:
       | overflow | nowrapshouldornot | wrapshouldornot |
-      | 2        | should            | should not      |
-      | 1        | should not        | should          |
+      | No wrap  | should            | should not      |
+      | Wrap     | should not        | should          |
 
   @javascript
   Scenario Outline: Smartmenu: Menus: Presentation - Display the smart menu and its menu items as card withs different aspect ratios
