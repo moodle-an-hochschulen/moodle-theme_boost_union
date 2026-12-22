@@ -190,6 +190,13 @@ class behat_theme_boost_union_generator extends behat_generator_base {
      * @return array
      */
     protected function get_location_id(string $locations): array {
+        // Reset the provider registry before the providers are looked up.
+        // The registry caches the providers in static properties, i.e. for the lifetime of the PHP process. The Behat
+        // generators run in the Behat CLI process which lives for all scenarios of a Behat run. Without this reset,
+        // the generator would get the providers which have been cached in an earlier scenario. In particular, the test
+        // providers would be missing if the registry has been filled while the test providers were not enabled yet.
+        \theme_boost_union\smartmenu\provider_registry::reset();
+
         $locationoptions = \theme_boost_union\smartmenu\provider_registry::get_location_options();
         $locationids = [];
         foreach (explode(',', $locations) as $location) {
@@ -225,6 +232,10 @@ class behat_theme_boost_union_generator extends behat_generator_base {
      * @throws Exception
      */
     protected function get_presentation_id(string $presentation): string {
+        // Reset the provider registry before the providers are looked up.
+        // See get_location_id() for the reason.
+        \theme_boost_union\smartmenu\provider_registry::reset();
+
         $options = \theme_boost_union\smartmenu\provider_registry::get_presentation_options();
         $key = array_search(trim($presentation), $options);
         if ($key === false) {
