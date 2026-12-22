@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-22 - Tests: Delete the course image in the Behat scenario for the "Adopt course image" button with single steps instead of the Moodle core Behat step which deletes a file from a filemanager, as the core step failed randomly because it clicked the "Yes" button in the confirmation modal before the modal was shown completely. This is a workaround until MDL-91067 is fixed in Moodle core, resolves #1558.
 * 2026-12-20 - Cleanup: Remove the stored value of the recentlyaccesseditemstintenabled setting which was left behind when the setting was removed for Moodle 5.0, resolves #1548.
 * 2026-12-18 - Bugfix: The course category breadcrumbs were shown twice (completely or partly) in the course header if the Moodle core navigation setting "Show my course categories" was enabled and the user was enrolled in the course or in another course in one of its parent categories (regression from #704), resolves #1544.
 * 2026-12-16 - Bugfix: The Bootstrap color for "danger" of a flavour was also used for all calendar event colors and for the calendar icons color on pages where the flavour applied, resolves #1540.
