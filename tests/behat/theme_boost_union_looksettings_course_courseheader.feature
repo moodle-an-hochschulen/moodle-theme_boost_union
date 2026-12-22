@@ -1197,7 +1197,12 @@ Feature: Configuring the theme_boost_union plugin for the "Course header" sectio
     Then "Adopt course image as course header image" "button" should be visible
     # When the course image is removed within the form, the button has to disappear immediately, i.e. without the need
     # to save the form first (as there wouldn't be anything left to adopt anymore).
-    And I delete "login_bg2.png" from "Course image" filemanager
+    # The file is deleted with single steps instead of the core step 'I delete "..." from "..." filemanager', as the core
+    # step clicks the "Yes" button in the confirmation modal without waiting for the modal to be shown completely and is
+    # flaky because of this. This is a workaround for MDL-91067 and can be reverted as soon as this is fixed in Moodle core.
+    And I click on "login_bg2.png" "link" in the "Course image" "form_row"
+    And I click on "Delete" "button" in the "Edit login_bg2.png" "dialogue"
+    And I click on "Yes" "button" in the "Confirm" "dialogue"
     And "Adopt course image as course header image" "button" should not be visible
     # And when a course image is added again within the form, the button has to reappear immediately as well.
     And I upload "theme/boost_union/tests/fixtures/login_bg3.png" file to "Course image" filemanager
