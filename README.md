@@ -2,6 +2,10 @@ moodle-theme_boost_union
 ========================
 
 [![Moodle Plugin CI](https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/actions/workflows/moodle-plugin-ci.yml/badge.svg?branch=main)](https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/actions?query=workflow%3A%22Moodle+Plugin+CI%22+branch%3Amain)
+[![PHP Support](https://img.shields.io/badge/php-8.1_--_8.4-blue)](https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/actions)
+[![Moodle Support](https://img.shields.io/badge/Moodle-4.5--5.3-orange)](https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/actions)
+[![License GPL-3.0](https://img.shields.io/github/license/moodle-an-hochschulen/moodle-theme_boost_union?color=lightgrey)](https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/blob/main/LICENSE)
+[![GitHub contributors](https://img.shields.io/github/contributors/moodle-an-hochschulen/moodle-theme_boost_union)](https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/graphs/contributors)
 
 Theme Boost Union is an enhanced child theme of Boost which is intended, on the one hand, to make Boost simply more configurable and, on the other hand, to provide helpful additional features for the daily Moodle operation of admins, teachers and students.
 
