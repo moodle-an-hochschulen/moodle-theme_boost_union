@@ -560,6 +560,9 @@ class icons {
             'theme_boost_union:unmuted' => 'fa-bell',
             'theme_boost_union:flavours' => 'fa-pepper-hot',
             'theme_boost_union:tenants' => 'fa-shapes',
+            'theme_boost_union:darkmodeset' => 'fa-square-check',
+            'theme_boost_union:darkmodeinvalid' => 'fa-square-xmark',
+            'theme_boost_union:darkmode' => 'fa-moon',
             // DEVELOPER NOTE:
             // If you add any new icons to this mapping,
             // do not forget to add a SVG fallback as well to avoid that the

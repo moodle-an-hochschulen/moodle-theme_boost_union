@@ -241,6 +241,13 @@ class scss {
             array_map(function ($target) use (&$scss, $value) {
                 $scss .= '$' . $target . ': ' . $value . ";\n";
             }, (array) $targets);
+
+            // If this is the link color, flag that a dedicated light mode link color is in effect.
+            // scss/boost_union/post.scss needs to know this to decide if the links follow the dark mode brand color
+            // (as $link-color itself is always set, it falls back to the brand color in Boost core).
+            if ($configkey == 'linkcolor') {
+                $scss .= '$bu-linkcolor-configured: true;' . "\n";
+            }
         }
 
         // Overwrite Boost core SCSS variables which need units and thus couldn't be added to $configurable above.
@@ -265,6 +272,9 @@ class scss {
         // Set variables which are influenced by the activityiconcolor* settings (without the 'other' purpose as this is not
         // branded).
         $purposes = settings::get_activity_purposes(false);
+        // Initialize the list of the dark mode colors of the purposes.
+        // The list is filled within the loop below (keyed by the purpose) and is emitted as a SCSS map after the loop.
+        $darkmodeactivityiconcolors = [];
         // Iterate over all purposes.
         foreach ($purposes as $purpose) {
             // Get color setting from global settings.
@@ -290,7 +300,26 @@ class scss {
                 // Set the activity-icon-*-bg variable which will be replaced with the CSS filters by Moodle core.
                 $scss .= '$activity-icon-' . $purpose . '-bg: ' . $activityiconcolor . ";\n";
             }
+
+            // Get the dark mode color which belongs to the light mode color which is in effect.
+            $activityiconcolordarkmode = self::get_effective_darkmode_color(
+                'activityiconcolor' . $purpose,
+                'look_aicol' . $purpose,
+                $flavourid
+            );
+
+            // If a dark mode color is set, add it to the list of the dark mode colors.
+            if (!empty($activityiconcolordarkmode)) {
+                $darkmodeactivityiconcolors[$purpose] = $activityiconcolordarkmode;
+            }
         }
+
+        // Emit the list of the dark mode colors as custom Boost Union SCSS map, for example:
+        // $bu-activity-icon-colors-darkmode: ("assessment": #ff0000, "content": #00ff00);
+        // This map is consumed at two places to recolor the activity icons in the dark color mode:
+        // scss/boost_union/post.scss iterates over it and self::get_scss_for_activity_icon_purpose() looks up the purposes
+        // in it. The map is always emitted (even if it is empty) so that it can be iterated and looked up safely.
+        $scss .= '$bu-activity-icon-colors-darkmode: ' . self::get_scss_map($darkmodeactivityiconcolors) . ";\n";
 
         // Set custom Boost Union SCSS variable: Primary button color.
         // If no dedicated button color is configured, the variable is not added to the stack.
@@ -323,6 +352,51 @@ class scss {
         if (!empty($buttonbrandcolor)) {
             $scss .= '$bu-button-brand-color: ' . $buttonbrandcolor . ";\n";
         }
+
+        // Set the dark mode brand, link and button colors.
+        // In contrast to the light mode colors above, these must not overwrite Boost core's compile-time SCSS variables
+        // (like $primary) as these drive both color modes. Instead, they are emitted as custom Boost Union SCSS variables
+        // which scss/boost_union/post.scss consumes to re-point the dark color mode custom properties (which Boost core
+        // derives from the light brand colors in scss/moodle/dark.scss) to these dedicated dark mode colors.
+        // The key is the config key of the light mode color, the value is the SCSS variable name.
+        $darkmodeconfigurable = [
+            'brandcolor' => 'bu-brandcolor-darkmode',
+            'linkcolor' => 'bu-linkcolor-darkmode',
+            'buttonbrandcolor' => 'bu-button-brand-color-darkmode',
+        ];
+        foreach ($darkmodeconfigurable as $configkey => $targetvariable) {
+            // Get the dark mode color which belongs to the light mode color which is in effect.
+            $value = self::get_effective_darkmode_color(
+                $configkey,
+                'look_' . $configkey,
+                $flavourid
+            );
+
+            // If a value is set, emit the SCSS variable.
+            if (!empty($value)) {
+                $scss .= '$' . $targetvariable . ': ' . $value . ";\n";
+            }
+        }
+
+        // Set the dark mode Bootstrap colors.
+        // These are all treated the same way in scss/boost_union/post.scss. Thus, they are not emitted as individual
+        // SCSS variables, but as one custom Boost Union SCSS map which is keyed by the name of the Bootstrap color.
+        // The map is always emitted (even if it is empty) so that it can be iterated safely.
+        $darkmodebootstrapcolors = [];
+        foreach (['success', 'info', 'warning', 'danger'] as $bootstrapcolor) {
+            // Get the dark mode color which belongs to the light mode color which is in effect.
+            $value = self::get_effective_darkmode_color(
+                'bootstrapcolor' . $bootstrapcolor,
+                'look_bootstrapcolor' . $bootstrapcolor,
+                $flavourid
+            );
+
+            // If a value is set, remember it.
+            if (!empty($value)) {
+                $darkmodebootstrapcolors[$bootstrapcolor] = $value;
+            }
+        }
+        $scss .= '$bu-bootstrapcolors-darkmode: ' . self::get_scss_map($darkmodebootstrapcolors) . ";\n";
 
         // Set custom Boost Union SCSS variables: Branded gray tones.
         // When enabled, Bootstrap's $gray-100 to $gray-900 are derived from the primary brand color
@@ -447,6 +521,103 @@ class scss {
         }
 
         return $scss;
+    }
+
+    /**
+     * Helper function to compose a SCSS map from a PHP array.
+     *
+     * @param array $items The items of the map (key => value). The keys are quoted, the values are used as they are.
+     * @return string The SCSS map, e.g. ("success": #00ff00, "danger": #ff0000), or () if there aren't any items.
+     */
+    private static function get_scss_map(array $items): string {
+        $pairs = [];
+        foreach ($items as $key => $value) {
+            $pairs[] = '"' . $key . '": ' . $value;
+        }
+        return '(' . implode(', ', $pairs) . ')';
+    }
+
+    /**
+     * Helper function to get the dark mode color which belongs to the light mode color which is in effect.
+     *
+     * A dark mode color only takes effect if there is a light mode color on the same level. And if the light mode color is
+     * overridden on a higher level (flavour over MWP tenant branding over global settings), only the dark mode color of this
+     * level is used. This way, a dark mode color is never combined with a light mode color from another level.
+     * If there isn't any dark mode color in effect, Boost core derives the dark mode color from the light mode color.
+     *
+     * This function should only be used during the SCSS generation process (where the generated SCSS will be cached afterwards).
+     *
+     * @param string $configkey The config key of the light mode color.
+     * @param string $flavourfield The flavour field of the light mode color.
+     * @param string|int|null $flavourid The ID of the flavour which applies or null if there isn't any.
+     * @return string|null The dark mode color or null if there isn't any in effect.
+     */
+    public static function get_effective_darkmode_color(
+        string $configkey,
+        string $flavourfield,
+        $flavourid
+    ): ?string {
+        // If any flavour applies and if the flavour has a light mode color, the dark mode color of the flavour
+        // (or none at all) is in effect.
+        if ($flavourid != null && !empty(flavours::get_flavour_config_item_for_flavourid($flavourid, $flavourfield))) {
+            return flavours::get_flavour_config_item_for_flavourid($flavourid, $flavourfield . 'darkmode') ?: null;
+        }
+
+        // Get the light mode color from the global settings.
+        $globalvalue = get_config('theme_boost_union', $configkey);
+
+        // If the MWP tenant branding has a dark mode color, this one is in effect.
+        $tenantdarkmodevalue = self::get_mwp_branding_color($configkey . 'darkmode', null);
+        if (!empty($tenantdarkmodevalue)) {
+            return $tenantdarkmodevalue;
+        }
+
+        // If the MWP tenant branding has a light mode color only, there isn't a dark mode color in effect.
+        if (self::get_mwp_branding_color($configkey, $globalvalue) != $globalvalue) {
+            return null;
+        }
+
+        // If there isn't a light mode color in the global settings, the dark mode color there is not in effect.
+        if (empty($globalvalue)) {
+            return null;
+        }
+
+        // Return the dark mode color from the global settings.
+        return get_config('theme_boost_union', $configkey . 'darkmode') ?: null;
+    }
+
+    /**
+     * Helper function to get the color which the MWP tenant branding provides for a given color setting.
+     *
+     * @param string $configkey The config key of the color (in light mode or in dark mode).
+     * @param string|null|false $value The value which is in effect without the MWP tenant branding.
+     * @return string|null|false The potentially branding-overridden value.
+     */
+    private static function get_mwp_branding_color(string $configkey, $value) {
+        // If we are not on MWP, return the value as it is.
+        if (\theme_boost_union\local\mwp::extension_present() != true) {
+            return $value;
+        }
+
+        // The light mode button brand color has a dedicated method, all other colors share a common one.
+        if ($configkey == 'buttonbrandcolor') {
+            $method = 'get_overridden_buttonbrandcolor';
+            $arguments = [$value];
+        } else {
+            $method = 'get_pre_scss_configurable_value';
+            $arguments = [$configkey, $value];
+        }
+
+        // Call the BU MWP class method only if the class and method exist.
+        if (
+            class_exists('\\local_boost_union_mwp\\local\\branding') &&
+                method_exists('\\local_boost_union_mwp\\local\\branding', $method)
+        ) {
+            // Get the potentially branding-overridden value.
+            $value = \local_boost_union_mwp\local\branding::$method(...$arguments);
+        }
+
+        return $value;
     }
 
     /**
@@ -802,6 +973,20 @@ class scss {
                 // If the purpose is now different than 'other', change the filter to the new color (and force it with important).
                 if ($activitypurpose != MOD_PURPOSE_OTHER) {
                     $scss .= '@include recolor-icon-important(map-get($activity-icon-colors, "' . $activitypurpose . '"), 1);';
+
+                    // In the dark color mode, the activity icons are colored differently: Either with the dedicated
+                    // dark mode color of the purpose (which the pre SCSS provides in the $bu-activity-icon-colors-darkmode map)
+                    // or, just like Boost core does it in /theme/boost/scss/moodle/icons.scss, with a lighter tint of the
+                    // light mode color. Change the filter to the dark mode color of the new purpose as well.
+                    $scss .= '@include dark-mode {';
+                    $scss .= '@if map-has-key($bu-activity-icon-colors-darkmode, "' . $activitypurpose . '") {';
+                    $scss .= '@include recolor-icon-important(map-get($bu-activity-icon-colors-darkmode, "' .
+                            $activitypurpose . '"), 1);';
+                    $scss .= '} @else {';
+                    $scss .= '@include recolor-icon-important(tint-color(map-get($activity-icon-colors, "' .
+                            $activitypurpose . '"), 30%), 1);';
+                    $scss .= '}';
+                    $scss .= '}';
 
                     // Otherwise, the filter is removed.
                 } else {

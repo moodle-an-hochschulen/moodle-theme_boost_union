@@ -278,15 +278,49 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
             'theme/boost_union:configure'
         );
 
+        // Tab: General settings.
+        $tab = new admin_settingpage(
+            'theme_boost_union_look_general',
+            get_string('generalsettings', 'theme_boost', null, true)
+        );
+
+        // Heading: Dark mode.
+        $name = 'theme_boost_union/darkmodeheading';
+        $darkmodeurl = new core\url('/admin/settings.php', ['section' => 'themesettingboost'], 'theme_boost_experimental');
+        $title = get_string('darkmodeheading', 'theme_boost_union', null, true);
+        // Compose the status indicator which shows if the dark mode is currently enabled in Boost.
+        if (\theme_boost\colour_mode::is_enabled() == true) {
+            $darkmodestatusbadge = \core\output\html_writer::span(
+                get_string('darkmodestatusenabled', 'theme_boost_union'),
+                'badge text-bg-success ms-1'
+            );
+        } else {
+            $darkmodestatusbadge = \core\output\html_writer::span(
+                get_string('darkmodestatusdisabled', 'theme_boost_union'),
+                'badge text-bg-info ms-1'
+            );
+        }
+        $darkmodestatus = \core\output\html_writer::span(
+            get_string('darkmodestatus', 'theme_boost_union', $darkmodestatusbadge),
+            'theme-boost-union-darkmodestatus input-group-text border-secondary'
+        );
+        // We do not use $OUTPUT->single_button($darkmodeurl, ...) here for the same reason as in the
+        // theme presets section below.
+        $darkmodebutton = \core\output\html_writer::link(
+            $darkmodeurl,
+            get_string('darkmodebutton', 'theme_boost_union'),
+            ['class' => 'btn btn-secondary']
+        );
+        // Show the button and the status indicator as input group.
+        // The input group is built with a span element as the description is rendered within a paragraph.
+        $description = get_string('darkmodeheading_desc', 'theme_boost_union', null, true) . '<br />' .
+            \core\output\html_writer::span($darkmodebutton . $darkmodestatus, 'input-group d-inline-flex w-auto my-3');
+        $setting = new admin_setting_heading($name, $title, $description);
+        $tab->add($setting);
+
         // If we are not on MWP (regardless if the extension is present).
         // On MWP, the Boost presets are not supported at all.
         if (\theme_boost_union\local\mwp::core_present() != true) {
-            // Tab: General settings.
-            $tab = new admin_settingpage(
-                'theme_boost_union_look_general',
-                get_string('generalsettings', 'theme_boost', null, true)
-            );
-
             // Heading: Theme presets.
             $name = 'theme_boost_union/presetheading';
             $preseturl = new core\url('/admin/settings.php', ['section' => 'themesettingboost'], 'theme_boost_general');
@@ -301,10 +335,10 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
                 );
             $setting = new admin_setting_heading($name, $title, $description);
             $tab->add($setting);
-
-            // Add tab to settings page.
-            $page->add($tab);
         }
+
+        // Add tab to settings page.
+        $page->add($tab);
 
         // Tab: SCSS.
         $tab = new admin_settingpage('theme_boost_union_look_scss', get_string('scsstab', 'theme_boost_union', null, true));
@@ -565,6 +599,10 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $name = 'theme_boost_union/logo';
         $title = get_string('logosetting', 'theme_boost_union', null, true);
         $description = get_string('logosetting_desc', 'theme_boost_union', null, true);
+        $description .= settings::render_setting_darkmode_notification(
+            THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DIVERSIFIABLE,
+            'logo'
+        );
         $description .=
                 settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
         $description .= recommendation_manager::render_recommendation_notification('corelogo');
@@ -579,10 +617,36 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $setting->set_updatedcallback('theme_reset_all_caches');
         $tab->add($setting);
 
+        // Setting: Logo (dark mode).
+        $name = 'theme_boost_union/logodarkmode';
+        $title = settings::get_setting_darkmode_title('logosetting');
+        $description = get_string('logosetting_desc', 'theme_boost_union', null, true);
+        $description .= settings::render_setting_darkmode_notification(
+            THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DARKVARIANT,
+            'logo'
+        );
+        $description .=
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
+        $description .= recommendation_manager::render_recommendation_notification('corelogo');
+        $setting = new admin_setting_configstoredfile(
+            $name,
+            $title,
+            $description,
+            'logodarkmode',
+            0,
+            ['maxfiles' => 1, 'accepted_types' => 'web_image']
+        );
+        $setting->set_updatedcallback('theme_reset_all_caches');
+        $tab->add($setting);
+
         // Replicate the compact logo setting from core_admin.
         $name = 'theme_boost_union/logocompact';
         $title = get_string('logocompactsetting', 'theme_boost_union', null, true);
         $description = get_string('logocompactsetting_desc', 'theme_boost_union', null, true);
+        $description .= settings::render_setting_darkmode_notification(
+            THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DIVERSIFIABLE,
+            'logocompact'
+        );
         $description .=
                 settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
         $description .= recommendation_manager::render_recommendation_notification('corecompactlogo');
@@ -591,6 +655,28 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
             $title,
             $description,
             'logocompact',
+            0,
+            ['maxfiles' => 1, 'accepted_types' => 'web_image']
+        );
+        $setting->set_updatedcallback('theme_reset_all_caches');
+        $tab->add($setting);
+
+        // Setting: Compact logo (dark mode).
+        $name = 'theme_boost_union/logocompactdarkmode';
+        $title = settings::get_setting_darkmode_title('logocompactsetting');
+        $description = get_string('logocompactsetting_desc', 'theme_boost_union', null, true);
+        $description .= settings::render_setting_darkmode_notification(
+            THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DARKVARIANT,
+            'logocompact'
+        );
+        $description .=
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
+        $description .= recommendation_manager::render_recommendation_notification('corecompactlogo');
+        $setting = new admin_setting_configstoredfile(
+            $name,
+            $title,
+            $description,
+            'logocompactdarkmode',
             0,
             ['maxfiles' => 1, 'accepted_types' => 'web_image']
         );
@@ -688,8 +774,26 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $name = 'theme_boost_union/brandcolor';
         $title = get_string('brandcolor', 'theme_boost_union', null, true);
         $description = get_string('brandcolor_desc', 'theme_boost_union', null, true);
+        $description .= settings::render_setting_darkmode_notification(
+            THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DIVERSIFIABLE,
+            'brandcolor'
+        );
         $description .=
                 settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
+        $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
+        $setting->set_updatedcallback('theme_reset_all_caches');
+        $tab->add($setting);
+
+        // Setting: Primary brand color (dark mode).
+        $name = 'theme_boost_union/brandcolordarkmode';
+        $title = settings::get_setting_darkmode_title('brandcolor');
+        $description = get_string('brandcolor_desc', 'theme_boost_union', null, true);
+        $description .= settings::render_setting_darkmode_notification(
+            THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DARKVARIANT,
+            'brandcolor'
+        );
+        $description .=
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
         $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
         $setting->set_updatedcallback('theme_reset_all_caches');
         $tab->add($setting);
@@ -714,8 +818,26 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $name = 'theme_boost_union/linkcolor';
         $title = get_string('linkcolorsetting', 'theme_boost_union', null, true);
         $description = get_string('linkcolorsetting_desc', 'theme_boost_union', null, true);
+        $description .= settings::render_setting_darkmode_notification(
+            THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DIVERSIFIABLE,
+            'linkcolor'
+        );
         $description .=
                 settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
+        $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
+        $setting->set_updatedcallback('theme_reset_all_caches');
+        $tab->add($setting);
+
+        // Setting: Link brand color (dark mode).
+        $name = 'theme_boost_union/linkcolordarkmode';
+        $title = settings::get_setting_darkmode_title('linkcolorsetting');
+        $description = get_string('linkcolorsetting_desc', 'theme_boost_union', null, true);
+        $description .= settings::render_setting_darkmode_notification(
+            THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DARKVARIANT,
+            'linkcolor'
+        );
+        $description .=
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
         $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
         $setting->set_updatedcallback('theme_reset_all_caches');
         $tab->add($setting);
@@ -724,8 +846,26 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $name = 'theme_boost_union/buttonbrandcolor';
         $title = get_string('buttonbrandcolorsetting', 'theme_boost_union', null, true);
         $description = get_string('buttonbrandcolorsetting_desc', 'theme_boost_union', null, true);
+        $description .= settings::render_setting_darkmode_notification(
+            THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DIVERSIFIABLE,
+            'buttonbrandcolor'
+        );
         $description .=
                 settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
+        $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
+        $setting->set_updatedcallback('theme_reset_all_caches');
+        $tab->add($setting);
+
+        // Setting: Button brand color (dark mode).
+        $name = 'theme_boost_union/buttonbrandcolordarkmode';
+        $title = settings::get_setting_darkmode_title('buttonbrandcolorsetting');
+        $description = get_string('buttonbrandcolorsetting_desc', 'theme_boost_union', null, true);
+        $description .= settings::render_setting_darkmode_notification(
+            THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DARKVARIANT,
+            'buttonbrandcolor'
+        );
+        $description .=
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
         $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
         $setting->set_updatedcallback('theme_reset_all_caches');
         $tab->add($setting);
@@ -740,7 +880,25 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $name = 'theme_boost_union/bootstrapcolorsuccess';
         $title = get_string('bootstrapcolorsuccesssetting', 'theme_boost_union', null, true);
         $description = get_string('bootstrapcolorsuccesssetting_desc', 'theme_boost_union', null, true);
+        $description .= settings::render_setting_darkmode_notification(
+            THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DIVERSIFIABLE,
+            'bootstrapcolors'
+        );
         $description .= settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
+        $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
+        $setting->set_updatedcallback('theme_reset_all_caches');
+        $tab->add($setting);
+
+        // Setting: Bootstrap color for 'success' (dark mode).
+        $name = 'theme_boost_union/bootstrapcolorsuccessdarkmode';
+        $title = settings::get_setting_darkmode_title('bootstrapcolorsuccesssetting');
+        $description = get_string('bootstrapcolorsuccesssetting_desc', 'theme_boost_union', null, true);
+        $description .= settings::render_setting_darkmode_notification(
+            THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DARKVARIANT,
+            'bootstrapcolors'
+        );
+        $description .=
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
         $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
         $setting->set_updatedcallback('theme_reset_all_caches');
         $tab->add($setting);
@@ -749,7 +907,25 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $name = 'theme_boost_union/bootstrapcolorinfo';
         $title = get_string('bootstrapcolorinfosetting', 'theme_boost_union', null, true);
         $description = get_string('bootstrapcolorinfosetting_desc', 'theme_boost_union', null, true);
+        $description .= settings::render_setting_darkmode_notification(
+            THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DIVERSIFIABLE,
+            'bootstrapcolors'
+        );
         $description .= settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
+        $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
+        $setting->set_updatedcallback('theme_reset_all_caches');
+        $tab->add($setting);
+
+        // Setting: Bootstrap color for 'info' (dark mode).
+        $name = 'theme_boost_union/bootstrapcolorinfodarkmode';
+        $title = settings::get_setting_darkmode_title('bootstrapcolorinfosetting');
+        $description = get_string('bootstrapcolorinfosetting_desc', 'theme_boost_union', null, true);
+        $description .= settings::render_setting_darkmode_notification(
+            THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DARKVARIANT,
+            'bootstrapcolors'
+        );
+        $description .=
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
         $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
         $setting->set_updatedcallback('theme_reset_all_caches');
         $tab->add($setting);
@@ -758,7 +934,25 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $name = 'theme_boost_union/bootstrapcolorwarning';
         $title = get_string('bootstrapcolorwarningsetting', 'theme_boost_union', null, true);
         $description = get_string('bootstrapcolorwarningsetting_desc', 'theme_boost_union', null, true);
+        $description .= settings::render_setting_darkmode_notification(
+            THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DIVERSIFIABLE,
+            'bootstrapcolors'
+        );
         $description .= settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
+        $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
+        $setting->set_updatedcallback('theme_reset_all_caches');
+        $tab->add($setting);
+
+        // Setting: Bootstrap color for 'warning' (dark mode).
+        $name = 'theme_boost_union/bootstrapcolorwarningdarkmode';
+        $title = settings::get_setting_darkmode_title('bootstrapcolorwarningsetting');
+        $description = get_string('bootstrapcolorwarningsetting_desc', 'theme_boost_union', null, true);
+        $description .= settings::render_setting_darkmode_notification(
+            THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DARKVARIANT,
+            'bootstrapcolors'
+        );
+        $description .=
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
         $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
         $setting->set_updatedcallback('theme_reset_all_caches');
         $tab->add($setting);
@@ -767,7 +961,25 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $name = 'theme_boost_union/bootstrapcolordanger';
         $title = get_string('bootstrapcolordangersetting', 'theme_boost_union', null, true);
         $description = get_string('bootstrapcolordangersetting_desc', 'theme_boost_union', null, true);
+        $description .= settings::render_setting_darkmode_notification(
+            THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DIVERSIFIABLE,
+            'bootstrapcolors'
+        );
         $description .= settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
+        $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
+        $setting->set_updatedcallback('theme_reset_all_caches');
+        $tab->add($setting);
+
+        // Setting: Bootstrap color for 'danger' (dark mode).
+        $name = 'theme_boost_union/bootstrapcolordangerdarkmode';
+        $title = settings::get_setting_darkmode_title('bootstrapcolordangersetting');
+        $description = get_string('bootstrapcolordangersetting_desc', 'theme_boost_union', null, true);
+        $description .= settings::render_setting_darkmode_notification(
+            THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DARKVARIANT,
+            'bootstrapcolors'
+        );
+        $description .=
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
         $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
         $setting->set_updatedcallback('theme_reset_all_caches');
         $tab->add($setting);
@@ -801,11 +1013,12 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $title = get_string('navbarcolorsetting', 'theme_boost_union', null, true);
         $description = get_string('navbarcolorsetting_desc', 'theme_boost_union', null, true);
         $description .=
-                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
-        $description .=
                 settings::render_setting_darkmode_notification(
-                    get_string('navbarcolorsetting_darkmode', 'theme_boost_union', null, true)
+                    THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_ADAPTS,
+                    'navbarcolorsetting_darkmode'
                 );
+        $description .=
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
         $navbarcoloroptions = [
                 THEME_BOOST_UNION_SETTING_NAVBARCOLOR_LIGHT =>
                         get_string('navbarcolorsetting_light', 'theme_boost_union'),
@@ -830,11 +1043,12 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $title = get_string('navbartintsetting', 'theme_boost_union', null, true);
         $description = get_string('navbartintsetting_desc', 'theme_boost_union', null, true);
         $description .=
-                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
-        $description .=
                 settings::render_setting_darkmode_notification(
-                    get_string('navbarcolorsetting_darkmode', 'theme_boost_union', null, true)
+                    THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_ADAPTS,
+                    'navbarcolorsetting_darkmode'
                 );
+        $description .=
+                settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMSMWP, false);
         $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
         $setting->set_updatedcallback('theme_reset_all_caches');
         $tab->add($setting);
@@ -870,6 +1084,24 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
             $name = 'theme_boost_union/activityiconcolor' . $purpose;
             $title = get_string('activityiconcolor' . $purpose . 'setting', 'theme_boost_union', null, true);
             $description = get_string('activityiconcolor' . $purpose . 'setting_desc', 'theme_boost_union', null, true);
+            $description .= settings::render_setting_darkmode_notification(
+                THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DIVERSIFIABLE,
+                'activityiconcolors'
+            );
+            $description .=
+                    settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
+            $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
+            $setting->set_updatedcallback('theme_reset_all_caches');
+            $tab->add($setting);
+
+            // Setting: Activity icon color (dark mode).
+            $name = 'theme_boost_union/activityiconcolor' . $purpose . 'darkmode';
+            $title = settings::get_setting_darkmode_title('activityiconcolor' . $purpose . 'setting');
+            $description = get_string('activityiconcolor' . $purpose . 'setting_desc', 'theme_boost_union', null, true);
+            $description .= settings::render_setting_darkmode_notification(
+                THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DARKVARIANT,
+                'activityiconcolors'
+            );
             $description .=
                     settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
             $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
@@ -6717,4 +6949,7 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
 
     // Add JS to remember the active admin tab to the page.
     $PAGE->requires->js_call_amd('theme_boost_union/admintabs', 'init');
+
+    // Add JS to merge each light mode setting and its dark mode counterpart into one row with dark mode tabs.
+    $PAGE->requires->js_call_amd('theme_boost_union/darkmodetabs', 'init');
 }

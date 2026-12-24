@@ -1,0 +1,89 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_boost_union/settingdarkmodetabs
+
+    Template for rendering the dark mode tabs which merge a light mode setting and its dark mode counterpart
+    into one row on the admin settings pages and in Moodle forms. The template just renders the tabs and the empty
+    tab panes, the settings are moved into the tab panes by the theme_boost_union/darkmodetabs AMD module.
+
+    Context variables required for this template:
+    * id - The ID prefix for the tabs and tab panes of this row
+    * itemclass - The CSS class of a setting row in the given type of form
+    * contentclass - The CSS classes which a setting needs to lay out its content in the given type of form
+    * modes - Array of modes (light and dark)
+        * mode - The identifier of the mode
+        * label - The label of the tab
+        * settitle - The title of the indicator which flags that the setting within the tab has a value
+        * invalidtitle - The title of the indicator which flags that the value of the setting within the tab is not a valid color
+        * active - Whether the tab is the active tab
+
+    Example context (json):
+    {
+        "id": "admin-brandcolor-darkmodetabs",
+        "itemclass": "form-item",
+        "contentclass": "",
+        "modes": [
+            {
+                "mode": "light",
+                "label": "Light mode",
+                "settitle": "A value is set for light mode",
+                "invalidtitle": "The value which is set for light mode is not a valid color",
+                "active": true
+            },
+            {
+                "mode": "dark",
+                "label": "Dark mode",
+                "settitle": "A value is set for dark mode",
+                "invalidtitle": "The value which is set for dark mode is not a valid color",
+                "active": false
+            }
+        ]
+    }
+}}
+<ul class="nav nav-tabs w-100 theme-boost-union-settingdarkmodetabs" role="tablist">
+    {{#modes}}
+    <li class="nav-item" role="presentation" data-darkmodetab="{{mode}}">
+        <button type="button" class="nav-link py-1 px-3{{#active}} active{{/active}}" id="{{id}}-{{mode}}-tab"
+                data-bs-toggle="tab" data-bs-target="#{{id}}-{{mode}}" role="tab" aria-controls="{{id}}-{{mode}}"
+                aria-selected="{{#active}}true{{/active}}{{^active}}false{{/active}}">
+            {{label}}
+            {{! The indicator which flags that the setting within the tab has a value. It is shown and updated by the
+                theme_boost_union/darkmodetabs AMD module: A setting with a color picker shows the color itself
+                (or another icon if its value is not a valid color), all other settings show an icon. }}
+            <span class="ms-1 icon-no-margin d-none" data-region="darkmodeset">
+                <span data-region="darkmodeset-icon">{{#pix}}darkmodeset, theme_boost_union, {{settitle}}{{/pix}}</span>
+                <span class="theme-boost-union-darkmodeset-color d-none" data-region="darkmodeset-color" role="img"
+                      title="{{settitle}}" aria-label="{{settitle}}"></span>
+                <span class="d-none" data-region="darkmodeset-invalid">{{#pix}}darkmodeinvalid, theme_boost_union, {{invalidtitle}}{{/pix}}</span>
+            </span>
+        </button>
+    </li>
+    {{/modes}}
+</ul>
+<div class="tab-content w-100">
+    {{#modes}}
+    <div class="tab-pane pt-3{{#active}} active{{/active}}" id="{{id}}-{{mode}}" role="tabpanel"
+         aria-labelledby="{{id}}-{{mode}}-tab" data-darkmodetab="{{mode}}">
+        {{! The wrapper has to carry the CSS class of a setting row as Moodle core's hide_if mechanism hides the closest
+            row of a setting. This way, just this mode is hidden and not the whole row. }}
+        <div class="{{itemclass}}" data-region="darkmodeitem">
+            <div class="{{contentclass}}" data-region="darkmodecontent"></div>
+        </div>
+    </div>
+    {{/modes}}
+</div>

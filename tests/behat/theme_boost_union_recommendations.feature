@@ -114,6 +114,27 @@ Feature: Recommendations in theme_boost_union
       | default.scss | OK         |
       | classic.scss | Warning    |
 
+  Scenario Outline: Verify Recommendation themeboostdarkmode (Status check)
+    Given the following config values are set as admin:
+      | config            | value   | plugin      |
+      | enablecolourmodes | <value> | theme_boost |
+    When I navigate to "Appearance > Boost Union > Recommendations" in site administration
+    Then I should see "Theme Boost dark mode" in the "table#recommendations-moodlecore" "css_element"
+    And I should see "<statustext>" in the "Theme Boost dark mode" "table_row"
+    And ".action-edit" "css_element" should exist in the "Theme Boost dark mode" "table_row"
+    And ".action-autofix" "css_element" should not exist in the "Theme Boost dark mode" "table_row"
+    # Follow the edit link to verify that the dark mode setting is still located where the recommendation points to
+    # (and has not been moved to another place by Boost Core).
+    When I click on ".action-edit" "css_element" in the "Theme Boost dark mode" "table_row"
+    Then "body#page-admin-setting-themesettingboost" "css_element" should exist
+    And "#admin-enablecolourmodes" "css_element" should exist in the "#theme_boost_experimental" "css_element"
+    And I should see "Enable colour modes" in the "#admin-enablecolourmodes" "css_element"
+
+    Examples:
+      | value | statustext |
+      | 1     | OK         |
+      | 0     | Notice     |
+
   Scenario: Verify Recommendation themeboostpreset (Autofix check)
     Given the following config values are set as admin:
       | config | value        | plugin      |

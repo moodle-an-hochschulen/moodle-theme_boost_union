@@ -36,6 +36,7 @@
     * loginurl - Login url,
     * signupurl - Signup url,
     * logourl - Flag, logo url,
+    * logourldarkmode - Flag, dark mode logo url,
     * sitename - Name of site.,
     * logintoken - Random token to protect login request.,
     * maintenance - Maintenance message,
@@ -109,6 +110,7 @@
         "loginurl": "http://localhost/stable_master/login/index.php",
         "signupurl": "http://localhost/stable_master/login/signup.php",
         "logourl": false,
+        "logourldarkmode": false,
         "sitename": "Beer & Chips",
         "logintoken": "randomstring",
         "maintenance": "For full access to this site, you need to login in as an admin.",
@@ -195,6 +197,7 @@
     * Added the possibility to change the login method order.
     * Added the possibility to show an embedded WAYF (based on configuration or based on custom JS code)
     * Added the possibility to align the login logo.
+    * Added a dedicated dark mode login logo which is swapped in (via CSS) when the dark color mode is active, without a page reload.
     * Added the possibility to control login page branding (logo, heading, tagline) via the loginpagebrand setting.
 
     This template supports three layout options (vertical, tabs, accordion) and renders multiple
@@ -210,7 +213,10 @@
     {{#loginbrandshowlogo}}
         {{#logourl}}
             <div id="loginlogo" class="d-flex mb-4 login-logo{{#loginlogoclasses}} {{loginlogoclasses}}{{/loginlogoclasses}}">
-                <img id="logoimage" src="{{logourl}}" class="img-fluid" alt="{{sitename}}"/>
+                <img id="logoimage" src="{{logourl}}" class="img-fluid{{#logourldarkmode}} colormode-dark-hide{{/logourldarkmode}}" alt="{{sitename}}"/>
+                {{#logourldarkmode}}
+                    <img id="logoimagedarkmode" src="{{logourldarkmode}}" class="img-fluid colormode-dark-only" alt="{{sitename}}"/>
+                {{/logourldarkmode}}
             </div>
         {{/logourl}}
     {{/loginbrandshowlogo}}

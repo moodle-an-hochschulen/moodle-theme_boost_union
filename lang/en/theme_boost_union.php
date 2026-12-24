@@ -111,10 +111,49 @@ $string['settingoverridemwp'] = 'This setting can be overridden within the tenan
 $string['settingsupplementlms'] = 'This setting can be supplemented within Boost Union flavours.';
 $string['settingsupplementlmsmwp'] = 'This setting can be supplemented within the tenant brandings and Boost Union flavours.';
 $string['settingsupplementmwp'] = 'This setting can be supplemented within the tenant brandings.';
+
+// Settings: Dark mode strings.
+$string['settingdarkmodetabslight'] = 'Light mode';
+$string['settingdarkmodetabsdark'] = 'Dark mode';
+$string['settingdarkmodetabssetlight'] = 'A value is set for light mode';
+$string['settingdarkmodetabssetdark'] = 'A value is set for dark mode';
+$string['settingdarkmodetabsinvalidlight'] = 'The value which is set for light mode is not a valid color';
+$string['settingdarkmodetabsinvaliddark'] = 'The value which is set for dark mode is not a valid color';
 $string['settingdarkmodenotificationtitle'] = 'Dark mode support';
 $string['settingdarkmodenotificationtitlepossible'] = 'Possible Dark mode support';
 $string['settingdarkmodenotificationdisabled'] = 'This setting adapts its behaviour as soon as the dark mode is enabled.';
+$string['settingdarkmodenotificationdiversifiable'] = 'This setting has a dark mode variant which lets you set a different value for dark mode.';
+$string['settingdarkmodenotificationdarkvariant'] = 'This is the dark mode variant of this setting. It is only used when the page is shown in dark mode.';
+$string['settingdarkmodenotificationdisableddiversifiable'] = 'This setting can be diversified as soon as the dark mode is enabled.';
+$string['settingdarkmodenotificationdisableddarkvariant'] = 'This setting is only relevant as soon as the dark mode is enabled.';
+$string['settingdarkmodenotificationactioninfo'] = 'Explain dark mode support';
 $string['settingdarkmodenotificationactionsettings'] = 'Manage dark mode settings';
+$string['settingdarkmodenotificationmodalintro'] = 'This setting has a light mode variant and a dark mode variant. The value of the dark mode variant is used instead of the value of the light mode variant as soon as the page is shown in dark mode.';
+$string['settingdarkmodenotificationmodalheadinggeneral'] = 'General rules';
+$string['settingdarkmodenotificationmodalheadingbehaviour'] = 'Behaviour in dark mode';
+$string['settingdarkmodenotificationmodalheadingtexts'] = 'Texts and links';
+$string['settingdarkmodenotificationmodalheadingareas'] = 'Colored areas';
+$string['settingdarkmodenotificationmodalsamelevel'] = 'A dark mode setting is only effective if the corresponding light mode setting is set on the same level as well. This means that a dark mode setting in the theme settings needs the light mode setting in the theme settings, and a dark mode setting in a flavour needs the light mode setting in the same flavour.';
+$string['settingdarkmodenotificationmodalflavourfallback'] = 'If a flavour sets the light mode setting but not its dark mode variant, the dark mode setting from the theme settings is not used as a fallback. The light mode setting of the flavour is used in dark mode then, just as if there was not any dark mode setting at all.';
+$string['settingdarkmodenotificationmodallogofallback'] = 'If you do not upload a dark mode logo, the logo from the light mode setting remains visible in dark mode.';
+$string['settingdarkmodenotificationmodallogocompactemail'] = 'Emails and LTI registrations always use the compact logo from the light mode setting, regardless of the color mode.';
+$string['settingdarkmodenotificationmodalcolorpurpose'] = 'The dark mode colors are not meant to give your site a completely different brand color in dark mode. They are meant to fine-tune how your existing colors appear on dark backgrounds, for example with a lighter or less saturated variant of the same color.';
+$string['settingdarkmodenotificationmodalcolorexact'] = 'If you set a dark mode color, it is used exactly as you set it and is not lightened automatically. Please make sure yourself that the color has enough contrast on dark backgrounds.';
+$string['settingdarkmodenotificationmodalcolorlightened'] = 'If you do not set a dark mode color, Moodle core automatically lightens the color of the light mode setting until it is readable on dark backgrounds.';
+$string['settingdarkmodenotificationmodalcolortinted'] = 'Tinted areas (like alerts) use the dark mode color: If you set a dark mode color, their background and border colors are automatically derived from it. Please note that these are darker shades of the color in dark mode, whereas they are lighter tints of the color in light mode.';
+$string['settingdarkmodenotificationmodalcolorsolid'] = 'Solidly colored areas (like buttons, badges, checked checkboxes or active navigation items) do not use the dark mode color: They keep the color of the light mode setting in dark mode, just like in Moodle core, even if you set a dark mode color. The reason is that Moodle core compiles the color of most of these areas into the CSS in a way which a theme cannot change for dark mode only. Changing just the few areas which can be reached would result in a mix of the light mode color and the dark mode color.';
+$string['settingdarkmodenotificationmodalbrandcolorusage'] = 'The dark mode brand color is used for texts, links, borders and the focus ring.';
+$string['settingdarkmodenotificationmodalbrandcolorexceptions'] = 'Only for the hover color of links, the focus ring and the borders of focused elements, the dark mode brand color which you set is still lightened if necessary to remain visible.';
+$string['settingdarkmodenotificationmodalbrandcolorbutton'] = 'The primary buttons are solidly colored areas as well, so they do not follow the dark mode brand color. But they have their own setting: If you set the dark mode variant of the primary button color, the primary buttons use this color in dark mode.';
+$string['settingdarkmodenotificationmodallinkcolorusage'] = 'The dark mode link color is used for links.';
+$string['settingdarkmodenotificationmodallinkcolorexceptions'] = 'Only for the hover color of links, the dark mode link color which you set is still lightened if necessary to remain visible.';
+$string['settingdarkmodenotificationmodalbuttonbrandcolorusage'] = 'The primary buttons are solidly colored areas. In contrast to all other solidly colored areas, their color can be changed in dark mode: If you set a dark mode primary button color, the primary buttons use this color in dark mode.';
+$string['settingdarkmodenotificationmodalbuttonbrandcolorfallback'] = 'If you do not set a dark mode primary button color, the primary buttons keep their light mode color in dark mode without any automatic adjustment. They do not follow the dark mode brand color.';
+$string['settingdarkmodenotificationmodalbootstrapcolorsusage'] = 'The dark mode Bootstrap colors are used for colored texts.';
+$string['settingdarkmodenotificationmodalactivityiconexact'] = 'If you set a dark mode activity icon color, it is used exactly as you set it as soon as the page is shown in dark mode.';
+$string['settingdarkmodenotificationmodalactivityicontint'] = 'If you do not set a dark mode activity icon color, Moodle core automatically uses a lighter tint of the activity icon color of the light mode setting in dark mode.';
+$string['settingdarkmodenotificationmodalactivityiconpurpose'] = 'If you changed the purpose of an activity, its icon is colored with the dark mode activity icon color of the new purpose in dark mode.';
+$string['settingdarkmodetitlesuffix'] = '{$a} (Dark mode)';
 
 // Settings: Overview page.
 $string['settingsoverview'] = 'Settings overview';
@@ -135,6 +174,13 @@ $string['settingsoverview_all_desc'] = 'Here, you can open the standard Moodle c
 $string['configtitlelook'] = 'Look';
 
 // Settings: General settings tab.
+// ... Section: Dark mode.
+$string['darkmodeheading'] = 'Dark mode';
+$string['darkmodeheading_desc'] = 'Moodle core can show the site in a light and in a dark color mode and lets the users switch between them. Boost Union does not re-implement the dark mode setting. If you want to offer the dark mode to your users, please enable it directly in Boost. Boost Union will inherit and support the dark mode and offers several dark mode settings on top to adapt the dark mode to your brand.';
+$string['darkmodestatus'] = 'Dark mode is currently {$a}';
+$string['darkmodestatusenabled'] = 'Enabled';
+$string['darkmodestatusdisabled'] = 'Disabled';
+$string['darkmodebutton'] = 'Set dark mode in Boost';
 // ... Section: Theme presets.
 $string['presetheading'] = 'Theme presets';
 $string['presetheading_desc'] = 'Theme presets can be used to dramatically alter the appearance of the theme. Boost Union does not re-implement the theme preset setting. If you want to use theme presets, please set them directly in Boost. Boost Union will inherit and use the configured preset.';
@@ -2159,6 +2205,11 @@ $string['recommendation_slasharguments_description'] = 'Some Boost Union feature
 $string['recommendation_themeboostpreset_title'] = 'Theme Boost preset';
 $string['recommendation_themeboostpreset_summary'] = 'The Boost preset should be set to default.scss for optimal Boost Union presentation.';
 $string['recommendation_themeboostpreset_description'] = 'Boost Union is implemented and tested on top of the Boost preset default.scss which is the default in Moodle installations. You are free to configure a different built-in or custom Boost preset, but you should be aware that the Boost Union presentation may suffer.';
+
+// Recommendation: Theme Boost dark mode.
+$string['recommendation_themeboostdarkmode_title'] = 'Theme Boost dark mode';
+$string['recommendation_themeboostdarkmode_summary'] = 'The dark mode of Moodle core should be enabled to let the users switch between a light and a dark color mode.';
+$string['recommendation_themeboostdarkmode_description'] = 'Moodle core can show the site in a light and in a dark color mode. This feature is disabled by default and is configured in the settings of the Boost theme which is a rather hidden place for Boost Union adopters. Boost Union inherits and supports the dark mode and offers several dark mode settings on top, for example dedicated dark mode logos and brand colors. You are free to keep the dark mode disabled, but you should be aware that your users might expect this feature.';
 
 // Recommendation: Moodle core brand assets.
 $string['recommendation_corebrandasset_title'] = '{$a} upload';

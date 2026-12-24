@@ -49,6 +49,10 @@ There, you find multiple setting pages:
 
 In this tab there are the following settings:
 
+##### Dark mode
+
+Moodle core can show the site in a light and in a dark color mode and lets the users switch between them. Boost Union does not re-implement the dark mode setting. If you want to offer the dark mode to your users, please enable it directly in Boost. The current status of the dark mode is shown on this tab. Boost Union will inherit and support the dark mode and offers several dark mode settings on top to adapt the dark mode to your brand.
+
 ##### Theme presets
 
 Theme presets can be used to dramatically alter the appearance of the theme. Boost Union does not re-implement the theme preset setting. If you want to use theme presets, please set them directly in Boost. Boost Union will inherit and use the configured preset.
@@ -985,6 +989,56 @@ This theme is primarily developed on Moodle Core's light mode.
 However, we do regular checks in dark mode as well and are constantly evolving the Boost Union UI with dark mode alternatives to make sure that the Boost Union user experience in dark mode is equal to the user experience in light mode.
 
 If spot any glitch in dark mode, please raise a ticket on Github with screenshots and steps to reproduce.
+
+### Enabling dark mode
+
+Please see the "Dark mode" section of the "General settings" tab on the "Look" settings page above for details on how to enable the dark mode and where to see its current status.
+
+### Dark mode settings
+
+On top of the dark mode from Moodle core, Boost Union offers a dark mode variant for several settings on the "Look" settings page. On the settings page, the light mode setting and its dark mode variant are shown together in two tabs "Light" and "Dark".
+
+Settings which have a dark mode variant on the settings page have a dark mode variant in flavours as well.
+
+Please note these rules for the dark mode settings:
+
+#### General rules
+
+* The dark mode settings are only effective if the dark mode is enabled in Boost.
+* The dark mode colors are not meant to give your site a completely different brand color in dark mode. They are meant to fine-tune how your existing colors appear on dark backgrounds, for example with a lighter or less saturated variant of the same color.
+* A dark mode setting is only effective if the corresponding light mode setting is set on the same level as well. This means that a dark mode setting in the theme settings needs the light mode setting in the theme settings, and a dark mode setting in a flavour needs the light mode setting in the same flavour.
+* If a flavour sets the light mode setting but not its dark mode variant, the dark mode setting from the theme settings is not used as a fallback. The light mode setting of the flavour is used in dark mode then, just as if there was not any dark mode setting at all.
+
+#### Logos
+
+* If you upload a dark mode logo or a dark mode compact logo, it is shown instead of the logo or compact logo from the light mode setting as soon as the page is shown in dark mode.
+* If you do not upload a dark mode logo, the logo from the light mode setting remains visible in dark mode.
+* Emails and LTI registrations always use the compact logo from the light mode setting, regardless of the color mode.
+
+#### Brand colors and Bootstrap colors: Texts and links
+
+* The dark mode brand color is used for texts, links, borders and the focus ring as soon as the page is shown in dark mode.
+* The dark mode link color is used for links as soon as the page is shown in dark mode.
+* The dark mode Bootstrap colors are used for colored texts as soon as the page is shown in dark mode.
+* If you do not set a dark mode color for a brand color or Bootstrap color, Moodle core automatically lightens the color of the light mode setting until it is readable on dark backgrounds.
+* If you set a dark mode color for a brand color or Bootstrap color, it is used exactly as you set it and is not lightened automatically. Please make sure yourself that the color has enough contrast on dark backgrounds. There are only two exceptions where the dark mode color which you set is still lightened if necessary to remain visible: The dark mode brand color is lightened for the hover color of links, the focus ring and the borders of focused elements. And the dark mode link color is lightened for the hover color of links.
+
+#### Brand colors and Bootstrap colors: Colored areas
+
+* There are two kinds of colored areas which behave differently: Tinted areas (like alerts) and solidly colored areas (like primary buttons, badges, checked checkboxes or active navigation items).
+* Tinted areas use the dark mode color: If you set a dark mode color for a brand color or Bootstrap color, their background and border colors are automatically derived from it. Please note that these are darker shades of the color in dark mode, whereas they are lighter tints of the color in light mode.
+* Solidly colored areas do not use the dark mode color: They keep the color of the light mode setting in dark mode, just like in Moodle core, even if you set a dark mode color for a brand color or Bootstrap color. The reason is that Moodle core compiles the color of most of these areas into the CSS in a way which a theme cannot change for dark mode only. Changing just the few areas which can be reached would result in a mix of the light mode color and the dark mode color.
+* The primary buttons are solidly colored areas as well, so they do not follow the dark mode brand color. But they have their own setting: If you set the dark mode variant of the primary button color, the primary buttons use this color in dark mode. If you do not set it, the primary buttons keep their light mode color in dark mode without any automatic adjustment.
+
+#### Activity icon colors
+
+* If you set a dark mode color for an activity icon color, it is used exactly as you set it as soon as the page is shown in dark mode.
+* If you do not set a dark mode color for an activity icon color, Moodle core automatically uses a lighter tint of the color of the light mode setting in dark mode.
+* If you changed the purpose of an activity, its icon is colored with the dark mode color of the new purpose in dark mode.
+
+#### Navbar
+
+* The navbar is always shown dark in dark mode, regardless of the navbar color setting and the navbar tint setting.
 
 
 Right-to-left support
