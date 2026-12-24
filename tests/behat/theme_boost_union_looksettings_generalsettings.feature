@@ -9,6 +9,36 @@ Feature: Configuring the theme_boost_union plugin for the "General settings" tab
       | fullname | shortname |
       | Course 1 | C1        |
 
+  Scenario: Setting: Advertise the dark mode of Boost Core in Boost Union
+    When I log in as "admin"
+    And I navigate to "Appearance > Boost Union > Look" in site administration
+    And I click on "General settings" "link" in the "#adminsettings .nav-tabs" "css_element"
+    Then I should see "Dark mode" in the "#theme_boost_union_look_general" "css_element"
+    And I should see "If you want to offer the dark mode to your users, please enable it directly in Boost" in the "#theme_boost_union_look_general" "css_element"
+    And "Set dark mode in Boost" "link" should exist in the "#theme_boost_union_look_general" "css_element"
+    And "Set dark mode in Boost" "link" should appear before "Theme presets" "text"
+    When I click on "Set dark mode in Boost" "link"
+    Then "body#page-admin-setting-themesettingboost" "css_element" should exist
+    And I should see "Enable colour modes"
+
+  Scenario Outline: Setting: Show the status of the dark mode of Boost Core in Boost Union
+    Given the following config values are set as admin:
+      | config            | value   | plugin      |
+      | enablecolourmodes | <value> | theme_boost |
+    When I log in as "admin"
+    And I navigate to "Appearance > Boost Union > Look" in site administration
+    And I click on "General settings" "link" in the "#adminsettings .nav-tabs" "css_element"
+    # The status is shown next to the button within an input group.
+    Then I should see "Dark mode is currently <status>" in the "#theme_boost_union_look_general .input-group .theme-boost-union-darkmodestatus" "css_element"
+    And ".theme-boost-union-darkmodestatus .badge.<shouldclass>" "css_element" should exist in the "#theme_boost_union_look_general" "css_element"
+    And ".theme-boost-union-darkmodestatus .badge.<shouldnotclass>" "css_element" should not exist in the "#theme_boost_union_look_general" "css_element"
+    And "Set dark mode in Boost" "link" should appear before ".theme-boost-union-darkmodestatus" "css_element"
+
+    Examples:
+      | value | status   | shouldclass     | shouldnotclass  |
+      | 1     | Enabled  | text-bg-success | text-bg-info    |
+      | 0     | Disabled | text-bg-info    | text-bg-success |
+
   @javascript @_file_upload
   Scenario: Setting: Inherit theme preset from Boost Core to Boost Union
     When I log in as "admin"

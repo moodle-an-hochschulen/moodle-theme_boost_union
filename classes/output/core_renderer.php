@@ -173,6 +173,32 @@ class core_renderer extends core_renderer_intermediate {
     }
 
     /**
+     * Return the suffix which the logo settings, flavour fields and fileareas of the given color mode carry.
+     *
+     * The light color mode logos are stored without any suffix (e.g. 'logocompact'), the logos of all other color modes
+     * are stored with a suffix (e.g. 'logocompactdarkmode').
+     *
+     * @param string $colormode The color mode, one of the THEME_BOOST_UNION_COLORMODE_* constants.
+     * @return string The suffix, which is an empty string for the light color mode.
+     * @throws \core\exception\coding_exception If the given color mode is not supported.
+     */
+    protected function get_logo_colormode_suffix(string $colormode): string {
+        // The supported color modes and their suffixes.
+        $suffixes = [
+            THEME_BOOST_UNION_COLORMODE_LIGHT => '',
+            THEME_BOOST_UNION_COLORMODE_DARK => 'darkmode',
+        ];
+
+        // If the given color mode is not supported.
+        if (!array_key_exists($colormode, $suffixes)) {
+            throw new \core\exception\coding_exception('Unsupported logo color mode: ' . $colormode);
+        }
+
+        // Return the suffix.
+        return $suffixes[$colormode];
+    }
+
+    /**
      * Return the site's logo URL, if any.
      *
      * This renderer function is copied and modified from /lib/classes/output/renderer_base.php
@@ -180,25 +206,43 @@ class core_renderer extends core_renderer_intermediate {
      * It checks if the logo is overridden in a flavour and, if yes, it serves this logo.
      * If there isn't a logo in any flavour set, it serves the general logo.
      *
+     * If a color mode other than the light color mode is requested, the dedicated logo of this color mode is served.
+     * It is served as a separate image (and not derived from the light mode logo) so that the logo can be switched with
+     * CSS when the color mode is toggled without a page reload. If the light mode logo is overridden (by a flavour or by
+     * the MWP tenant branding) but there isn't a logo for the requested color mode on the same level, false is returned so that the
+     * overridden light mode logo remains visible instead of falling back to the general logo of the requested color mode.
+     * If the color modes are not enabled in Moodle core, false is returned for all color modes other than the light one.
+     *
      * @param int $maxwidth The maximum width, or null when the maximum width does not matter.
      * @param int $maxheight The maximum height, or null when the maximum height does not matter.
+     * @param string $colormode The color mode to get the logo for, one of the
+     *                          THEME_BOOST_UNION_COLORMODE_* constants (the light color mode by default).
      * @return moodle_url|false
      */
-    public function get_logo_url($maxwidth = null, $maxheight = 200) {
-        // Initialize static variable for the overridden logo as this function might be called (for whatever reason)
-        // multiple times during a page output.
-        static $hasoverriddenlogo, $overriddenlogourl;
+    public function get_logo_url($maxwidth = null, $maxheight = 200, $colormode = THEME_BOOST_UNION_COLORMODE_LIGHT) {
+        // Get the suffix of the settings, flavour fields and fileareas for the requested color mode.
+        $suffix = $this->get_logo_colormode_suffix($colormode);
+
+        // If another color mode than the light mode is requested, but the color modes are not enabled in Moodle core,
+        // there isn't a logo for this color mode as it could never be shown.
+        if ($suffix !== '' && \theme_boost\colour_mode::is_enabled() == false) {
+            return false;
+        }
+
+        // Initialize static variables for the overridden logo (per color mode) as this function might be called
+        // (for whatever reason) multiple times during a page output.
+        static $hasoverriddenlogo = [], $overriddenlogourl = [];
 
         // Remember if the overridden logo has already been checked in a previous run of this function.
-        // This has to be a strict comparison as the check might have had a negative result as well.
-        $alreadychecked = ($hasoverriddenlogo !== null);
+        // This is checked per color mode with isset() as the check might have had a negative result (false) as well.
+        $alreadychecked = isset($hasoverriddenlogo[$colormode]);
 
         // If the overridden logo has already been checked.
         if ($alreadychecked == true) {
             // If there is an overridden logo.
-            if ($hasoverriddenlogo == true) {
+            if ($hasoverriddenlogo[$colormode] == true) {
                 // Directly return the overridden logo.
-                return $overriddenlogourl;
+                return $overriddenlogourl[$colormode];
             }
             // Otherwise, if there isn't an overridden logo, this function will continue to run the logic from Moodle core later.
 
@@ -207,13 +251,18 @@ class core_renderer extends core_renderer_intermediate {
             // If any flavour applies to this page.
             $flavour = flavours::get_flavour_which_applies();
             if ($flavour != null) {
+                // Get the flavour's logo for the requested color mode.
+                $flavourlogo = $flavour->{'look_logo' . $suffix};
+
                 // If the flavour has a logo set.
-                if ($flavour->look_logo != null) {
+                // If another color mode than the light mode is requested, the logo only takes effect if the flavour
+                // has a light mode logo as well.
+                if ($flavourlogo != null && ($suffix === '' || $flavour->look_logo != null)) {
                     // Remember this fact for subsequent runs of this function.
-                    $hasoverriddenlogo = true;
+                    $hasoverriddenlogo[$colormode] = true;
 
                     // If the flavour logo is a SVG image, do not add a size to the path.
-                    $flavourlogoextension = pathinfo($flavour->look_logo, PATHINFO_EXTENSION);
+                    $flavourlogoextension = pathinfo($flavourlogo, PATHINFO_EXTENSION);
                     if (in_array($flavourlogoextension, ['svg', 'svgz'])) {
                         // The theme_boost_union_pluginfile() function will look for a filepath and will extract the size from that.
                         // If we add a path without an 'x' in it, it will then be interpreted by theme_boost_union_pluginfile()
@@ -228,28 +277,39 @@ class core_renderer extends core_renderer_intermediate {
                     }
 
                     // Compose the URL to the flavour's logo.
-                    $overriddenlogourl = \core\url::make_pluginfile_url(
+                    $overriddenlogourl[$colormode] = \core\url::make_pluginfile_url(
                         context_system::instance()->id,
                         'theme_boost_union',
-                        'flavours_look_logo',
+                        'flavours_look_logo' . $suffix,
                         $flavour->id . '/' . $flavourfilepath,
                         theme_get_revision(),
-                        '/' . $flavour->look_logo
+                        '/' . $flavourlogo
                     );
 
                     // Return the URL.
-                    return $overriddenlogourl;
+                    return $overriddenlogourl[$colormode];
+
+                    // Otherwise, if another color mode than the light mode is requested and the flavour overrides
+                    // the light mode logo.
+                } else if ($suffix !== '' && $flavour->look_logo != null) {
+                    // Remember the fact that there isn't a logo for the requested color mode
+                    // as the flavour's light mode logo should remain visible.
+                    $hasoverriddenlogo[$colormode] = true;
+                    $overriddenlogourl[$colormode] = false;
+
+                    // Return the fact that there isn't a logo for this color mode.
+                    return false;
 
                     // Otherwise.
                 } else {
                     // Remember this fact for subsequent runs of this function.
-                    $hasoverriddenlogo = false;
+                    $hasoverriddenlogo[$colormode] = false;
                 }
 
                 // Otherwise, if no flavour applies to this page.
             } else {
                 // Remember this fact for subsequent runs of this function.
-                $hasoverriddenlogo = false;
+                $hasoverriddenlogo[$colormode] = false;
             }
         }
 
@@ -260,19 +320,37 @@ class core_renderer extends core_renderer_intermediate {
                 class_exists('\\local_boost_union_mwp\\local\\branding') &&
                     method_exists('\\local_boost_union_mwp\\local\\branding', 'get_overridden_image')
             ) {
-                // Check if there is a branding login logo set for the current tenant and, if yes,
-                // remember this fact and return it.
-                [$hasoverriddenlogo, $overriddenlogourl] =
+                // Check if there is a branding login logo set for the current tenant.
+                [$hasbrandinglogo, $brandinglogourl] =
                     \local_boost_union_mwp\local\branding::get_overridden_image('loginlogo');
-                if ($hasoverriddenlogo == true) {
-                    return $overriddenlogourl;
+                if ($hasbrandinglogo == true) {
+                    // If another color mode than the light mode is requested, get the branding logo for this color mode.
+                    // If there isn't any, there isn't a logo for this color mode at all as the tenant's light mode logo
+                    // should remain visible.
+                    if ($suffix !== '') {
+                        [$hasbrandinglogo, $brandinglogourl] =
+                            \local_boost_union_mwp\local\branding::get_overridden_image('loginlogo' . $suffix);
+                    }
+
+                    // Remember this fact for subsequent runs of this function.
+                    $hasoverriddenlogo[$colormode] = true;
+                    $overriddenlogourl[$colormode] = ($hasbrandinglogo == true) ? $brandinglogourl : false;
+
+                    // Return the URL of the logo or the fact that there isn't a logo for this color mode.
+                    return $overriddenlogourl[$colormode];
                 }
             }
         }
 
         // Apparently, there isn't any overridden logo set. Let's continue to serve the general logo.
-        $logo = get_config('theme_boost_union', 'logo');
+        $logo = get_config('theme_boost_union', 'logo' . $suffix);
         if (empty($logo)) {
+            return false;
+        }
+
+        // If another color mode than the light mode is requested, the logo only takes effect if there is a
+        // light mode logo as well.
+        if ($suffix !== '' && empty(get_config('theme_boost_union', 'logo'))) {
             return false;
         }
 
@@ -298,7 +376,7 @@ class core_renderer extends core_renderer_intermediate {
         return moodle_url::make_pluginfile_url(
             context_system::instance()->id,
             'theme_boost_union',
-            'logo',
+            'logo' . $suffix,
             $filepath,
             theme_get_revision(),
             $logo
@@ -313,25 +391,44 @@ class core_renderer extends core_renderer_intermediate {
      * It checks if the logo is overridden in a flavour and, if yes, it serves this logo.
      * If there isn't a logo in any flavour set, it serves the general compact logo.
      *
+     * If a color mode other than the light color mode is requested, the dedicated compact logo of this color mode is served. It is
+     * served as a separate image (and not derived from the light mode compact logo) so that the navbar brand can be
+     * switched with CSS when the color mode is toggled without a page reload. If the light mode compact logo is
+     * overridden (by a flavour or by the MWP tenant branding) but there isn't a compact logo for the requested color mode
+     * on the same level, false is returned so that the overridden light mode compact logo remains visible instead of
+     * falling back to the general compact logo of the requested color mode.
+     * If the color modes are not enabled in Moodle core, false is returned for all color modes other than the light one.
+     *
      * @param int $maxwidth The maximum width, or null when the maximum width does not matter.
      * @param int $maxheight The maximum height, or null when the maximum height does not matter.
+     * @param string $colormode The color mode to get the compact logo for, one of the
+     *                          THEME_BOOST_UNION_COLORMODE_* constants (the light color mode by default).
      * @return moodle_url|false
      */
-    public function get_compact_logo_url($maxwidth = 300, $maxheight = 300) {
-        // Initialize static variable for the overridden logo as this function is called (for whatever reason)
-        // multiple times during a page output.
-        static $hasoverriddenlogo, $overriddenlogourl;
+    public function get_compact_logo_url($maxwidth = 300, $maxheight = 300, $colormode = THEME_BOOST_UNION_COLORMODE_LIGHT) {
+        // Get the suffix of the settings, flavour fields and fileareas for the requested color mode.
+        $suffix = $this->get_logo_colormode_suffix($colormode);
+
+        // If another color mode than the light mode is requested, but the color modes are not enabled in Moodle core,
+        // there isn't a logo for this color mode as it could never be shown.
+        if ($suffix !== '' && \theme_boost\colour_mode::is_enabled() == false) {
+            return false;
+        }
+
+        // Initialize static variables for the overridden logo (per color mode) as this function is called
+        // (for whatever reason) multiple times during a page output.
+        static $hasoverriddenlogo = [], $overriddenlogourl = [];
 
         // Remember if the overridden logo has already been checked in a previous run of this function.
-        // This has to be a strict comparison as the check might have had a negative result as well.
-        $alreadychecked = ($hasoverriddenlogo !== null);
+        // This is checked per color mode with isset() as the check might have had a negative result (false) as well.
+        $alreadychecked = isset($hasoverriddenlogo[$colormode]);
 
         // If the overridden logo has already been checked.
         if ($alreadychecked == true) {
             // If there is an overridden logo.
-            if ($hasoverriddenlogo == true) {
+            if ($hasoverriddenlogo[$colormode] == true) {
                 // Directly return the overridden logo.
-                return $overriddenlogourl;
+                return $overriddenlogourl[$colormode];
             }
             // Otherwise, if there isn't an overridden logo, this function will continue to run the logic from Moodle core later.
 
@@ -340,13 +437,18 @@ class core_renderer extends core_renderer_intermediate {
             // If any flavour applies to this page.
             $flavour = flavours::get_flavour_which_applies();
             if ($flavour != null) {
+                // Get the flavour's compact logo for the requested color mode.
+                $flavourlogo = $flavour->{'look_logocompact' . $suffix};
+
                 // If the flavour has a compact logo set.
-                if ($flavour->look_logocompact != null) {
+                // If another color mode than the light mode is requested, the compact logo only takes effect if the flavour
+                // has a light mode compact logo as well.
+                if ($flavourlogo != null && ($suffix === '' || $flavour->look_logocompact != null)) {
                     // Remember this fact for subsequent runs of this function.
-                    $hasoverriddenlogo = true;
+                    $hasoverriddenlogo[$colormode] = true;
 
                     // If the flavour logo is a SVG image, do not add a size to the path.
-                    $flavourlogoextension = pathinfo($flavour->look_logocompact, PATHINFO_EXTENSION);
+                    $flavourlogoextension = pathinfo($flavourlogo, PATHINFO_EXTENSION);
                     if (in_array($flavourlogoextension, ['svg', 'svgz'])) {
                         // The theme_boost_union_pluginfile() function will look for a filepath and will extract the size from that.
                         // If we add a path without an 'x' in it, it will then be interpreted by theme_boost_union_pluginfile()
@@ -361,28 +463,39 @@ class core_renderer extends core_renderer_intermediate {
                     }
 
                     // Compose the URL to the flavour's compact logo.
-                    $overriddenlogourl = \core\url::make_pluginfile_url(
+                    $overriddenlogourl[$colormode] = \core\url::make_pluginfile_url(
                         context_system::instance()->id,
                         'theme_boost_union',
-                        'flavours_look_logocompact',
+                        'flavours_look_logocompact' . $suffix,
                         $flavour->id . '/' . $flavourfilepath,
                         theme_get_revision(),
-                        '/' . $flavour->look_logocompact
+                        '/' . $flavourlogo
                     );
 
                     // Return the URL.
-                    return $overriddenlogourl;
+                    return $overriddenlogourl[$colormode];
+
+                    // Otherwise, if another color mode than the light mode is requested and the flavour overrides
+                    // the light mode compact logo.
+                } else if ($suffix !== '' && $flavour->look_logocompact != null) {
+                    // Remember the fact that there isn't a compact logo for the requested color mode
+                    // as the flavour's light mode compact logo should remain visible.
+                    $hasoverriddenlogo[$colormode] = true;
+                    $overriddenlogourl[$colormode] = false;
+
+                    // Return the fact that there isn't a logo for this color mode.
+                    return false;
 
                     // Otherwise.
                 } else {
                     // Remember this fact for subsequent runs of this function.
-                    $hasoverriddenlogo = false;
+                    $hasoverriddenlogo[$colormode] = false;
                 }
 
                 // Otherwise, if no flavour applies to this page.
             } else {
                 // Remember this fact for subsequent runs of this function.
-                $hasoverriddenlogo = false;
+                $hasoverriddenlogo[$colormode] = false;
             }
         }
 
@@ -393,19 +506,37 @@ class core_renderer extends core_renderer_intermediate {
                 class_exists('\\local_boost_union_mwp\\local\\branding') &&
                     method_exists('\\local_boost_union_mwp\\local\\branding', 'get_overridden_image')
             ) {
-                // Check if there is a branding header logo set for the current tenant and, if yes,
-                // remember this fact and return it.
-                [$hasoverriddenlogo, $overriddenlogourl] =
+                // Check if there is a branding header logo set for the current tenant.
+                [$hasbrandinglogo, $brandinglogourl] =
                     \local_boost_union_mwp\local\branding::get_overridden_image('headerlogo');
-                if ($hasoverriddenlogo == true) {
-                    return $overriddenlogourl;
+                if ($hasbrandinglogo == true) {
+                    // If another color mode than the light mode is requested, get the branding logo for this color mode.
+                    // If there isn't any, there isn't a logo for this color mode at all as the tenant's light mode logo
+                    // should remain visible.
+                    if ($suffix !== '') {
+                        [$hasbrandinglogo, $brandinglogourl] =
+                            \local_boost_union_mwp\local\branding::get_overridden_image('headerlogo' . $suffix);
+                    }
+
+                    // Remember this fact for subsequent runs of this function.
+                    $hasoverriddenlogo[$colormode] = true;
+                    $overriddenlogourl[$colormode] = ($hasbrandinglogo == true) ? $brandinglogourl : false;
+
+                    // Return the URL of the logo or the fact that there isn't a logo for this color mode.
+                    return $overriddenlogourl[$colormode];
                 }
             }
         }
 
         // Apparently, there isn't any overridden logo set. Let's continue to serve the general compact logo.
-        $logo = get_config('theme_boost_union', 'logocompact');
+        $logo = get_config('theme_boost_union', 'logocompact' . $suffix);
         if (empty($logo)) {
+            return false;
+        }
+
+        // If another color mode than the light mode is requested, the compact logo only takes effect if there is a
+        // light mode compact logo as well.
+        if ($suffix !== '' && empty(get_config('theme_boost_union', 'logocompact'))) {
             return false;
         }
 
@@ -428,11 +559,38 @@ class core_renderer extends core_renderer_intermediate {
         return moodle_url::make_pluginfile_url(
             context_system::instance()->id,
             'theme_boost_union',
-            'logocompact',
+            'logocompact' . $suffix,
             $filepath,
             theme_get_revision(),
             $logo
         );
+    }
+
+    /**
+     * Return the site's dark mode compact logo URL, if any.
+     *
+     * This is just a wrapper for get_compact_logo_url() with the dark color mode
+     * as mustache templates can't pass parameters to renderer functions.
+     *
+     * @param int $maxwidth The maximum width, or null when the maximum width does not matter.
+     * @param int $maxheight The maximum height, or null when the maximum height does not matter.
+     * @return moodle_url|false
+     */
+    public function get_compact_logo_url_darkmode($maxwidth = 300, $maxheight = 300) {
+        return $this->get_compact_logo_url($maxwidth, $maxheight, THEME_BOOST_UNION_COLORMODE_DARK);
+    }
+
+    /**
+     * Return the site's dark mode logo URL, if any.
+     *
+     * This is just a wrapper for get_logo_url() with the dark color mode.
+     *
+     * @param int $maxwidth The maximum width, or null when the maximum width does not matter.
+     * @param int $maxheight The maximum height, or null when the maximum height does not matter.
+     * @return moodle_url|false
+     */
+    public function get_logo_url_darkmode($maxwidth = null, $maxheight = 200) {
+        return $this->get_logo_url($maxwidth, $maxheight, THEME_BOOST_UNION_COLORMODE_DARK);
     }
 
     /**
@@ -905,6 +1063,54 @@ class core_renderer extends core_renderer_intermediate {
     }
 
     /**
+     * Add the URL of the dark mode logo to the template context of a page which shows the logo.
+     *
+     * Moodle core just exports the URL of the light mode logo. The dark mode logo is added as a context variable as the
+     * renderer itself (and thus get_logo_url_darkmode()) is not available within the templates of these pages.
+     *
+     * @param \stdClass $context The template context as exported by Moodle core.
+     * @return \stdClass The template context with the additional logourldarkmode variable.
+     */
+    protected function add_darkmode_logo_to_context(\stdClass $context): \stdClass {
+        $logourl = $this->get_logo_url_darkmode();
+        $context->logourldarkmode = $logourl ? $logourl->out(false) : false;
+
+        return $context;
+    }
+
+    /**
+     * Render the OAuth2 page which asks the user to continue as the current user.
+     *
+     * This renderer function adds the dark mode logo to the template context.
+     * It is called by renderer_base::render() which composes the function name from the class name of the renderable.
+     *
+     * @param \core_auth\output\oauth2\continue_as_user_page $page The renderable.
+     * @return string
+     */
+    protected function render_oauth2__continue_as_user_page(\core_auth\output\oauth2\continue_as_user_page $page): string {
+        return $this->render_from_template(
+            $page->get_template_name($this),
+            $this->add_darkmode_logo_to_context($page->export_for_template($this))
+        );
+    }
+
+    /**
+     * Render the OAuth2 page which asks the user to confirm the requested scopes.
+     *
+     * This renderer function adds the dark mode logo to the template context.
+     * It is called by renderer_base::render() which composes the function name from the class name of the renderable.
+     *
+     * @param \core_auth\output\oauth2\confirm_scopes_page $page The renderable.
+     * @return string
+     */
+    protected function render_oauth2__confirm_scopes_page(\core_auth\output\oauth2\confirm_scopes_page $page): string {
+        return $this->render_from_template(
+            $page->get_template_name($this),
+            $this->add_darkmode_logo_to_context($page->export_for_template($this))
+        );
+    }
+
+    /**
      * Renders the login form.
      *
      * This renderer function is copied and modified from /lib/classes/output/core_renderer.php
@@ -916,6 +1122,9 @@ class core_renderer extends core_renderer_intermediate {
         global $CFG, $SITE;
 
         $context = $form->export_for_template($this);
+
+        // Add the dark mode logo.
+        $context = $this->add_darkmode_logo_to_context($context);
 
         // Please note: errorformatted, logourl, sitename and hasauthinstructions are not set here anymore.
         // Since Moodle 5.3, these context variables are set by the export_for_template() function of the
