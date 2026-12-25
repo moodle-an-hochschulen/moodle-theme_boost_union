@@ -39,6 +39,35 @@ Feature: Supporting the dark mode of Moodle core in the theme_boost_union plugin
       | dark       | should not  | should     |
 
   @javascript
+  Scenario Outline: Setting: Logo - Apply the login logo max width and height to the dark mode logo as well
+    Given the following "theme_boost_union > setting files" exist:
+      | filearea     | filepath                                         |
+      | logo         | theme/boost_union/tests/fixtures/moodlelogo.png  |
+      | logodarkmode | theme/boost_union/tests/fixtures/flavourlogo.png |
+    And the following config values are set as admin:
+      | config             | value    | plugin            |
+      | enablecolourmodes  | 1        | theme_boost       |
+      | defaultcolourmode  | dark     | theme_boost       |
+      | loginlogomaxwidth  | <width>  | theme_boost_union |
+      | loginlogomaxheight | <height> | theme_boost_union |
+    And the theme cache is purged and the theme is reloaded
+    When I am on login page
+    # Reloading the page is necessary to ensure that the CSS is applied, as it might not appear on the first load due to caching.
+    And I reload the page
+    Then "#loginlogo #logoimagedarkmode" "css_element" should be visible
+    And DOM element "#logoimagedarkmode" <shouldornotwidth> have computed style "max-width" "<width>"
+    And DOM element "#logoimagedarkmode" <shouldornotheight> have computed style "max-height" "<height>"
+    # The light mode logo which is hidden in dark mode must get the very same restrictions.
+    And DOM element "#logoimage" <shouldornotwidth> have computed style "max-width" "<width>"
+    And DOM element "#logoimage" <shouldornotheight> have computed style "max-height" "<height>"
+
+    Examples:
+      | width | height | shouldornotwidth | shouldornotheight |
+      |       |        | should not       | should not        |
+      | 50px  | 50px   | should           | should            |
+      | 50px  |        | should           | should not        |
+
+  @javascript
   Scenario: Setting: Logo - Do not upload a custom dark mode logo to the theme (fallback to the logo in dark mode)
     Given the following "theme_boost_union > setting files" exist:
       | filearea | filepath                                        |

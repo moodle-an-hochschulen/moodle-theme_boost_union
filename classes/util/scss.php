@@ -1342,18 +1342,8 @@ class scss {
         // If at least one of the width and height settings is set.
         if (!empty($loginlogomaxwidth) || !empty($loginlogomaxheight)) {
             // Set styles for the login logo to limit the max width and height and keep the aspect ratio.
-            $scss .= '#page-login-index #logoimage {' . PHP_EOL;
-            if (!empty($loginlogomaxwidth)) {
-                $scss .= '    max-width: ' . $loginlogomaxwidth . ';' . PHP_EOL;
-            }
-            if (!empty($loginlogomaxheight)) {
-                $scss .= '    max-height: ' . $loginlogomaxheight . ';' . PHP_EOL;
-            }
-            $scss .= 'width: auto;
-                height: auto;
-            }' . PHP_EOL;
-            // Set styles for the login logo to limit the max width and height and keep the aspect ratio also for dark mode.
-            $scss .= '#page-login-index #logoimagedarkmode {' . PHP_EOL;
+            // This covers the dark mode login logo as well which is rendered as separate image.
+            $scss .= '#page-login-index #logoimage, #page-login-index #logoimagedarkmode {' . PHP_EOL;
             if (!empty($loginlogomaxwidth)) {
                 $scss .= '    max-width: ' . $loginlogomaxwidth . ';' . PHP_EOL;
             }
