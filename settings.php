@@ -288,33 +288,17 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $name = 'theme_boost_union/darkmodeheading';
         $darkmodeurl = new core\url('/admin/settings.php', ['section' => 'themesettingboost'], 'theme_boost_experimental');
         $title = get_string('darkmodeheading', 'theme_boost_union', null, true);
-        // Compose the status indicator which shows if the dark mode is currently enabled in Boost.
-        if (\theme_boost\colour_mode::is_enabled() == true) {
-            $darkmodestatusbadge = \core\output\html_writer::span(
-                get_string('darkmodestatusenabled', 'theme_boost_union'),
-                'badge text-bg-success ms-1'
-            );
-        } else {
-            $darkmodestatusbadge = \core\output\html_writer::span(
-                get_string('darkmodestatusdisabled', 'theme_boost_union'),
-                'badge text-bg-info ms-1'
-            );
-        }
-        $darkmodestatus = \core\output\html_writer::span(
-            get_string('darkmodestatus', 'theme_boost_union', $darkmodestatusbadge),
-            'theme-boost-union-darkmodestatus input-group-text border-secondary'
-        );
-        // We do not use $OUTPUT->single_button($darkmodeurl, ...) here for the same reason as in the
-        // theme presets section below.
-        $darkmodebutton = \core\output\html_writer::link(
-            $darkmodeurl,
-            get_string('darkmodebutton', 'theme_boost_union'),
-            ['class' => 'btn btn-secondary']
-        );
-        // Show the button and the status indicator as input group.
-        // The input group is built with a span element as the description is rendered within a paragraph.
+        // Compose the button and the status indicator which shows if the dark mode is currently enabled in Boost.
+        $darkmodeenabled = \theme_boost\colour_mode::is_enabled();
         $description = get_string('darkmodeheading_desc', 'theme_boost_union', null, true) . '<br />' .
-            \core\output\html_writer::span($darkmodebutton . $darkmodestatus, 'input-group d-inline-flex w-auto my-3');
+            settings::render_setting_inherited_status(
+                $darkmodeurl,
+                get_string('darkmodebutton', 'theme_boost_union'),
+                'darkmodestatus',
+                get_string($darkmodeenabled ? 'darkmodestatusenabled' : 'darkmodestatusdisabled', 'theme_boost_union'),
+                $darkmodeenabled ? 'text-bg-success' : 'text-bg-info',
+                'theme-boost-union-darkmodestatus'
+            );
         $setting = new admin_setting_heading($name, $title, $description);
         $tab->add($setting);
 
@@ -325,13 +309,17 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
             $name = 'theme_boost_union/presetheading';
             $preseturl = new core\url('/admin/settings.php', ['section' => 'themesettingboost'], 'theme_boost_general');
             $title = get_string('presetheading', 'theme_boost_union', null, true);
+            // Compose the button and the status indicator which shows the preset which is currently set in Boost.
+            // If there isn't any preset set, Boost uses its default preset.
+            $currentpreset = get_config('theme_boost', 'preset') ?: 'default.scss';
             $description = get_string('presetheading_desc', 'theme_boost_union', null, true) . '<br />' .
-                // We would love to use $OUTPUT->single_button($preseturl, ...) here, but this results in the fact
-                // that the settings page redirects to the Boost Core settings after saving for an unknown reason.
-                \core\output\html_writer::link(
+                settings::render_setting_inherited_status(
                     $preseturl,
                     get_string('presetbutton', 'theme_boost_union', null, true),
-                    ['class' => 'btn btn-secondary my-3']
+                    'presetstatus',
+                    $currentpreset,
+                    'text-bg-secondary',
+                    'theme-boost-union-presetstatus'
                 );
             $setting = new admin_setting_heading($name, $title, $description);
             $tab->add($setting);

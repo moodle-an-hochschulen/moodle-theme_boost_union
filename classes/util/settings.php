@@ -814,6 +814,47 @@ class settings {
     }
 
     /**
+     * Helper function to render the button and the status indicator of a setting which Boost Union inherits from Boost.
+     *
+     * Boost Union does not re-implement some settings of Boost (like the dark mode or the theme presets), but shows
+     * a button which leads the admin to the particular setting in Boost. Next to this button, a status indicator shows
+     * the current value of the setting in Boost as badge. The button and the status indicator are shown as input group.
+     *
+     * @param \core\url $url The URL of the setting in Boost which the button leads to.
+     * @param string $buttonlabel The label of the button.
+     * @param string $statusidentifier The identifier of the string which holds the status text. The string gets the badge
+     *                                 as its {$a} placeholder.
+     * @param string $badgelabel The label of the badge, i.e. the current value of the setting in Boost.
+     * @param string $badgeclass The CSS class which colors the badge (e.g. 'text-bg-success').
+     * @param string $statusclass The CSS class which identifies the status indicator.
+     * @return string The HTML for the button and the status indicator.
+     */
+    public static function render_setting_inherited_status(
+        \core\url $url,
+        string $buttonlabel,
+        string $statusidentifier,
+        string $badgelabel,
+        string $badgeclass,
+        string $statusclass
+    ): string {
+        // Compose the badge and the status indicator.
+        $badge = \core\output\html_writer::span(s($badgelabel), 'badge ' . $badgeclass . ' ms-1');
+        $status = \core\output\html_writer::span(
+            get_string($statusidentifier, 'theme_boost_union', $badge),
+            $statusclass . ' input-group-text border-secondary'
+        );
+
+        // Compose the button.
+        // We would love to use $OUTPUT->single_button($url, ...) here, but this results in the fact
+        // that the settings page redirects to the Boost Core settings after saving for an unknown reason.
+        $button = \core\output\html_writer::link($url, $buttonlabel, ['class' => 'btn btn-secondary']);
+
+        // Show the button and the status indicator as input group.
+        // The input group is built with a span element as it is rendered within a paragraph (the setting description).
+        return \core\output\html_writer::span($button . $status, 'input-group d-inline-flex w-auto my-3');
+    }
+
+    /**
      * Ensure the modal JS is added to the page, but only once per request.
      */
     public static function ensure_modal_js(): void {
