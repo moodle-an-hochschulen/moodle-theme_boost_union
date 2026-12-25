@@ -20,38 +20,25 @@
     Template for rendering a dark mode support notification in settings descriptions.
 
     Context variables required for this template:
-    * darkmodeenabled - Whether the colour modes are enabled in Moodle core
-    * message - The message which explains how the setting behaves in dark mode,
-                only shown if the colour modes are enabled
+    * title - The title of the notification
+    * message - The message which explains how the setting behaves in dark mode
+    * actionshtml - HTML for the action icons
 
     Example context (json):
     {
-        "darkmodeenabled": true,
-        "message": "In the dark color mode of Moodle core, the navbar is always shown dark, regardless of this setting."
+        "title": "Dark mode support",
+        "message": "In the dark color mode of Moodle core, the navbar is always shown dark, regardless of this setting.",
+        "actionshtml": "<span class=\"settings-actions\"><a href=\"#\" role=\"button\">Lorem ipsum</a></span>"
     }
 }}
 <div class="theme-boost-union-settingdarkmodenotification">
     <div class="row g-2 align-items-start">
-        {{#darkmodeenabled}}
         <div class="col-12 col-md pe-3">
-            <strong>{{#str}}settingdarkmodenotificationtitle, theme_boost_union{{/str}}</strong><br />
+            <strong>{{title}}</strong><br />
             {{message}}
         </div>
-        {{/darkmodeenabled}}
-        {{^darkmodeenabled}}
-        <div class="col-12 col-md pe-3">
-            <strong>{{#str}}settingdarkmodenotificationtitlepossible, theme_boost_union{{/str}}</strong><br />
-            {{#str}}settingdarkmodenotificationdisabled, theme_boost_union{{/str}}
-        </div>
         <div class="col-12 col-md-auto settingdarkmode-actions text-start text-md-end">
-            <span class="settings-actions">
-                <a href="{{config.wwwroot}}/admin/settings.php?section=themesettingboost#theme_boost_experimental"
-                   class="action-darkmode py-0 ms-0 me-0 pe-0"
-                   title="{{#str}}settingdarkmodenotificationactionsettings, theme_boost_union{{/str}}"
-                   aria-label="{{#str}}settingdarkmodenotificationactionsettings, theme_boost_union{{/str}}"
-                   role="button">{{#pix}}i/settings, core, {{#str}}settingdarkmodenotificationactionsettings, theme_boost_union{{/str}}{{/pix}}</a>
-            </span>
+            {{{actionshtml}}}
         </div>
-        {{/darkmodeenabled}}
     </div>
 </div>

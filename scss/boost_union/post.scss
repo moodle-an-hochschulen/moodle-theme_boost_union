@@ -65,6 +65,52 @@
 
 
 /*=======================================
+ * Dark mode helper styles
+ ======================================*/
+
+/* Color mode helper classes.
+   These classes show or hide an element depending on the active color mode:
+   - .colormode-dark-only shows the element in the dark color mode only and hides it in the light color mode.
+   - .colormode-dark-hide hides the element in the dark color mode and shows it in the light color mode.
+   Moodle core toggles the color mode by setting [data-bs-theme] on the html tag without a page reload, so elements
+   with these classes follow the color mode switch instantly. If the color modes are not enabled in Moodle core at all,
+   the page behaves like in the light color mode.
+   The rules only ever hide an element and never set a display value on the visible one, so that an element keeps the
+   display behaviour which it has at its particular spot. They are keyed on the html tag and not on any [data-bs-theme]
+   ancestor, so that a nested region with a color mode of its own cannot hide both elements of a pair at once.
+   Just like the display utilities of Bootstrap, the rules are flagged as important as they have to win against any
+   display value which is set on the element otherwise (e.g. by a .d-flex class).
+
+   Boost Union uses these classes itself to swap the logos: The templates (theme_boost/navbar.mustache,
+   theme_boost/navbar-secure.mustache, theme_boost/primary-drawer-mobile.mustache, core/loginform.mustache and
+   core/local/login_form/logo.mustache) render the dark mode logo with .colormode-dark-only next to the light mode
+   logo with .colormode-dark-hide. If no dark mode logo is available for a given spot (or if a flavour or a MWP tenant
+   overrides the light mode logo without providing a dark mode one, or if the color modes are not enabled in Moodle core
+   at all), the dark mode logo is not rendered at all. In this case, the templates do not add .colormode-dark-hide to
+   the light mode logo either, so that it simply stays visible in the dark color mode. */
+html:not([data-bs-theme="dark"]) .colormode-dark-only {
+    /* Hide the element unless the dark color mode is active. */
+    display: none !important; /* stylelint-disable-line declaration-no-important */
+}
+
+html[data-bs-theme="dark"] .colormode-dark-hide {
+    /* Hide the element when the dark color mode is active. */
+    display: none !important; /* stylelint-disable-line declaration-no-important */
+}
+
+/* The indicator within each of the dark mode settings tabs which shows the color
+   which is set in the setting of this tab. */
+.theme-boost-union-settingdarkmodetabs .theme-boost-union-darkmodeset-color {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    border: var(--#{$prefix}border-width) solid var(--#{$prefix}border-color);
+    border-radius: var(--#{$prefix}border-radius-sm);
+}
+
+
+/*=======================================
  * Settings: Look -> Site branding
  ======================================*/
 
@@ -82,6 +128,175 @@
 }
 
 /*---------------------------------------
+ * Settings: Brand colors and Bootstrap colors (dark mode)
+ --------------------------------------*/
+
+/* Deliver the dedicated dark mode colors which are configured in the site branding (and which the pre SCSS in
+   lib.php emits as $bu-*-darkmode variables, respecting the flavour overrides). This section holds the general
+   explanation and the mixins which are shared by the sections of the particular settings below.
+
+   Boost core derives the whole dark color mode from the compile-time brand colors ($primary, $success, ...) in
+   scss/moodle/dark.scss: it re-points the custom properties which the components read, applying a readability
+   treatment (dark-readable() lifts a color until it is readable on a dark surface, shade-color() darkens the pale
+   tints). To honor a distinct dark mode color, we apply the same treatment to the configured color and re-point the
+   same custom properties again, after Boost core, so that our values win.
+
+   There is one deliberate difference to Boost core: A dark mode color which is configured explicitly is used as it is
+   for texts and links. It is not passed through dark-readable() there as the admin has chosen this color for dark
+   surfaces on purpose and expects to get exactly this color (and is responsible for its contrast then).
+   The readability treatment is only kept where a second, distinct tone or a guaranteed visibility is needed: for the
+   hover color of links, for the focus ring and for the primary interactive borders.
+
+   Each rule is guarded (with variable-exists or by a map which only holds the configured colors) so that only the
+   configured colors emit an override; everything else keeps Boost core's dark mode derivation from the light brand
+   colors.
+
+   Please note: Repeating the treatment of Boost core here is not elegant, but there is no other way currently.
+   A SCSS variable like $primary can only have one value at compile time and this value drives both color modes.
+   Boost core neither offers dedicated SCSS variables for the dark color mode (like a $primary-dark variable) nor a mixin
+   which would emit the dark mode derivation for a given source color. Thus, the list of custom properties and the
+   percentages and thresholds below are a copy of scss/moodle/dark.scss which has to be kept in sync with Boost core
+   manually (see UPGRADE.md). We have asked Moodle HQ to make the source colors of the dark color mode overridable
+   in MDL-91078. As soon as this has landed, the sections below should be changed to use the solution from Moodle core. */
+
+/* Emits the treatment which Boost core's scss/moodle/dark.scss applies to every hued theme color, but sourced from
+   the given dark mode color instead of the compiled light one.
+   This mixin is copied and modified from the --bs-*-text-emphasis and --mds-*-feedback-* custom properties
+   in /theme/boost/scss/moodle/dark.scss and from the $*-bg-subtle-dark and $*-border-subtle-dark variables
+   in /lib/bundles/bootstrap/scss/_variables-dark.scss. */
+@mixin bu-darkmode-hued-color($name, $color) {
+    /* The fill (the --bs-<name> and --bs-<name>-rgb custom properties which drive the .bg-* and .text-bg-* utilities)
+       is not re-pointed on purpose. Just like in Boost core, the saturated fills are the same in both color modes.
+       Most of the fills (buttons, checked form controls, active navigation items, progress bars and many more) are
+       compiled from the light mode color as a literal and can't be re-pointed anyway, so re-pointing just the utilities
+       would result in a mix of two colors in dark mode. */
+    /* The emphasis text uses the configured color as it is (see above). */
+    --#{$prefix}#{$name}-text-emphasis: #{$color};
+    /* The subtle background and border (which Bootstrap derives from the compiled light color for the dark color mode
+       and which are used by alerts and by the .bg-*-subtle and .border-*-subtle utilities) carry the emphasis text. */
+    --#{$prefix}#{$name}-bg-subtle: #{shade-color($color, 80%)};
+    --#{$prefix}#{$name}-border-subtle: #{shade-color($color, 40%)};
+    /* The feedback surfaces (the pale tints behind colored text) are shaded dark enough to sit behind dark text. */
+    --mds-bg-feedback-#{$name}-light: #{shade-color($color, 75%)};
+    --mds-bg-feedback-#{$name}-subtle: #{shade-color($color, 60%)};
+    --mds-border-feedback-#{$name}: #{shade-color($color, 40%)};
+}
+
+/* Emits the state tints (alert backgrounds, active table rows) for a feedback color.
+   This mixin is copied and modified from the --bs-state-* custom properties in /theme/boost/scss/moodle/dark.scss. */
+@mixin bu-darkmode-state-color($name, $color) {
+    --#{$prefix}state-#{$name}-bg: #{shade-color($color, 70%)};
+    --#{$prefix}state-#{$name}-border: #{shade-color($color, 40%)};
+}
+
+/*---------------------------------------
+ * Setting: Brand color (dark mode)
+ --------------------------------------*/
+
+/* The following rules are copied and modified from the custom properties which /theme/boost/scss/moodle/dark.scss
+   derives from $primary (and from $link-color for the links) and from the .text-primary rule there.
+   Please note: This section has to remain in front of the 'Setting: Link color (dark mode)' section as the dedicated
+   dark mode link color has to win against the link color which is set here. */
+@if variable-exists(bu-brandcolor-darkmode) {
+    @include color-mode(dark) {
+        @include bu-darkmode-hued-color("primary", $bu-brandcolor-darkmode);
+        /* The primary color also drives the link focus fill, the light primary background, the focus ring, the primary
+           interactive borders and the design system feedback tokens. */
+        --#{$prefix}link-focus-bg: #{shade-color($bu-brandcolor-darkmode, 50%)};
+        --#{$prefix}primary-light-bg: #{shade-color($bu-brandcolor-darkmode, 70%)};
+        /* The focus ring is drawn translucent, so its contrast is measured after blending (just like in Boost core). */
+        $bu-focus-ring-darkmode: dark-readable($bu-brandcolor-darkmode, $min: 3, $alpha: $focus-ring-opacity);
+        --#{$prefix}focus-ring-color: #{rgba($bu-focus-ring-darkmode, $focus-ring-opacity)};
+        --mds-border-interactive-primary-default: #{dark-readable($bu-brandcolor-darkmode, $min: 3)};
+        --mds-border-interactive-primary-hover: #{dark-readable($bu-brandcolor-darkmode, $min: 3)};
+        --mds-border-interactive-primary-active: #{dark-readable($bu-brandcolor-darkmode, $min: 4.5)};
+        $bu-border-darkmode: dark-readable($bu-brandcolor-darkmode, $min: 3);
+        --mds-border-interactive-primary-disabled: #{mix($bu-border-darkmode, $dark-surface-raised, 55%)};
+        --mds-text-feedback-primary: #{$bu-brandcolor-darkmode};
+        --mds-bg-interactive-primary-default-light: #{shade-color($bu-brandcolor-darkmode, 75%)};
+
+        /* The primary color drives the links as well, but only as long as there isn't a dedicated light mode link color
+           in effect (which the pre SCSS in lib.php flags with the $bu-linkcolor-configured variable). If there is one,
+           the links must not follow the dark mode brand color: Boost core derives the dark mode link color from the
+           light mode link color then and this is kept (unless a dedicated dark mode link color is set, see below). */
+        @if not variable-exists(bu-linkcolor-configured) {
+            --#{$prefix}link-color: #{$bu-brandcolor-darkmode};
+            --#{$prefix}link-color-rgb: #{to-rgb($bu-brandcolor-darkmode)};
+            --#{$prefix}link-hover-color: #{dark-readable($bu-brandcolor-darkmode, $min: 7)};
+            --#{$prefix}link-hover-color-rgb: #{to-rgb(dark-readable($bu-brandcolor-darkmode, $min: 7))};
+            --mds-text-link-primary-default: #{$bu-brandcolor-darkmode};
+            --mds-text-link-primary-hover: #{dark-readable($bu-brandcolor-darkmode, $min: 7)};
+        }
+
+        /* The .text-primary utility takes the raw theme color (which is chosen for a white page), so re-point the -rgb
+           custom property inside the utility itself to the configured dark mode color, leaving the .bg-primary utility
+           (which reads the same property outside the utility) on the fill color of the light mode.
+           This nested rule has to remain behind the custom property declarations above to avoid Sass'
+           declaration-after-nested-rule deprecation. */
+        .text-primary {
+            --#{$prefix}primary-rgb: #{to-rgb($bu-brandcolor-darkmode)};
+        }
+    }
+}
+
+/*---------------------------------------
+ * Setting: Link color (dark mode)
+ --------------------------------------*/
+
+/* A dedicated dark mode link color overrides the link color which is derived from the light mode link color
+   by Boost core.
+   The following rules are copied and modified from the --bs-link-* and --mds-text-link-primary-* custom properties
+   in /theme/boost/scss/moodle/dark.scss. */
+@if variable-exists(bu-linkcolor-darkmode) {
+    @include color-mode(dark) {
+        --#{$prefix}link-color: #{$bu-linkcolor-darkmode};
+        --#{$prefix}link-color-rgb: #{to-rgb($bu-linkcolor-darkmode)};
+        --#{$prefix}link-hover-color: #{dark-readable($bu-linkcolor-darkmode, $min: 7)};
+        --#{$prefix}link-hover-color-rgb: #{to-rgb(dark-readable($bu-linkcolor-darkmode, $min: 7))};
+        --mds-text-link-primary-default: #{$bu-linkcolor-darkmode};
+        --mds-text-link-primary-hover: #{dark-readable($bu-linkcolor-darkmode, $min: 7)};
+    }
+}
+
+/*---------------------------------------
+ * Setting: Bootstrap colors (dark mode)
+ --------------------------------------*/
+
+/* The Bootstrap colors are all treated the same way. Thus, the pre SCSS provides them in one map which is keyed by
+   the name of the Bootstrap color and which only holds the colors which are configured.
+   The following rules are copied and modified from the custom properties which /theme/boost/scss/moodle/dark.scss
+   derives from $success, $info, $warning and $danger and from the .text-* rules there. */
+@each $name, $color in $bu-bootstrapcolors-darkmode {
+    @include color-mode(dark) {
+        @include bu-darkmode-hued-color($name, $color);
+        @include bu-darkmode-state-color($name, $color);
+        --mds-text-feedback-#{$name}: #{$color};
+
+        @if $name == "info" {
+            /* The collapse list item hover tint is derived from the info color as well. */
+            --#{$prefix}collapse-list-item-hover-bg: #{shade-color($color, 70%)};
+            --#{$prefix}collapse-list-item-hover-border: #{shade-color($color, 40%)};
+        }
+
+        @if $name == "danger" {
+            /* The danger text tokens drive the invalid state of the design system form controls and the required marker. */
+            --mds-text-danger: #{$color};
+            --mds-text-danger-disabled: #{$color};
+            --mds-bg-interactive-danger-default-light: #{shade-color($color, 75%)};
+        }
+
+        /* The .text-* utility takes the raw theme color (which is chosen for a white page), so re-point the -rgb custom
+           property inside the utility itself to the configured dark mode color, leaving the .bg-* utility (which reads
+           the same property outside the utility) on the fill color of the light mode.
+           This nested rule has to remain behind the custom property declarations above to avoid Sass'
+           declaration-after-nested-rule deprecation. */
+        .text-#{$name} {
+            --#{$prefix}#{$name}-rgb: #{to-rgb($color)};
+        }
+    }
+}
+
+/*---------------------------------------
  * Setting: Button brand color
  --------------------------------------*/
 
@@ -93,6 +308,25 @@
         @include button-variant($bu-button-brand-color, $bu-button-brand-color);
     }
 }
+
+/*---------------------------------------
+ * Setting: Button brand color (dark mode)
+ --------------------------------------*/
+
+/* Apply a dedicated dark mode color for primary buttons, if the variable is set.
+   Reuse Bootstrap's own variant mixin (just like the light mode button brand color above) so that the hover, active,
+   focus and disabled states are calculated exactly like core button variants, but scoped to the dark color mode. */
+@if variable-exists(bu-button-brand-color-darkmode) {
+    .btn-primary {
+        @include dark-mode {
+            @include button-variant($bu-button-brand-color-darkmode, $bu-button-brand-color-darkmode);
+        }
+    }
+}
+
+/* If there isn't a dedicated dark mode color for primary buttons, the primary buttons keep their light mode color in dark
+   mode, even if a dark mode brand color is set. This is in line with all other fills (see the mixins in the
+   'Settings: Brand colors and Bootstrap colors (dark mode)' section). */
 
 
 /*---------------------------------------
@@ -330,6 +564,46 @@
 
     filter: url($svg-url) !important; /* stylelint-disable-line declaration-no-important */
 }
+
+/*---------------------------------------
+ * Setting: Activity icon colors (dark mode)
+ --------------------------------------*/
+
+/* Deliver the dedicated dark mode activity icon colors which are configured in the activity branding (and which the
+   pre SCSS in lib.php emits in the $bu-activity-icon-colors-darkmode map, respecting the flavour overrides).
+
+   Boost core recolors the activity icons with an SVG filter and, in the dark color mode, reapplies that filter with a
+   lighter tint of the light color (see theme/boost/scss/moodle/icons.scss). To honor a distinct dark mode color, we
+   reapply the filter with the configured color instead, using the same selector as Boost core. As this file is added
+   after the SCSS of Boost core, our filter wins. It is not forced with !important on purpose as it must not win over
+   the filter of an activity whose purpose is overridden (see \theme_boost_union\util\scss::get_scss_for_activity_icon_purpose()).
+   We re-point the --activity* custom property (which custom modules consume) to the configured color as well.
+   This mixin is copied and modified from the activity icon rules in /theme/boost/scss/moodle/icons.scss. */
+@mixin bu-darkmode-activity-icon($type, $color) {
+    .activityiconcontainer.#{$type} {
+        &:not(.isbranded) {
+            .activityicon,
+            .icon {
+                &:not(.nofilter) {
+                    @include dark-mode {
+                        @include recolor-icon($color, 1);
+                    }
+                }
+            }
+        }
+    }
+
+    @include color-mode(dark) {
+        --activity#{$type}: #{$color};
+    }
+}
+
+/* The pre SCSS provides the dark mode activity icon colors in one map which is keyed by the purpose and which only holds
+   the colors which are configured. */
+@each $type, $color in $bu-activity-icon-colors-darkmode {
+    @include bu-darkmode-activity-icon($type, $color);
+}
+
 
 /*=======================================
  * Settings: Look -> Login page

@@ -75,7 +75,7 @@ class pluginfile {
 
         // Serve the (general) logo files or favicon file from the theme settings.
         // This code is copied and modified from core_admin_pluginfile() in admin/lib.php.
-        if (in_array($filearea, ['logo', 'logocompact', 'favicon'])) {
+        if (in_array($filearea, ['logo', 'logodarkmode', 'logocompact', 'logocompactdarkmode', 'favicon'])) {
             $size = array_shift($args); // The path hides the size.
             $itemid = clean_param(array_shift($args), PARAM_INT);
             $filename = clean_param(array_shift($args), PARAM_FILE);
@@ -221,7 +221,8 @@ class pluginfile {
             // This code is copied and modified from core_admin_pluginfile() in admin/lib.php.
         } else if (
             $filearea === 'flavours_look_favicon' ||
-                $filearea === 'flavours_look_logocompact' || $filearea === 'flavours_look_logo'
+                $filearea === 'flavours_look_logocompact' || $filearea === 'flavours_look_logo' ||
+                $filearea === 'flavours_look_logocompactdarkmode' || $filearea === 'flavours_look_logodarkmode'
         ) {
             // Check if the user is allowed to request the file and get the file serving options.
             $serveoptions = self::flavours_require_login_for_file();

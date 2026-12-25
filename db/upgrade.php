@@ -1464,6 +1464,55 @@ function xmldb_theme_boost_union_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026100515, 'theme', 'boost_union');
     }
 
+    if ($oldversion < 2026100517) {
+        // Add the dark mode color fields to the flavours table.
+        // These store the per-flavour overrides for the dark mode brand, link, button, Bootstrap and activity icon
+        // colors which were added to Boost Union's look settings.
+        $table = new xmldb_table('theme_boost_union_flavours');
+        $darkmodecolorfields = [
+            'look_brandcolordarkmode' => 'look_brandcolor',
+            'look_linkcolordarkmode' => 'look_linkcolor',
+            'look_buttonbrandcolordarkmode' => 'look_buttonbrandcolor',
+            'look_bootstrapcolorsuccessdarkmode' => 'look_bootstrapcolorsuccess',
+            'look_bootstrapcolorinfodarkmode' => 'look_bootstrapcolorinfo',
+            'look_bootstrapcolorwarningdarkmode' => 'look_bootstrapcolorwarning',
+            'look_bootstrapcolordangerdarkmode' => 'look_bootstrapcolordanger',
+            'look_aicoladministrationdarkmode' => 'look_aicoladministration',
+            'look_aicolassessmentdarkmode' => 'look_aicolassessment',
+            'look_aicolcollaborationdarkmode' => 'look_aicolcollaboration',
+            'look_aicolcommunicationdarkmode' => 'look_aicolcommunication',
+            'look_aicolcontentdarkmode' => 'look_aicolcontent',
+            'look_aicolinteractivecontentdarkmode' => 'look_aicolinteractivecontent',
+            'look_aicolinterfacedarkmode' => 'look_aicolinterface',
+        ];
+        foreach ($darkmodecolorfields as $fieldname => $previousfield) {
+            $field = new xmldb_field($fieldname, XMLDB_TYPE_CHAR, '32', null, null, null, null, $previousfield);
+            // Conditionally launch add field.
+            if (!$dbman->field_exists($table, $field)) {
+                $dbman->add_field($table, $field);
+            }
+        }
+
+        // Add the dark mode logo filename fields to the flavours table.
+        // These store the filename of the per-flavour dark mode (compact) logo which is served as a dedicated image
+        // and swapped in when the dark color mode is active.
+        $table = new xmldb_table('theme_boost_union_flavours');
+        $darkmodelogofields = [
+            'look_logodarkmode' => 'look_logo',
+            'look_logocompactdarkmode' => 'look_logocompact',
+        ];
+        foreach ($darkmodelogofields as $fieldname => $previousfield) {
+            $field = new xmldb_field($fieldname, XMLDB_TYPE_CHAR, '255', null, null, null, null, $previousfield);
+            // Conditionally launch add field.
+            if (!$dbman->field_exists($table, $field)) {
+                $dbman->add_field($table, $field);
+            }
+        }
+
+        // Boost Union savepoint reached.
+        upgrade_plugin_savepoint(true, 2026100517, 'theme', 'boost_union');
+    }
+
     // Load the builtin SCSS snippets into the database.
     // This is done with every plugin update, regardless of the plugin version.
     snippets::add_builtin_snippets();

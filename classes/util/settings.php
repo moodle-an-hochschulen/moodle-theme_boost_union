@@ -613,19 +613,185 @@ class settings {
     }
 
     /**
+     * Helper function to compose the body of the modal which explains the behaviour of a setting in dark mode.
+     *
+     * Many details of the dark mode behaviour apply to several settings. To avoid duplicated language strings, the body
+     * is composed from small 'settingdarkmodenotificationmodal*' strings: an introduction which is followed by one or more
+     * sections, each with a heading and a list of rules.
+     *
+     * @param string $identifier The group of settings which the setting belongs to (logo, logocompact, brandcolor, linkcolor,
+     *                           buttonbrandcolor, bootstrapcolors or activityiconcolors).
+     * @return string The HTML for the modal body.
+     */
+    private static function get_setting_darkmode_notification_modal_body(string $identifier): string {
+        // The sections for each group of settings.
+        // The key is the suffix of the heading string, the values are the suffixes of the rule strings.
+        $sections = [
+            'logo' => [
+                'headinggeneral' => ['samelevel', 'flavourfallback'],
+                'headingbehaviour' => ['logofallback', 'logodimensions'],
+            ],
+            'logocompact' => [
+                'headinggeneral' => ['samelevel', 'flavourfallback'],
+                'headingbehaviour' => ['logofallback', 'logodimensions', 'logocompactemail'],
+            ],
+            'brandcolor' => [
+                'headinggeneral' => ['colorpurpose', 'samelevel', 'flavourfallback'],
+                'headingtexts' => ['brandcolorusage', 'colorexact', 'brandcolorexceptions', 'colorlightened'],
+                'headingareas' => ['colortinted', 'colorsolid', 'brandcolorbutton'],
+            ],
+            'linkcolor' => [
+                'headinggeneral' => ['colorpurpose', 'samelevel', 'flavourfallback'],
+                'headingtexts' => ['linkcolorusage', 'colorexact', 'linkcolorexceptions', 'colorlightened'],
+            ],
+            'buttonbrandcolor' => [
+                'headinggeneral' => ['colorpurpose', 'samelevel', 'flavourfallback'],
+                'headingareas' => ['buttonbrandcolorusage', 'colorexact', 'buttonbrandcolorfallback'],
+            ],
+            'bootstrapcolors' => [
+                'headinggeneral' => ['colorpurpose', 'samelevel', 'flavourfallback'],
+                'headingtexts' => ['bootstrapcolorsusage', 'colorexact', 'colorlightened'],
+                'headingareas' => ['colortinted', 'colorsolid'],
+            ],
+            'activityiconcolors' => [
+                'headinggeneral' => ['samelevel', 'flavourfallback'],
+                'headingbehaviour' => ['activityiconexact', 'activityicontint', 'activityiconpurpose'],
+            ],
+        ];
+
+        // If the identifier is unknown, this is a coding error.
+        if (!array_key_exists($identifier, $sections)) {
+            throw new \coding_exception('Unknown dark mode notification modal identifier: ' . $identifier);
+        }
+
+        // Start with the introduction.
+        $prefix = 'settingdarkmodenotificationmodal';
+        $body = \core\output\html_writer::tag('p', get_string($prefix . 'intro', 'theme_boost_union'));
+
+        // Add the sections.
+        foreach ($sections[$identifier] as $heading => $rules) {
+            $body .= \core\output\html_writer::tag('h6', get_string($prefix . $heading, 'theme_boost_union'), ['class' => 'mt-3']);
+            $items = '';
+            foreach ($rules as $rule) {
+                $items .= \core\output\html_writer::tag('li', get_string($prefix . $rule, 'theme_boost_union'));
+            }
+            $body .= \core\output\html_writer::tag('ul', $items);
+        }
+
+        return $body;
+    }
+
+    /**
      * Helper function to build a notification about the dark mode support of a setting.
      *
-     * @param string $message The message which explains how the setting behaves in dark mode.
-     *                        It is only shown if the colour modes are enabled in Moodle core.
+     * @param int $type The type of the dark mode support of the setting:
+     *                  THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_ADAPTS:
+     *                  The setting simply behaves differently in dark mode.
+     *                  THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DIVERSIFIABLE:
+     *                  The setting is a light mode setting which has a dark mode variant.
+     *                  THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DARKVARIANT:
+     *                  The setting is the dark mode variant of a light mode setting.
+     * @param string $identifier The identifier which picks the texts of the notification. Its meaning depends on the type:
+     *                           For THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_ADAPTS, it is the identifier of the string
+     *                           which explains how the setting behaves in dark mode (e.g. 'navbarcolorsetting_darkmode').
+     *                           This string is shown if the colour modes are enabled in Moodle core.
+     *                           For the other types, it is the group of settings which the setting belongs to (logo,
+     *                           logocompact, brandcolor, linkcolor, buttonbrandcolor, bootstrapcolors or activityiconcolors).
+     *                           This picks the text which explains all relevant details about the behaviour of the setting
+     *                           in dark mode (see get_setting_darkmode_notification_modal_body()). This text is shown in a
+     *                           modal which is opened with an info action icon if the colour modes are enabled in Moodle core.
      * @return string The HTML for the notification.
      */
-    public static function render_setting_darkmode_notification(string $message): string {
-        global $OUTPUT;
+    public static function render_setting_darkmode_notification(int $type, string $identifier): string {
+        global $CFG, $OUTPUT;
+
+        // Check if the colour modes are enabled in Moodle core.
+        $darkmodeenabled = \theme_boost\colour_mode::is_enabled();
+
+        // Pick the messages (for enabled and disabled colour modes) and the modal body which fit to the type.
+        switch ($type) {
+            case THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DIVERSIFIABLE:
+                $enabledmessage = get_string('settingdarkmodenotificationdiversifiable', 'theme_boost_union');
+                $disabledmessage = get_string('settingdarkmodenotificationdisableddiversifiable', 'theme_boost_union');
+                $modalbody = self::get_setting_darkmode_notification_modal_body($identifier);
+                break;
+            case THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DARKVARIANT:
+                $enabledmessage = get_string('settingdarkmodenotificationdarkvariant', 'theme_boost_union');
+                $disabledmessage = get_string('settingdarkmodenotificationdisableddarkvariant', 'theme_boost_union');
+                $modalbody = self::get_setting_darkmode_notification_modal_body($identifier);
+                break;
+            case THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_ADAPTS:
+            default:
+                $enabledmessage = get_string($identifier, 'theme_boost_union');
+                $disabledmessage = get_string('settingdarkmodenotificationdisabled', 'theme_boost_union');
+                $modalbody = null;
+                break;
+        }
+
+        // Pick the title and the message.
+        if ($darkmodeenabled == true) {
+            $title = get_string('settingdarkmodenotificationtitle', 'theme_boost_union');
+            $message = $enabledmessage;
+        } else {
+            $title = get_string('settingdarkmodenotificationtitlepossible', 'theme_boost_union');
+            $message = $disabledmessage;
+        }
+
+        // Initialize actions.
+        $actionshtml = [];
+
+        // Info.
+        // The info action icon opens a modal which explains all relevant details about the behaviour of the setting
+        // in dark mode. It is only shown if there is a modal body and if the colour modes are enabled.
+        if ($darkmodeenabled == true && $modalbody !== null) {
+            $actionshtml[] = $OUTPUT->action_icon(
+                '#',
+                new \core\output\pix_icon(
+                    'info',
+                    get_string('settingdarkmodenotificationactioninfo', 'theme_boost_union'),
+                    'theme_boost_union'
+                ),
+                null,
+                [
+                    'class' => 'action-info py-0 ps-0 ms-0 me-0',
+                    'data-action' => 'bumodal',
+                    'data-title' => get_string('settingdarkmodenotificationtitle', 'theme_boost_union'),
+                    'data-body' => $modalbody,
+                    'role' => 'button',
+                ]
+            );
+
+            // Ensure the modal JS is included.
+            self::ensure_modal_js();
+        }
+
+        // Action for the dark mode settings.
+        // The action link points to the admin search which searches for the 'theme-boost-union-darkmodestatus' CSS class
+        // of the dark mode status indicator. This way, the dark mode heading from the "General settings" tab is shown
+        // regardless of the tab which the admin visited last.
+        // The 's' in the search term is deliberately URL-encoded as '%73': The admin search looks for the search term
+        // in the HTML code of the setting descriptions. If the search term was written literally in this link,
+        // every setting which shows this notification would be found by the search as well.
+        // For the same reason, the action link is not composed with $OUTPUT->action_icon() like the info action icon:
+        // \core\url would decode the URL-encoded character again. However, the CSS classes and the structure of the action
+        // link are the same as the ones which $OUTPUT->action_icon() produces to make sure that all action icons look alike.
+        $actionshtml[] = \core\output\html_writer::link(
+            $CFG->wwwroot . '/admin/search.php?query=darkmode%73tatus',
+            $OUTPUT->pix_icon('darkmode', '', 'theme_boost_union'),
+            [
+                'class' => 'action-darkmode py-0 ms-0 me-0 pe-0 mx-1 p-1 btn btn-link icon-no-margin',
+                'title' => get_string('settingdarkmodenotificationactionsettings', 'theme_boost_union'),
+                'aria-label' => get_string('settingdarkmodenotificationactionsettings', 'theme_boost_union'),
+                'role' => 'button',
+            ]
+        );
+        $actionshtml = \core\output\html_writer::span(join('', $actionshtml), 'settings-actions');
 
         // Render notification body with mustache template.
         $content = $OUTPUT->render_from_template('theme_boost_union/settingdarkmodenotification', [
-            'darkmodeenabled' => \theme_boost\colour_mode::is_enabled(),
+            'title' => $title,
             'message' => $message,
+            'actionshtml' => $actionshtml,
         ]);
 
         // Render as info notification, the same way as the setting override notification.
@@ -633,6 +799,59 @@ class settings {
             'message' => $content,
             'closebutton' => false,
         ]);
+    }
+
+    /**
+     * Helper function to build the title of a dark mode setting.
+     * A dark mode setting does not have a title string on its own, it re-uses the title of its light mode counterpart
+     * and appends a dark mode suffix to it.
+     *
+     * @param string $identifier The string identifier of the title of the light mode setting.
+     * @return string The title of the dark mode setting.
+     */
+    public static function get_setting_darkmode_title(string $identifier): string {
+        return get_string('settingdarkmodetitlesuffix', 'theme_boost_union', get_string($identifier, 'theme_boost_union'));
+    }
+
+    /**
+     * Helper function to render the button and the status indicator of a setting which Boost Union inherits from Boost.
+     *
+     * Boost Union does not re-implement some settings of Boost (like the dark mode or the theme presets), but shows
+     * a button which leads the admin to the particular setting in Boost. Next to this button, a status indicator shows
+     * the current value of the setting in Boost as badge. The button and the status indicator are shown as input group.
+     *
+     * @param \core\url $url The URL of the setting in Boost which the button leads to.
+     * @param string $buttonlabel The label of the button.
+     * @param string $statusidentifier The identifier of the string which holds the status text. The string gets the badge
+     *                                 as its {$a} placeholder.
+     * @param string $badgelabel The label of the badge, i.e. the current value of the setting in Boost.
+     * @param string $badgeclass The CSS class which colors the badge (e.g. 'text-bg-success').
+     * @param string $statusclass The CSS class which identifies the status indicator.
+     * @return string The HTML for the button and the status indicator.
+     */
+    public static function render_setting_inherited_status(
+        \core\url $url,
+        string $buttonlabel,
+        string $statusidentifier,
+        string $badgelabel,
+        string $badgeclass,
+        string $statusclass
+    ): string {
+        // Compose the badge and the status indicator.
+        $badge = \core\output\html_writer::span(s($badgelabel), 'badge ' . $badgeclass . ' ms-1');
+        $status = \core\output\html_writer::span(
+            get_string($statusidentifier, 'theme_boost_union', $badge),
+            $statusclass . ' input-group-text border-secondary'
+        );
+
+        // Compose the button.
+        // We would love to use $OUTPUT->single_button($url, ...) here, but this results in the fact
+        // that the settings page redirects to the Boost Core settings after saving for an unknown reason.
+        $button = \core\output\html_writer::link($url, $buttonlabel, ['class' => 'btn btn-secondary']);
+
+        // Show the button and the status indicator as input group.
+        // The input group is built with a span element as it is rendered within a paragraph (the setting description).
+        return \core\output\html_writer::span($button . $status, 'input-group d-inline-flex w-auto my-3');
     }
 
     /**
