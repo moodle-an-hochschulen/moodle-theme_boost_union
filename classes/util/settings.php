@@ -629,11 +629,11 @@ class settings {
         $sections = [
             'logo' => [
                 'headinggeneral' => ['samelevel', 'flavourfallback'],
-                'headingbehaviour' => ['logofallback'],
+                'headingbehaviour' => ['logofallback', 'logodimensions'],
             ],
             'logocompact' => [
                 'headinggeneral' => ['samelevel', 'flavourfallback'],
-                'headingbehaviour' => ['logofallback', 'logocompactemail'],
+                'headingbehaviour' => ['logofallback', 'logodimensions', 'logocompactemail'],
             ],
             'brandcolor' => [
                 'headinggeneral' => ['colorpurpose', 'samelevel', 'flavourfallback'],

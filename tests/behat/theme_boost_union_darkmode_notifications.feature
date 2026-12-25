@@ -118,6 +118,7 @@ Feature: Supporting the dark mode of Moodle core in the theme_boost_union plugin
       | setting               | details                                                                                                                                            |
       | logo                  | If you do not upload a dark mode logo, the logo from the light mode setting remains visible in dark mode.                                          |
       | logocompact           | Emails and LTI registrations always use the compact logo from the light mode setting, regardless of the color mode.                                |
+      | logocompact           | Ideally, you upload a dark mode version of the very same logo, or at least a logo with identical dimensions.                                       |
       | brandcolor            | Moodle core automatically lightens the color of the light mode setting until it is readable on dark backgrounds.                                   |
       | brandcolor            | The primary buttons are solidly colored areas as well, so they do not follow the dark mode brand color.                                            |
       | linkcolor             | Only for the hover color of links, the dark mode link color which you set is still lightened if necessary to remain visible.                       |
