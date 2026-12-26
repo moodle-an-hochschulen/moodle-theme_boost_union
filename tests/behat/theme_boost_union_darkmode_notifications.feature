@@ -11,12 +11,11 @@ Feature: Supporting the dark mode of Moodle core in the theme_boost_union plugin
       | enablecolourmodes | 0     | theme_boost |
     And I log in as "admin"
     When I navigate to "Appearance > Boost Union > Look" in site administration
-    And I click on "Site branding" "link" in the "#adminsettings .nav-tabs" "css_element"
+    And I click on "<tab>" "link" in the "#adminsettings .nav-tabs" "css_element"
     Then I should see "Possible Dark mode support" in the "#admin-<setting> .theme-boost-union-settingdarkmodenotification" "css_element"
     And I should see "<message>" in the "#admin-<setting> .theme-boost-union-settingdarkmodenotification" "css_element"
     And I should not see "<othermessage>" in the "#admin-<setting> .theme-boost-union-settingdarkmodenotification" "css_element"
     And I should not see "<enabledmessage>" in the "#admin-<setting> .theme-boost-union-settingdarkmodenotification" "css_element"
-    And ".theme-boost-union-settingdarkmodenotification" "css_element" should appear before ".theme-boost-union-settingoverridenotification" "css_element" in the "#admin-<setting>" "css_element"
     And ".action-info" "css_element" should not exist in the "#admin-<setting> .theme-boost-union-settingdarkmodenotification" "css_element"
     And ".action-darkmode" "css_element" should exist in the "#admin-<setting> .theme-boost-union-settingdarkmodenotification" "css_element"
     When I click on ".action-darkmode" "css_element" in the "#admin-<setting> .theme-boost-union-settingdarkmodenotification" "css_element"
@@ -26,10 +25,13 @@ Feature: Supporting the dark mode of Moodle core in the theme_boost_union plugin
 
     # A setting which just adapts its behaviour in dark mode shows another message than a setting which can be diversified for dark mode.
     Examples:
-      | setting          | message                                                                | othermessage                                                           | enabledmessage                                                                                        |
-      | navbarcolor      | This setting adapts its behaviour as soon as the dark mode is enabled. | This setting can be diversified as soon as the dark mode is enabled.   | In the dark color mode of Moodle core, the navbar is always shown dark, regardless of this setting.   |
-      | brandedgraytones | This setting adapts its behaviour as soon as the dark mode is enabled. | This setting can be diversified as soon as the dark mode is enabled.   | In the dark color mode of Moodle core, the gray tones are branded as well if this setting is enabled. |
-      | brandcolor       | This setting can be diversified as soon as the dark mode is enabled.   | This setting adapts its behaviour as soon as the dark mode is enabled. | This setting has a dark mode variant which lets you set a different value for dark mode.              |
+      | setting                      | tab               | message                                                                | othermessage                                                           | enabledmessage                                                                                                          |
+      | navbarcolor                  | Site branding     | This setting adapts its behaviour as soon as the dark mode is enabled. | This setting can be diversified as soon as the dark mode is enabled.   | In the dark color mode of Moodle core, the navbar is always shown dark, regardless of this setting.                     |
+      | brandedgraytones             | Site branding     | This setting adapts its behaviour as soon as the dark mode is enabled. | This setting can be diversified as soon as the dark mode is enabled.   | In the dark color mode of Moodle core, the gray tones are branded as well if this setting is enabled.                   |
+      | brandcolor                   | Site branding     | This setting can be diversified as soon as the dark mode is enabled.   | This setting adapts its behaviour as soon as the dark mode is enabled. | This setting has a dark mode variant which lets you set a different value for dark mode.                                |
+      | calendareventcolormaincourse | Calendar branding | This setting adapts its behaviour as soon as the dark mode is enabled. | This setting can be diversified as soon as the dark mode is enabled.   | In the dark color mode of Moodle core, this color is used as it is and the text on it is kept dark.                     |
+      | calendareventcolorborderuser | Calendar branding | This setting adapts its behaviour as soon as the dark mode is enabled. | This setting can be diversified as soon as the dark mode is enabled.   | Thus, please choose a color which is visible on a light as well as on a dark page background.                           |
+      | calendariconscolor           | Calendar branding | This setting adapts its behaviour as soon as the dark mode is enabled. | This setting can be diversified as soon as the dark mode is enabled.   | As these icons are shown on the main colors of the calendar event types which are used as they are in dark mode as well |
 
   @javascript
   Scenario Outline: Show and use the dark mode support notification if the colour modes are enabled
@@ -38,12 +40,11 @@ Feature: Supporting the dark mode of Moodle core in the theme_boost_union plugin
       | enablecolourmodes | 1     | theme_boost |
     And I log in as "admin"
     When I navigate to "Appearance > Boost Union > Look" in site administration
-    And I click on "Site branding" "link" in the "#adminsettings .nav-tabs" "css_element"
+    And I click on "<tab>" "link" in the "#adminsettings .nav-tabs" "css_element"
     Then I should see "Dark mode support" in the "#admin-<setting> .theme-boost-union-settingdarkmodenotification" "css_element"
     And I should not see "Possible Dark mode support" in the "#admin-<setting> .theme-boost-union-settingdarkmodenotification" "css_element"
     And I should see "<message>" in the "#admin-<setting> .theme-boost-union-settingdarkmodenotification" "css_element"
     And I should not see "<disabledmessage>" in the "#admin-<setting> .theme-boost-union-settingdarkmodenotification" "css_element"
-    And ".theme-boost-union-settingdarkmodenotification" "css_element" should appear before ".theme-boost-union-settingoverridenotification" "css_element" in the "#admin-<setting>" "css_element"
     And ".action-info" "css_element" <infoshould> exist in the "#admin-<setting> .theme-boost-union-settingdarkmodenotification" "css_element"
     And ".action-darkmode" "css_element" should exist in the "#admin-<setting> .theme-boost-union-settingdarkmodenotification" "css_element"
     When I click on ".action-darkmode" "css_element" in the "#admin-<setting> .theme-boost-union-settingdarkmodenotification" "css_element"
@@ -53,10 +54,25 @@ Feature: Supporting the dark mode of Moodle core in the theme_boost_union plugin
 
     # A setting which just adapts its behaviour in dark mode shows another message than a setting which can be diversified for dark mode.
     Examples:
-      | setting          | message                                                                                               | disabledmessage                                                        | infoshould |
-      | navbarcolor      | In the dark color mode of Moodle core, the navbar is always shown dark, regardless of this setting.   | This setting adapts its behaviour as soon as the dark mode is enabled. | should not |
-      | brandedgraytones | In the dark color mode of Moodle core, the gray tones are branded as well if this setting is enabled. | This setting adapts its behaviour as soon as the dark mode is enabled. | should not |
-      | brandcolor       | This setting has a dark mode variant which lets you set a different value for dark mode.              | This setting can be diversified as soon as the dark mode is enabled.   | should     |
+      | setting                      | tab               | message                                                                                                                 | disabledmessage                                                        | infoshould |
+      | navbarcolor                  | Site branding     | In the dark color mode of Moodle core, the navbar is always shown dark, regardless of this setting.                     | This setting adapts its behaviour as soon as the dark mode is enabled. | should not |
+      | brandedgraytones             | Site branding     | In the dark color mode of Moodle core, the gray tones are branded as well if this setting is enabled.                   | This setting adapts its behaviour as soon as the dark mode is enabled. | should not |
+      | brandcolor                   | Site branding     | This setting has a dark mode variant which lets you set a different value for dark mode.                                | This setting can be diversified as soon as the dark mode is enabled.   | should     |
+      | calendareventcolormaincourse | Calendar branding | In the dark color mode of Moodle core, this color is used as it is and the text on it is kept dark.                     | This setting adapts its behaviour as soon as the dark mode is enabled. | should not |
+      | calendareventcolorborderuser | Calendar branding | Thus, please choose a color which is visible on a light as well as on a dark page background.                           | This setting adapts its behaviour as soon as the dark mode is enabled. | should not |
+      | calendariconscolor           | Calendar branding | As these icons are shown on the main colors of the calendar event types which are used as they are in dark mode as well | This setting adapts its behaviour as soon as the dark mode is enabled. | should not |
+
+  Scenario Outline: Show the dark mode support notification above the setting override notification
+    Given I log in as "admin"
+    # Without JavaScript, the content of all tabs is part of the page, so the tab does not need to be opened.
+    When I navigate to "Appearance > Boost Union > Look" in site administration
+    Then ".theme-boost-union-settingdarkmodenotification" "css_element" should appear before ".theme-boost-union-settingoverridenotification" "css_element" in the "#admin-<setting>" "css_element"
+
+    Examples:
+      | setting          |
+      | navbarcolor      |
+      | brandedgraytones |
+      | brandcolor       |
 
   @javascript
   Scenario Outline: Show different messages in the dark mode support notifications of a light mode setting and its dark mode variant
