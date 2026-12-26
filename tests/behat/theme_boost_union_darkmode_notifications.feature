@@ -26,9 +26,10 @@ Feature: Supporting the dark mode of Moodle core in the theme_boost_union plugin
 
     # A setting which just adapts its behaviour in dark mode shows another message than a setting which can be diversified for dark mode.
     Examples:
-      | setting     | message                                                                | othermessage                                                           | enabledmessage                                                                                      |
-      | navbarcolor | This setting adapts its behaviour as soon as the dark mode is enabled. | This setting can be diversified as soon as the dark mode is enabled.   | In the dark color mode of Moodle core, the navbar is always shown dark, regardless of this setting. |
-      | brandcolor  | This setting can be diversified as soon as the dark mode is enabled.   | This setting adapts its behaviour as soon as the dark mode is enabled. | This setting has a dark mode variant which lets you set a different value for dark mode.            |
+      | setting          | message                                                                | othermessage                                                           | enabledmessage                                                                                        |
+      | navbarcolor      | This setting adapts its behaviour as soon as the dark mode is enabled. | This setting can be diversified as soon as the dark mode is enabled.   | In the dark color mode of Moodle core, the navbar is always shown dark, regardless of this setting.   |
+      | brandedgraytones | This setting adapts its behaviour as soon as the dark mode is enabled. | This setting can be diversified as soon as the dark mode is enabled.   | In the dark color mode of Moodle core, the gray tones are branded as well if this setting is enabled. |
+      | brandcolor       | This setting can be diversified as soon as the dark mode is enabled.   | This setting adapts its behaviour as soon as the dark mode is enabled. | This setting has a dark mode variant which lets you set a different value for dark mode.              |
 
   @javascript
   Scenario Outline: Show and use the dark mode support notification if the colour modes are enabled
@@ -52,9 +53,10 @@ Feature: Supporting the dark mode of Moodle core in the theme_boost_union plugin
 
     # A setting which just adapts its behaviour in dark mode shows another message than a setting which can be diversified for dark mode.
     Examples:
-      | setting     | message                                                                                             | disabledmessage                                                        | infoshould |
-      | navbarcolor | In the dark color mode of Moodle core, the navbar is always shown dark, regardless of this setting. | This setting adapts its behaviour as soon as the dark mode is enabled. | should not |
-      | brandcolor  | This setting has a dark mode variant which lets you set a different value for dark mode.            | This setting can be diversified as soon as the dark mode is enabled.   | should     |
+      | setting          | message                                                                                               | disabledmessage                                                        | infoshould |
+      | navbarcolor      | In the dark color mode of Moodle core, the navbar is always shown dark, regardless of this setting.   | This setting adapts its behaviour as soon as the dark mode is enabled. | should not |
+      | brandedgraytones | In the dark color mode of Moodle core, the gray tones are branded as well if this setting is enabled. | This setting adapts its behaviour as soon as the dark mode is enabled. | should not |
+      | brandcolor       | This setting has a dark mode variant which lets you set a different value for dark mode.              | This setting can be diversified as soon as the dark mode is enabled.   | should     |
 
   @javascript
   Scenario Outline: Show different messages in the dark mode support notifications of a light mode setting and its dark mode variant

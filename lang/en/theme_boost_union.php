@@ -285,6 +285,7 @@ $string['brandcolor_desc'] = 'The primary brand color. It is used for accent and
 // ... ... Setting: Use branded gray tones.
 $string['brandedgraytones'] = 'Use branded gray tones';
 $string['brandedgraytones_desc'] = 'With this setting, the Bootstrap gray tones used throughout the theme are derived from the primary brand color instead of neutral grays. This creates a subtle color harmony across all gray elements on the page. Please note: This setting only takes effect if a primary brand color is configured above.';
+$string['brandedgraytones_darkmode'] = 'In the dark color mode of Moodle core, the gray tones are branded as well if this setting is enabled. They are always derived from the primary brand color of the light mode, even if a dark mode brand color is set.';
 // ... Section: Link colors.
 $string['linkcolorsheading'] = 'Link colors';
 // ... ... Setting: Link brand color.
