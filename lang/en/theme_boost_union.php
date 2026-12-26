@@ -402,14 +402,17 @@ $string['calendareventcolorsheading'] = 'Calendar event type: {$a}';
 // ... ... Setting: Main color of the calendar event.
 $string['calendareventcolormainsetting'] = 'Main color of the calendar event type "{$a}"';
 $string['calendareventcolormainsetting_desc'] = 'The main color of the calendar event type "{$a}" which is used for icons and backgrounds.';
+$string['calendareventcolormainsetting_darkmode'] = 'In the dark color mode of Moodle core, this color is used as it is and the text on it is kept dark. Thus, please choose a color which works with a dark text.';
 // ... ... Setting: Border color of the calendar event.
 $string['calendareventcolorbordersetting'] = 'Border color of the calendar event type "{$a}"';
 $string['calendareventcolorbordersetting_desc'] = 'The color of the calendar event type "{$a}" which is used for borders.';
+$string['calendareventcolorbordersetting_darkmode'] = 'In the dark color mode of Moodle core, this color is used as it is. Thus, please choose a color which is visible on a light as well as on a dark page background.';
 // ... Section: General calendar branding.
 $string['calendarbrandingheading'] = 'General calendar branding';
 // ... ... Setting: Calendar icon colors.
 $string['calendariconscolorsetting'] = 'Calendar icon colors';
 $string['calendariconscolorsetting_desc'] = 'The color of some icons which are used in the calendar views. The default color is blue, but this might clash with the calendar branding colors which you might set above.';
+$string['calendariconscolorsetting_darkmode'] = 'In the dark color mode of Moodle core, this color is used as it is. As these icons are shown on the main colors of the calendar event types which are used as they are in dark mode as well, the icons look the same in both color modes.';
 
 // Settings: Login page tab.
 $string['loginpagetab'] = 'Login page';

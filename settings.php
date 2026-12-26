@@ -1249,6 +1249,10 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
                 get_string('calendareventtype' . $type, 'theme_boost_union', null, true),
                 true
             );
+            $description .= settings::render_setting_darkmode_notification(
+                THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_ADAPTS,
+                'calendareventcolormainsetting_darkmode'
+            );
             $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
             $setting->set_updatedcallback('theme_reset_all_caches');
             $tab->add($setting);
@@ -1267,6 +1271,10 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
                 get_string('calendareventtype' . $type, 'theme_boost_union', null, true),
                 true
             );
+            $description .= settings::render_setting_darkmode_notification(
+                THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_ADAPTS,
+                'calendareventcolorbordersetting_darkmode'
+            );
             $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
             $setting->set_updatedcallback('theme_reset_all_caches');
             $tab->add($setting);
@@ -1282,6 +1290,10 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $name = 'theme_boost_union/calendariconscolor';
         $title = get_string('calendariconscolorsetting', 'theme_boost_union', null, true);
         $description = get_string('calendariconscolorsetting_desc', 'theme_boost_union', null, true);
+        $description .= settings::render_setting_darkmode_notification(
+            THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_ADAPTS,
+            'calendariconscolorsetting_darkmode'
+        );
         $setting = new admin_setting_configcolourpicker($name, $title, $description, '');
         $setting->set_updatedcallback('theme_reset_all_caches');
         $tab->add($setting);

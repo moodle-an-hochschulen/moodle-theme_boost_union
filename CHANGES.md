@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-26 - Improvement: Show a dark mode support notification in the calendar color settings which explains how these colors are used in dark mode, resolves #1570.
 * 2026-12-26 - Security: Escape the names of the course contacts in the course listing and in the course header and escape the content of the course details popup properly, as a user who is shown as course contact could inject arbitrary HTML attributes and HTML tags with a crafted name otherwise (stored XSS), resolves #1575.
 * 2026-12-26 - Improvement: Show a dark mode support notification in the "Use branded gray tones" setting which explains that the setting applies to the dark mode as well, resolves #1569.
 * 2026-12-25 - Improvement: Show the currently active theme preset next to the "Set theme preset in Boost" button on the 'Look' settings page, resolves #1568.
