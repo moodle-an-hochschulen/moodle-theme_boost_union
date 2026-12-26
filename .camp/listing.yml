@@ -1,0 +1,26 @@
+name: theme_boost_union
+summary: Boost Union is an advanced Moodle child theme based on Boost. It offers flexible design options, easy branding, optimized navigation and extra footer blocks without requiring any custom code. Activate only features that are relevant to your Moodle site.
+description: |
+  ## Key Features
+
+  - **Motivation:** Boost Union is a theme with many options that can be quickly and easily adapted to your own needs at any time via simply designed interface.
+  - **Custom Branding:** Easily customize colors, logos, favicons, backgrounds, and the advanced course header without editing CSS.
+  - **Enhanced Navigation:** Use Smart menus to adapt navigation bars and menus to your user's needs.
+  - **Extra Design Options:** Add sliders, promo tiles, banners, and custom footers to enhance your course design.
+  - **Accessibility Support:** Let users easily report accessibility issues with course content using the dedicated accessibility feedback form, accessible from every page via a persistent icon. An accessibility statement is also available from the footer.
+
+  ## Standards
+
+  - **Main design principle:** Boost Union does not change anything yet and simply behaves as Boost from Moodle core does. Admins can enable and configure only the theme features they need.
+  - **Customization:** Match the branding color to your facility's design, set different background images for the login page, work with custom fonts, your own logo, favicon, etc.
+  - **Grandchild themes:** That way, you can benefit from all the / only the Boost Union features you need, but you can also add additional local features or settings to your local grandchild theme at the same time.
+  - **Recommendations:** To ensure peak system performance, the recommendations page provides real-time diagnostic checks and tailored setup recommendations.
+  - **Further Information:** Please see README file for details about the usage and features of this plugin.
+
+labels:
+  - fully-free
+category: theme
+links:
+  docs: https://github.com/moodle-an-hochschulen/moodle-theme_boost_union
+  issues: https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/issues
+
