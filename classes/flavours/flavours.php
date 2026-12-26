@@ -334,6 +334,19 @@ class flavours {
     }
 
     /**
+     * Helper method which checks if a flavour with the given ID exists.
+     *
+     * @param int $flavourid The flavour ID.
+     *
+     * @return bool
+     */
+    public static function flavour_exists(int $flavourid): bool {
+        global $DB;
+
+        return $DB->record_exists('theme_boost_union_flavours', ['id' => $flavourid]);
+    }
+
+    /**
      * Helper method to get a config item from the given flavour ID.
      *
      * This method should only be used during the SCSS generation process (where the generated SCSS will be cached afterwards).

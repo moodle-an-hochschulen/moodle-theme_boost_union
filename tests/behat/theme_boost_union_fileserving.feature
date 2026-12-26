@@ -158,3 +158,13 @@ Feature: Serving the files of the theme_boost_union plugin
     When I log in as "user1"
     And I request the course header image "login_bg3.png" of course "C1" directly
     Then I should see "This course is currently unavailable to students"
+
+  Scenario Outline: File serving: Flavour CSS is not served for a flavour which does not exist
+    When I visit "<url>"
+    Then I should see "CSS was not found, sorry."
+
+    Examples:
+      | url                                                                                       |
+      | /theme/boost_union/flavours/styles.php/boost_union/1/999999/all                           |
+      | /theme/boost_union/flavours/styles.php/boost_union/1/999999/editor                        |
+      | /theme/boost_union/flavours/styles_debug.php?theme=boost_union&type=scss&flavourid=999999 |
