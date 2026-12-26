@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-26 - Security: Do not build and store the theme CSS for flavours which do not exist, resolves #1577.
 * 2026-12-25 - Improvement: Show the currently active theme preset next to the "Set theme preset in Boost" button on the 'Look' settings page, resolves #1568.
 * 2026-12-23 - Improvement: Show the dark mode support notification above the setting override notification in the settings and link it with a dedicated action icon to the dark mode section of the Boost Union settings instead of the Boost Core settings.
                Please note: The signature of the helper function \theme_boost_union\util\settings::render_setting_darkmode_notification() changes with this change. Up to now, it expected the message which explains how the setting behaves in dark mode as its only parameter. Now, it expects the type of the dark mode support (one of the THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_* constants) as first parameter and the identifier which picks the texts of the notification as second parameter. Child themes and plugins which call this function have to adapt their calls, otherwise they will fail with a PHP error.

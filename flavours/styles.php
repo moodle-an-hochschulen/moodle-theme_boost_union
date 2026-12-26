@@ -128,6 +128,13 @@ define('NO_UPGRADE_CHECK', true);  // Ignore upgrade check.
 
 require("$CFG->dirroot/lib/setup.php");
 
+// If the flavour does not exist, do not build any CSS for it.
+// This file can be called without login. Otherwise, everybody could make the server compile and store the whole theme CSS
+// again and again just by requesting made-up flavour IDs.
+if (!\theme_boost_union\flavours\flavours::flavour_exists($flavourid)) {
+    css_send_css_not_found();
+}
+
 $theme = theme_config::load($themename);
 $theme->force_svg_use($usesvg);
 $theme->set_rtl_mode(substr($type, -4) === '-rtl');
