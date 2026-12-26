@@ -975,6 +975,13 @@ class core_renderer extends core_renderer_intermediate {
                         }
                     }
 
+                    // Amend the escaped content for the data attributes of the course details popup, if enabled.
+                    if ($header->showcoursepopup) {
+                        $header->popuptitle = course::escape_for_popup_attribute($header->fullname);
+                        $header->popupsummary = course::escape_for_popup_attribute($header->summary);
+                        $header->popupcustomfields = course::escape_for_popup_attribute($header->customfields);
+                    }
+
                     // Amend course progress, if enabled.
                     if ($header->showcourseprogress) {
                         $courseprogress = $courseutil->get_progress();
