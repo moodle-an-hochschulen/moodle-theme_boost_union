@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-26 - Improvement: Show a dark mode support notification in the calendar color settings which explains how these colors are used in dark mode, resolves #1570.
 * 2026-12-26 - Improvement: Show a dark mode support notification in the "Use branded gray tones" setting which explains that the setting applies to the dark mode as well, resolves #1569.
 * 2026-12-25 - Improvement: Show the currently active theme preset next to the "Set theme preset in Boost" button on the 'Look' settings page, resolves #1568.
 * 2026-12-23 - Improvement: Show the dark mode support notification above the setting override notification in the settings and link it with a dedicated action icon to the dark mode section of the Boost Union settings instead of the Boost Core settings.
