@@ -942,6 +942,28 @@ Feature: Configuring the theme_boost_union plugin for the "Category index / site
       | admin    | should      |
 
   @javascript
+  Scenario: Setting: Show details popup in the course listing: Check the content: Course contacts with special characters in the name
+    Given the following config values are set as admin:
+      | config                    | value | plugin            |
+      | courselistingpresentation | cards | theme_boost_union |
+      | courselistinghowpopup     | yes   | theme_boost_union |
+      | courselistingshowcontacts | yes   | theme_boost_union |
+    And the following "users" exist:
+      | username | firstname             | lastname              |
+      | teacher1 | John" data-injected=" | Doe&#60;hr&#62; Smith |
+    And the following "course enrolments" exist:
+      | user     | course | role           |
+      | teacher1 | C1     | editingteacher |
+    When I log in as "student1"
+    And I am on the "CATA" category page
+    Then ".course-card .coursecontacts img" "css_element" should exist
+    And ".course-card .coursecontacts img[data-injected]" "css_element" should not exist
+    And I click on ".course-card .card-footer .popupbutton" "css_element"
+    And I should see "Doe<hr> Smith" in the ".theme_boost_union-coursedetails-modal .coursecontacts .contact" "css_element"
+    And ".theme_boost_union-coursedetails-modal .coursecontacts img[data-injected]" "css_element" should not exist
+    And ".theme_boost_union-coursedetails-modal .coursecontacts hr" "css_element" should not exist
+
+  @javascript
   Scenario: Setting: Show details popup in the course listing: Check the content: Course classification (with all fields selected - no need to test other combinations as the function to fetch the fields is the same as on the cards itself
     Given the following config values are set as admin:
       | config                    | value | plugin            |

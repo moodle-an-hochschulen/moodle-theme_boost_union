@@ -588,6 +588,13 @@ class course_renderer extends course_renderer_intermediate {
             $templatedata['hascustomfields'] = ($templatedata['customfields'] != false);
         }
 
+        // Amend the escaped content for the data attributes of the course details popup, if enabled.
+        if ($templatedata['showcoursepopup']) {
+            $templatedata['popuptitle'] = course::escape_for_popup_attribute($templatedata['fullname']);
+            $templatedata['popupsummary'] = course::escape_for_popup_attribute($templatedata['summary']);
+            $templatedata['popupcustomfields'] = course::escape_for_popup_attribute($templatedata['customfields']);
+        }
+
         // Amend course enrolment icons, if enabled.
         if ($templatedata['showcourseenrolicons']) {
             $courseenrolmenticons = $courseutil->get_enrolment_icons();
