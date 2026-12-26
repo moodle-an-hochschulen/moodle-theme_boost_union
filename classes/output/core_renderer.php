@@ -945,7 +945,11 @@ class core_renderer extends core_renderer_intermediate {
 
                     // Amend course fullname, if enabled.
                     if ($header->showcoursepopup) {
-                        $header->fullname = $courselistelement->fullname;
+                        $header->fullname = format_string(
+                            $courselistelement->fullname,
+                            true,
+                            ['context' => \context_course::instance($courselistelement->id)]
+                        );
                     }
 
                     // Amend course category, if enabled.

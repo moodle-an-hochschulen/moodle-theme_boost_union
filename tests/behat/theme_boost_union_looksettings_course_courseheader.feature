@@ -881,6 +881,25 @@ Feature: Configuring the theme_boost_union plugin for the "Course header" sectio
     And ".theme_boost_union-coursedetails-modal .coursecontacts img[data-injected]" "css_element" should not exist
     And ".theme_boost_union-coursedetails-modal .coursecontacts hr" "css_element" should not exist
 
+  @javascript
+  Scenario: Setting: Course header - Show course popup button in the course header: HTML tags in the name of the course
+    Given the following config values are set as admin:
+      | config                  | value  | plugin            |
+      | courseheaderenabled     | yes    | theme_boost_union |
+      | courseheaderimagesource | global | theme_boost_union |
+      | courseheadershowpopup   | yes    | theme_boost_union |
+    And the following "theme_boost_union > setting file" exists:
+      | filearea | courseheaderimageglobal                        |
+      | filepath | theme/boost_union/tests/fixtures/login_bg1.png |
+    And the following "courses" exist:
+      | fullname                   | shortname |
+      | Biology & <u>Chemistry</u> | C9        |
+    When I log in as "admin"
+    And I am on the "C9" "Course" page
+    And I click on ".courseheadericonsbar .popupbutton" "css_element"
+    Then I should see "Biology & Chemistry" in the ".modal-dialog .modal-title" "css_element"
+    And ".modal-dialog .modal-title u" "css_element" should not exist
+
   # We do not check the content of the popup here as there, the same data as on the course category overview
   # page is used and that is already tested in theme_boost_union_looksettings_categoryindexsitehome.feature
   # Scenario: Setting: Course header - Show course popup button in the course header: Check the content
