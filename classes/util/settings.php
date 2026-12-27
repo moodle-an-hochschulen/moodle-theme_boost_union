@@ -635,6 +635,10 @@ class settings {
                 'headinggeneral' => ['samelevel', 'flavourfallback'],
                 'headingbehaviour' => ['logofallback', 'logodimensions', 'logocompactemail'],
             ],
+            'backgroundimage' => [
+                'headinggeneral' => ['samelevel', 'flavourfallback'],
+                'headingbehaviour' => ['backgroundimagefallback', 'backgroundimageposition'],
+            ],
             'brandcolor' => [
                 'headinggeneral' => ['colorpurpose', 'samelevel', 'flavourfallback'],
                 'headingtexts' => ['brandcolorusage', 'colorexact', 'brandcolorexceptions', 'colorlightened'],

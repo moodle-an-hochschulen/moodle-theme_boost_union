@@ -213,6 +213,21 @@ class flavour_edit_form extends \moodleform {
         );
         $mform->addHelpButton('flavours_look_backgroundimage', 'flavoursbackgroundimage', 'theme_boost_union');
 
+        // Add dark mode backgroundimage as filemanager element.
+        $mform->addElement(
+            'filemanager',
+            'flavours_look_backgroundimagedarkmode',
+            \theme_boost_union\util\settings::get_setting_darkmode_title('backgroundimagesetting'),
+            null,
+            [
+                'subdirs' => 0,
+                'maxfiles' => 1,
+                'accepted_types' => 'web_image',
+                'return_types' => FILE_INTERNAL,
+            ]
+        );
+        $mform->addHelpButton('flavours_look_backgroundimagedarkmode', 'flavoursbackgroundimage', 'theme_boost_union');
+
         // Add background image position select element.
         $backgroundimagepositionoptions = [
                 THEME_BOOST_UNION_SETTING_SELECT_NOCHANGE =>

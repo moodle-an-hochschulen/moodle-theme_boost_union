@@ -107,6 +107,7 @@ switch ($action) {
             $data->look_logocompactdarkmode = null;
             $data->look_favicon = null;
             $data->look_backgroundimage = null;
+            $data->look_backgroundimagedarkmode = null;
 
             // Insert the submitted data into the database table.
             $id = $DB->insert_record('theme_boost_union_flavours', $data);
@@ -160,6 +161,14 @@ switch ($action) {
                 $id,
                 ['subdirs' => 0, 'maxfiles' => 1]
             );
+            file_save_draft_area_files(
+                $data->flavours_look_backgroundimagedarkmode,
+                $context->id,
+                'theme_boost_union',
+                'flavours_look_backgroundimagedarkmode',
+                $id,
+                ['subdirs' => 0, 'maxfiles' => 1]
+            );
 
             // Get the files again to remember the filenames (and ignore the dot folder in the filearea).
             $looklogofilename = \theme_boost_union\flavours\flavours::get_filename('look_logo', $id);
@@ -168,6 +177,8 @@ switch ($action) {
             $looklogocompactdarkmodefilename = \theme_boost_union\flavours\flavours::get_filename('look_logocompactdarkmode', $id);
             $faviconfilename = \theme_boost_union\flavours\flavours::get_filename('look_favicon', $id);
             $backgroundimagefilename = \theme_boost_union\flavours\flavours::get_filename('look_backgroundimage', $id);
+            $backgroundimagedarkmodefilename =
+                \theme_boost_union\flavours\flavours::get_filename('look_backgroundimagedarkmode', $id);
 
             // Update the database record to include the file names.
             $updaterecord = $DB->get_record('theme_boost_union_flavours', ['id' => $id]);
@@ -177,6 +188,7 @@ switch ($action) {
             $updaterecord->look_logocompactdarkmode = $looklogocompactdarkmodefilename;
             $updaterecord->look_favicon = $faviconfilename;
             $updaterecord->look_backgroundimage = $backgroundimagefilename;
+            $updaterecord->look_backgroundimagedarkmode = $backgroundimagedarkmodefilename;
             $DB->update_record('theme_boost_union_flavours', $updaterecord);
 
             // Reset theme cache.
@@ -284,6 +296,14 @@ switch ($action) {
                 $data->id,
                 ['subdirs' => 0, 'maxfiles' => 1]
             );
+            file_save_draft_area_files(
+                $data->flavours_look_backgroundimagedarkmode,
+                $context->id,
+                'theme_boost_union',
+                'flavours_look_backgroundimagedarkmode',
+                $data->id,
+                ['subdirs' => 0, 'maxfiles' => 1]
+            );
 
             // Get the files again to remember the filenames (and ignore the dot folder in the filearea).
             $looklogofilename = \theme_boost_union\flavours\flavours::get_filename('look_logo', $id);
@@ -292,6 +312,8 @@ switch ($action) {
             $looklogocompactdarkmodefilename = \theme_boost_union\flavours\flavours::get_filename('look_logocompactdarkmode', $id);
             $faviconfilename = \theme_boost_union\flavours\flavours::get_filename('look_favicon', $id);
             $backgroundimagefilename = \theme_boost_union\flavours\flavours::get_filename('look_backgroundimage', $id);
+            $backgroundimagedarkmodefilename =
+                \theme_boost_union\flavours\flavours::get_filename('look_backgroundimagedarkmode', $id);
 
             // Update the database record to include the file names.
             $updaterecord = $DB->get_record('theme_boost_union_flavours', ['id' => $id]);
@@ -301,6 +323,7 @@ switch ($action) {
             $updaterecord->look_logocompactdarkmode = $looklogocompactdarkmodefilename;
             $updaterecord->look_favicon = $faviconfilename;
             $updaterecord->look_backgroundimage = $backgroundimagefilename;
+            $updaterecord->look_backgroundimagedarkmode = $backgroundimagedarkmodefilename;
             $DB->update_record('theme_boost_union_flavours', $updaterecord);
 
             // Reset theme cache.
@@ -332,6 +355,7 @@ switch ($action) {
             $looklogocompactdarkmodedraftitemid = file_get_submitted_draft_itemid('flavours_look_logocompactdarkmode');
             $favicondraftitemid = file_get_submitted_draft_itemid('flavours_look_favicon');
             $backgroundimagedraftitemid = file_get_submitted_draft_itemid('flavours_look_backgroundimage');
+            $backgroundimagedarkmodedraftitemid = file_get_submitted_draft_itemid('flavours_look_backgroundimagedarkmode');
             file_prepare_draft_area(
                 $looklogodraftitemid,
                 $context->id,
@@ -380,12 +404,21 @@ switch ($action) {
                 $id,
                 ['subdirs' => 0, 'maxfiles' => 1]
             );
+            file_prepare_draft_area(
+                $backgroundimagedarkmodedraftitemid,
+                $context->id,
+                'theme_boost_union',
+                'flavours_look_backgroundimagedarkmode',
+                $id,
+                ['subdirs' => 0, 'maxfiles' => 1]
+            );
             $flavour->flavours_look_logo = $looklogodraftitemid;
             $flavour->flavours_look_logodarkmode = $looklogodarkmodedraftitemid;
             $flavour->flavours_look_logocompact = $looklogocompactdraftitemid;
             $flavour->flavours_look_logocompactdarkmode = $looklogocompactdarkmodedraftitemid;
             $flavour->flavours_look_favicon = $favicondraftitemid;
             $flavour->flavours_look_backgroundimage = $backgroundimagedraftitemid;
+            $flavour->flavours_look_backgroundimagedarkmode = $backgroundimagedarkmodedraftitemid;
 
             // Gather the data for the form.
             $flavour->description = [
@@ -443,6 +476,7 @@ switch ($action) {
             $fs->delete_area_files($context->id, 'theme_boost_union', 'flavours_look_logocompactdarkmode', $data->id);
             $fs->delete_area_files($context->id, 'theme_boost_union', 'flavours_look_favicon', $data->id);
             $fs->delete_area_files($context->id, 'theme_boost_union', 'flavours_look_backgroundimage', $data->id);
+            $fs->delete_area_files($context->id, 'theme_boost_union', 'flavours_look_backgroundimagedarkmode', $data->id);
 
             // Delete fallback sheet. And delete them all because they get generated on building the all.css.
             fulldelete($CFG->tempdir . '/theme/boost_union/');
