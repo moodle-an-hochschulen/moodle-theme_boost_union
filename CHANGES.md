@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-27 - Bugfix: The flavour background image was shown on small screens (below 768px) while the global background image is not shown there, resolves #1581.
 * 2026-12-22 - Glitch: The default value and the parameter type of the card overflow behaviour setting in the smart menu edit form were set for a misspelled element name and did not have any effect, resolves #1562.
 * 2026-12-22 - Tests: Resolve the card overflow behaviour of smart menus in the Behat generator by its label again and remove an unused Examples column in the smart menu presentation tests, resolves #1562.
 * 2026-12-22 - Tests: Delete the course image in the Behat scenario for the "Adopt course image" button with single steps instead of the Moodle core Behat step which deletes a file from a filemanager, as the core step failed randomly because it clicked the "Yes" button in the confirmation modal before the modal was shown completely. This is a workaround until MDL-91067 is fixed in Moodle core, resolves #1558.
