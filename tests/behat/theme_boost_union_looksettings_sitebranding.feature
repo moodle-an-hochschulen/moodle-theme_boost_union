@@ -128,9 +128,9 @@ Feature: Configuring the theme_boost_union plugin for the "Site branding" tab on
     And I reload the page
     # Boost core shows the background image only on screens which are at least 768px wide.
     # This is Boost core behaviour which Boost Union does not change, but which the flavour background image relies on.
-    And I change viewport size to "767x1024"
+    And I change viewport size to "mobile"
     Then DOM element "body" should have computed style "background-image" "none"
-    And I change viewport size to "768x1024"
+    And I change viewport size to "large"
     And DOM element "body" should have background image with file name "login_bg1.png"
 
   @javascript
