@@ -118,6 +118,22 @@ Feature: Configuring the theme_boost_union plugin for the "Site branding" tab on
     And DOM element "body" should have background image with file name "login_bg1.png"
 
   @javascript
+  Scenario: Setting: Background image - Upload a background image (and do not show it on small screens).
+    Given the following "theme_boost_union > setting files" exist:
+      | filearea        | filepath                                       |
+      | backgroundimage | theme/boost_union/tests/fixtures/login_bg1.png |
+    And the theme cache is purged and the theme is reloaded
+    When I am on site homepage
+    # Reloading the page is necessary to ensure that the background image is applied, as sometimes it might not appear on the first load due to caching.
+    And I reload the page
+    # Boost core shows the background image only on screens which are at least 768px wide.
+    # This is Boost core behaviour which Boost Union does not change, but which the flavour background image relies on.
+    And I change viewport size to "767x1024"
+    Then DOM element "body" should have computed style "background-image" "none"
+    And I change viewport size to "768x1024"
+    And DOM element "body" should have background image with file name "login_bg1.png"
+
+  @javascript
   Scenario: Setting: Background image - Do not upload a background image (countercheck).
     When I am on site homepage
     Then DOM element "body" should have computed style "background-image" "none"

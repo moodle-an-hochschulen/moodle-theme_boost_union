@@ -153,6 +153,26 @@ Feature: Configuring the theme_boost_union plugin on the "Flavours" page, applyi
     And DOM element "body" should have background image with file name "login_bg2.png"
 
   @javascript
+  Scenario: Flavours: Background image - Upload a background image (and do not show it on small screens, just like the global background image)
+    Given the following "theme_boost_union > setting files" exist:
+      | filearea        | filepath                                       |
+      | backgroundimage | theme/boost_union/tests/fixtures/login_bg1.png |
+    And the following "theme_boost_union > flavours" exist:
+      | title                | applytocategories_ids |
+      | My shiny new flavour | CAT1                  |
+    And the following "theme_boost_union > flavour files" exist:
+      | flavour              | filearea                      | filepath                                       |
+      | My shiny new flavour | flavours_look_backgroundimage | theme/boost_union/tests/fixtures/login_bg2.png |
+    When I log in as "admin"
+    And I am on "Course 1" course homepage
+    # Boost core shows the global background image only on screens which are at least 768px wide.
+    # The flavour background image has to behave the same way.
+    And I change viewport size to "767x1024"
+    Then DOM element "body" should have computed style "background-image" "none"
+    And I change viewport size to "768x1024"
+    And DOM element "body" should have background image with file name "login_bg2.png"
+
+  @javascript
   Scenario: Flavours: Background image - Do not upload a background image (with a global background image being served properly)
     Given the following "theme_boost_union > setting files" exist:
       | filearea        | filepath                                       |
