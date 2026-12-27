@@ -165,6 +165,23 @@ Feature: Configuring the theme_boost_union plugin for the "Site branding" tab on
     Then DOM element "body" should have computed style "background-size" "cover"
     And DOM element "body" should have background image with file name "login_bg1.png"
 
+  @javascript @_file_upload
+  Scenario: Setting: Background image - Upload a background image (and do not show it on small screens).
+    When I log in as "admin"
+    And Behat debugging is disabled
+    And I navigate to "Appearance > Boost Union > Look" in site administration
+    And I click on "Site branding" "link" in the "#adminsettings .nav-tabs" "css_element"
+    And I upload "theme/boost_union/tests/fixtures/login_bg1.png" file to "Background image" filemanager
+    And I press "Save changes"
+    And Behat debugging is enabled
+    And I am on site homepage
+    # Boost core shows the background image only on screens which are at least 768px wide.
+    # This is Boost core behaviour which Boost Union does not change, but which the flavour background image relies on.
+    And I change viewport size to "767x1024"
+    Then DOM element "body" should have computed style "background-image" "none"
+    And I change viewport size to "768x1024"
+    And DOM element "body" should have background image with file name "login_bg1.png"
+
   @javascript
   Scenario: Setting: Background image - Do not upload a background image (countercheck).
     When I log in as "admin"

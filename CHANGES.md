@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2026-12-27 - Bugfix: The flavour background image was shown on small screens (below 768px) while the global background image is not shown there, resolves #1581.
 * 2026-12-22 - Glitch: The default value and the parameter type of the card overflow behaviour setting in the smart menu edit form were set for a misspelled element name and did not have any effect, resolves #1561.
 * 2026-12-22 - Tests: Fix three leftovers in the Behat tests (doubled @ in the file upload tag, redundant 12 second wait, wrong column names in the smart menu generator), resolves #1561.
 * 2026-12-16 - Bugfix: The Bootstrap color for "danger" of a flavour was also used for all calendar event colors and for the calendar icons color on pages where the flavour applied, resolves #1540.

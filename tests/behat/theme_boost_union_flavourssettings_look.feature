@@ -200,6 +200,35 @@ Feature: Configuring the theme_boost_union plugin on the "Flavours" page, applyi
     And DOM element "body" should have background image with file name "login_bg2.png"
 
   @javascript @_file_upload
+  Scenario: Flavours: Background image - Upload a background image (and do not show it on small screens, just like the global background image)
+    Given I log in as "admin"
+    And Behat debugging is disabled
+    And I navigate to "Appearance > Boost Union > Look" in site administration
+    And I click on "Site branding" "link" in the "#adminsettings .nav-tabs" "css_element"
+    And I upload "theme/boost_union/tests/fixtures/login_bg1.png" file to "Background image" filemanager
+    And I press "Save changes"
+    And Behat debugging is enabled
+    When I navigate to "Appearance > Boost Union > Flavours" in site administration
+    And I click on "Create flavour" "button"
+    And I should see "Create flavour" in the "#page-header h1" "css_element"
+    And I expand all fieldsets
+    And I set the field "Title" to "My shiny new flavour"
+    And I upload "theme/boost_union/tests/fixtures/login_bg2.png" file to "Background image" filemanager
+    And I select "Yes" from the "Apply to course categories" singleselect
+    And I click on ".form-autocomplete-downarrow" "css_element" in the "#fitem_id_applytocategories_ids" "css_element"
+    And I click on "Cat 1" item in the autocomplete list
+    And I press the escape key
+    And I click on "Save changes" "button"
+    And I log in as "admin"
+    And I am on "Course 1" course homepage
+    # Boost core shows the global background image only on screens which are at least 768px wide.
+    # The flavour background image has to behave the same way.
+    And I change viewport size to "767x1024"
+    Then DOM element "body" should have computed style "background-image" "none"
+    And I change viewport size to "768x1024"
+    And DOM element "body" should have background image with file name "login_bg2.png"
+
+  @javascript @_file_upload
   Scenario: Flavours: Background image - Do not upload a background image (with a global background image being served properly)
     Given I log in as "admin"
     And Behat debugging is disabled
