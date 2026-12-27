@@ -967,10 +967,14 @@ function theme_boost_union_get_extra_scss($theme) {
             );
 
             // And add it to the SCSS code, adhering the fact that we must not overwrite the login page background image again.
+            // Boost core shows the global background image only on screens which are at least 768px wide
+            // (see theme_boost_get_extra_scss()). As the flavour background image overrides the global background image,
+            // it has to be limited to the same screen sizes.
+            $content .= '@media (min-width: 768px) {';
             $content .= 'body:not(.pagelayout-login) { ';
             $content .= 'background-image: url("' . $backgroundimageurl . '");';
             $content .= "background-size: cover;";
-            $content .= '}';
+            $content .= '} }';
         }
         // And if a background image position is set in the flavour.
         $backgroundimageposition = theme_boost_union_get_flavour_config_item_for_flavourid(
