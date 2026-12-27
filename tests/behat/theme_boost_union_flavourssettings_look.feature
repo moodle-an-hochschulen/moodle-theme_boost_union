@@ -223,9 +223,9 @@ Feature: Configuring the theme_boost_union plugin on the "Flavours" page, applyi
     And I am on "Course 1" course homepage
     # Boost core shows the global background image only on screens which are at least 768px wide.
     # The flavour background image has to behave the same way.
-    And I change viewport size to "767x1024"
+    And I change viewport size to "mobile"
     Then DOM element "body" should have computed style "background-image" "none"
-    And I change viewport size to "768x1024"
+    And I change viewport size to "large"
     And DOM element "body" should have background image with file name "login_bg2.png"
 
   @javascript @_file_upload
