@@ -1513,6 +1513,31 @@ function xmldb_theme_boost_union_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026100517, 'theme', 'boost_union');
     }
 
+    if ($oldversion < 2026100518) {
+        // Define field look_backgroundimagedarkmode to be added to theme_boost_union_flavours.
+        // This stores the filename of the per-flavour dark mode background image which is shown instead of the
+        // flavour's background image when the dark color mode is active.
+        $table = new xmldb_table('theme_boost_union_flavours');
+        $field = new xmldb_field(
+            'look_backgroundimagedarkmode',
+            XMLDB_TYPE_CHAR,
+            '255',
+            null,
+            null,
+            null,
+            null,
+            'look_backgroundimage'
+        );
+
+        // Conditionally launch add field look_backgroundimagedarkmode.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Boost Union savepoint reached.
+        upgrade_plugin_savepoint(true, 2026100518, 'theme', 'boost_union');
+    }
+
     // Load the builtin SCSS snippets into the database.
     // This is done with every plugin update, regardless of the plugin version.
     snippets::add_builtin_snippets();

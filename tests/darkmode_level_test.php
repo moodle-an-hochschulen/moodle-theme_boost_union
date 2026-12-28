@@ -236,4 +236,72 @@ final class darkmode_level_test extends advanced_testcase {
             }
         }
     }
+
+    /**
+     * Test that a dark mode background image only takes effect if there is a background image on the same level.
+     *
+     * The test has to run in a separate process as the flavour record is remembered in a static variable.
+     *
+     * @covers \theme_boost_union\util\scss::get_extra_scss
+     * @dataProvider level_provider
+     * @runInSeparateProcess
+     *
+     * @param bool $globallight Whether the light mode setting is set globally.
+     * @param bool $globaldark Whether the dark mode setting is set globally.
+     * @param bool $flavourlight Whether the light mode setting is set in the flavour.
+     * @param bool $flavourdark Whether the dark mode setting is set in the flavour.
+     * @param string|null $expectedlevel The level whose dark mode setting is expected to take effect.
+     * @return void
+     */
+    public function test_backgroundimage_level(
+        bool $globallight,
+        bool $globaldark,
+        bool $flavourlight,
+        bool $flavourdark,
+        ?string $expectedlevel
+    ): void {
+        global $DB, $themeboostunionappliedflavour;
+
+        $this->resetAfterTest();
+
+        // Set the background images (the files themselves are not needed to compose the URLs).
+        set_config('backgroundimage', $globallight ? '/light.png' : '', 'theme_boost_union');
+        set_config('backgroundimagedarkmode', $globaldark ? '/dark.png' : '', 'theme_boost_union');
+        $generator = $this->getDataGenerator()->get_plugin_generator('theme_boost_union');
+        $flavour = $generator->create_flavour(['title' => 'Flavour 1']);
+        $DB->set_field(
+            'theme_boost_union_flavours',
+            'look_backgroundimage',
+            $flavourlight ? 'light.png' : null,
+            ['id' => $flavour->id]
+        );
+        $DB->set_field(
+            'theme_boost_union_flavours',
+            'look_backgroundimagedarkmode',
+            $flavourdark ? 'dark.png' : null,
+            ['id' => $flavour->id]
+        );
+
+        // Get the extra SCSS for the flavour.
+        $themeboostunionappliedflavour = $flavour->id;
+        $scss = \theme_boost_union\util\scss::get_extra_scss(\core\output\theme_config::load('boost_union'));
+
+        // Verify the dark mode background image.
+        $fileareas = [
+            'global' => '/theme_boost_union/backgroundimagedarkmode/',
+            'flavour' => '/theme_boost_union/flavours_look_backgroundimagedarkmode/',
+        ];
+        foreach ($fileareas as $level => $filearea) {
+            if ($level === $expectedlevel) {
+                $this->assertStringContainsString($filearea, $scss);
+            } else {
+                $this->assertStringNotContainsString($filearea, $scss);
+            }
+        }
+        if ($expectedlevel === null) {
+            $this->assertStringNotContainsString('@include dark-mode { background-image: url(', $scss);
+        } else {
+            $this->assertStringContainsString('@include dark-mode { background-image: url(', $scss);
+        }
+    }
 }

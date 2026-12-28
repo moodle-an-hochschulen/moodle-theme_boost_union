@@ -705,12 +705,36 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $name = 'theme_boost_union/backgroundimage';
         $title = get_string('backgroundimagesetting', 'theme_boost_union', null, true);
         $description = get_string('backgroundimagesetting_desc', 'theme_boost_union', null, true);
+        $description .= settings::render_setting_darkmode_notification(
+            THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DIVERSIFIABLE,
+            'backgroundimage'
+        );
         $description .= settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
         $setting = new admin_setting_configstoredfile(
             $name,
             $title,
             $description,
             'backgroundimage',
+            0,
+            ['maxfiles' => 1, 'accepted_types' => 'web_image']
+        );
+        $setting->set_updatedcallback('theme_reset_all_caches');
+        $tab->add($setting);
+
+        // Setting: Background image (dark mode).
+        $name = 'theme_boost_union/backgroundimagedarkmode';
+        $title = settings::get_setting_darkmode_title('backgroundimagesetting');
+        $description = get_string('backgroundimagesetting_desc', 'theme_boost_union', null, true);
+        $description .= settings::render_setting_darkmode_notification(
+            THEME_BOOST_UNION_SETTING_DARKMODESUPPORT_DARKVARIANT,
+            'backgroundimage'
+        );
+        $description .= settings::render_setting_override_notification(THEME_BOOST_UNION_SETTING_TARGETPLATFORM_LMS, false);
+        $setting = new admin_setting_configstoredfile(
+            $name,
+            $title,
+            $description,
+            'backgroundimagedarkmode',
             0,
             ['maxfiles' => 1, 'accepted_types' => 'web_image']
         );

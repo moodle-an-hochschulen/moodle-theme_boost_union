@@ -1015,6 +1015,12 @@ Please note these rules for the dark mode settings:
 * If you do not upload a dark mode logo, the logo from the light mode setting remains visible in dark mode.
 * Emails and LTI registrations always use the compact logo from the light mode setting, regardless of the color mode.
 
+#### Background images
+
+* If you upload a dark mode background image, it is shown instead of the background image from the light mode setting as soon as the page is shown in dark mode.
+* If you do not upload a dark mode background image, the background image from the light mode setting remains visible in dark mode.
+* The dark mode background image is shown with the same background image position as the background image from the light mode setting.
+
 #### Brand colors and Bootstrap colors: Texts and links
 
 * The dark mode brand color is used for texts, links, borders and the focus ring as soon as the page is shown in dark mode.
