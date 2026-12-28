@@ -782,10 +782,49 @@ class scss {
 
         // One more thing: Boost Union is also capable of overriding the background image and background image position in its
         // flavours.
-        // So, if any flavour applies to this page.
+        // So, if any flavour applies to this page, get the flavour's background image.
+        if ($flavourid != null) {
+            $backgroundimage = flavours::get_flavour_config_item_for_flavourid($flavourid, 'look_backgroundimage');
+        } else {
+            $backgroundimage = null;
+        }
+
+        // Before we handle the flavour's background image, we add the dark mode background image from the theme settings.
+        // Just like the logos, the dark mode background image is only effective if the background image is set on the same
+        // level as well. And if the flavour overrides the background image, the flavour's background image should remain
+        // visible in dark mode instead of being replaced with the dark mode background image from the theme settings.
+        // Thus, we only add the dark mode background image from the theme settings if the background image is set in
+        // the theme settings as well and if the flavour does not override the background image.
+        if (
+            empty($backgroundimage) && !empty(get_config('theme_boost_union', 'backgroundimage')) &&
+                !empty(get_config('theme_boost_union', 'backgroundimagedarkmode'))
+        ) {
+            // Compose the URL to the dark mode background image.
+            // The URL is composed with the Boost Union theme config, even if a Boost Union Child theme is active, as the file
+            // is stored in Boost Union's filearea. This is the same way as the background image is handled in the
+            // extra SCSS of Boost core for Boost Union Child themes (see above).
+            $backgroundimagedarkmodeurl = \core\output\theme_config::load('boost_union')->setting_file_url(
+                'backgroundimagedarkmode',
+                'backgroundimagedarkmode'
+            );
+
+            // And add it to the SCSS code.
+            // The dark mode background image is wrapped into the same media query as the background image which is added
+            // by theme_boost_get_extra_scss() in /theme/boost/lib.php. There, the background image is only added on screens
+            // which are at least 768px wide. Thus, the dark mode background image just replaces the background image
+            // on these screens and does not appear on smaller screens where the background image is not shown either.
+            // Apart from that, we use the dark-mode mixin from Moodle core to scope the rule to the dark color mode and we
+            // adhere the fact that we must not overwrite the login page background image.
+            $content .= '@media (min-width: 768px) {';
+            $content .= 'body:not(.pagelayout-login) { ';
+            $content .= '@include dark-mode { ';
+            $content .= 'background-image: url("' . $backgroundimagedarkmodeurl . '");';
+            $content .= '} } }';
+        }
+
+        // Now, if any flavour applies to this page.
         if ($flavourid != null) {
             // And if the flavour has a background image.
-            $backgroundimage = flavours::get_flavour_config_item_for_flavourid($flavourid, 'look_backgroundimage');
             if ($backgroundimage != null && !empty($backgroundimage)) {
                 // Compose the URL to the flavour's background image.
                 $backgroundimageurl = \moodle_url::make_pluginfile_url(
@@ -806,6 +845,35 @@ class scss {
                 $content .= 'background-image: url("' . $backgroundimageurl . '");';
                 $content .= "background-size: cover;";
                 $content .= '} }';
+
+                // And if the flavour has a dark mode background image as well.
+                // The dark mode background image of the flavour is only effective if the flavour has a background image
+                // as well, that's why it is handled within this condition.
+                $backgroundimagedarkmode = flavours::get_flavour_config_item_for_flavourid(
+                    $flavourid,
+                    'look_backgroundimagedarkmode'
+                );
+                if ($backgroundimagedarkmode != null && !empty($backgroundimagedarkmode)) {
+                    // Compose the URL to the flavour's dark mode background image.
+                    $backgroundimagedarkmodeurl = \moodle_url::make_pluginfile_url(
+                        \context_system::instance()->id,
+                        'theme_boost_union',
+                        'flavours_look_backgroundimagedarkmode',
+                        $flavourid,
+                        '/' . theme_get_revision(),
+                        '/' . $backgroundimagedarkmode
+                    );
+
+                    // And add it to the SCSS code, scoped to the dark color mode with the dark-mode mixin from Moodle core
+                    // and adhering the fact that we must not overwrite the login page background image again.
+                    // Just like the flavour background image, the flavour dark mode background image is limited to the
+                    // screen sizes where Boost core shows the global background image.
+                    $content .= '@media (min-width: 768px) {';
+                    $content .= 'body:not(.pagelayout-login) { ';
+                    $content .= '@include dark-mode { ';
+                    $content .= 'background-image: url("' . $backgroundimagedarkmodeurl . '");';
+                    $content .= '} } }';
+                }
             }
             // And if a background image position is set in the flavour.
             $backgroundimageposition = flavours::get_flavour_config_item_for_flavourid(

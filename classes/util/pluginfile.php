@@ -143,6 +143,7 @@ class pluginfile {
             // This code is copied and modified from theme_boost_pluginfile() in theme/boost/lib.php.
         } else if (
             $context->contextlevel == CONTEXT_SYSTEM && ($filearea === 'backgroundimage' ||
+            $filearea === 'backgroundimagedarkmode' ||
             $filearea === 'loginbackgroundimage' || $filearea === 'additionalresources' ||
                     $filearea === 'customfonts' || $filearea === 'courseheaderimageglobal' ||
                     $filearea === 'courseoverviewimagefallback' ||
@@ -192,7 +193,7 @@ class pluginfile {
 
             // Serve the background files from the theme flavours.
             // This code is copied and modified from the best practices in lib/filelib.php.
-        } else if ($filearea === 'flavours_look_backgroundimage') {
+        } else if ($filearea === 'flavours_look_backgroundimage' || $filearea === 'flavours_look_backgroundimagedarkmode') {
             // Check if the user is allowed to request the file and get the file serving options.
             $serveoptions = self::flavours_require_login_for_file();
 
