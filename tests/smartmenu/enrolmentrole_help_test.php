@@ -14,31 +14,30 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+namespace theme_boost_union\smartmenu;
+
+use advanced_testcase;
+
 /**
- * Standalone check that the enrolment role help text escapes the '<any>' option.
- *
- * Run with: php tests/smartmenu/enrolmentrole_help_check.php
- * It needs no Moodle install: it only reads the English language file.
+ * Theme Boost Union - Tests that the enrolment role help text escapes the '<any>' option.
  *
  * @package    theme_boost_union
+ * @category   test
  * @copyright  2026 Moodle
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+final class enrolmentrole_help_test extends advanced_testcase {
+    /**
+     * The help text must not contain a raw '<any>' tag, because the browser would strip it.
+     *
+     * @return void
+     */
+    public function test_help_text_escapes_any_option(): void {
+        $this->resetAfterTest();
 
-define('MOODLE_INTERNAL', true);
-$string = [];
-require(__DIR__ . '/../../lang/en/theme_boost_union.php');
+        $help = get_string('smartmenusdynamiccoursesenrolmentrole_help', 'theme_boost_union');
 
-$help = $string['smartmenusdynamiccoursesenrolmentrole_help'] ?? '';
-
-if (strpos($help, '<any>') !== false) {
-    fwrite(STDERR, "FAIL: help text contains a raw <any> tag, which the browser strips.\n");
-    exit(1);
+        $this->assertStringNotContainsString('<any>', $help);
+        $this->assertStringContainsString('&lt;any&gt;', $help);
+    }
 }
-if (strpos($help, '&lt;any&gt;') === false) {
-    fwrite(STDERR, "FAIL: help text does not contain the escaped &lt;any&gt; option.\n");
-    exit(1);
-}
-
-echo "OK: enrolment role help text escapes <any>.\n";
-exit(0);
