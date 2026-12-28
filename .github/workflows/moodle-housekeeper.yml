@@ -1,0 +1,18 @@
+name: Moodle Housekeeper
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+      timezone: "Europe/Berlin"
+  push:
+    tags:
+      - v*
+  workflow_dispatch:
+
+jobs:
+  housekeeper:
+    uses: moodle-an-hochschulen/moodle-workflows/.github/workflows/moodle-housekeeper.yml@main
+    permissions:
+      contents: read
+      issues: read
+      actions: write
