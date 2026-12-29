@@ -9,6 +9,7 @@ Changes
 * 2026-12-27 - Improvement: Add a dark mode variant for the background image setting and for the background image in flavours, resolves #1571.
 * 2026-12-27 - Bugfix: The flavour background image was shown on small screens (below 768px) while the global background image is not shown there, resolves #1581.
 * 2026-12-26 - Improvement: Show a dark mode support notification in the calendar color settings which explains how these colors are used in dark mode, resolves #1570.
+* 2026-12-26 - Security: Escape the names of the course contacts in the course listing and in the course header and escape the content of the course details popup properly, as a user who is shown as course contact could inject arbitrary HTML attributes and HTML tags with a crafted name otherwise (stored XSS), resolves #1575.
 * 2026-12-26 - Improvement: Show a dark mode support notification in the "Use branded gray tones" setting which explains that the setting applies to the dark mode as well, resolves #1569.
 * 2026-12-25 - Improvement: Show the currently active theme preset next to the "Set theme preset in Boost" button on the 'Look' settings page, resolves #1568.
 * 2026-12-23 - Improvement: Show the dark mode support notification above the setting override notification in the settings and link it with a dedicated action icon to the dark mode section of the Boost Union settings instead of the Boost Core settings.

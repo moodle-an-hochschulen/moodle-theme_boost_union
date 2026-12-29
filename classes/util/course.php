@@ -70,6 +70,21 @@ class course {
     }
 
     /**
+     * Escapes a piece of HTML so that it can be stored in a data attribute of the course details popup button.
+     *
+     * The course details popup reads these attributes and adds their values to the page as HTML.
+     * This helper has to be used instead of the escaping of Mustache, as s() does not escape numeric entities.
+     * An entity like &#34; or &#60; would be decoded when the attribute is read and would become markup in the popup.
+     * The result has to be printed with triple mustaches.
+     *
+     * @param string $html The HTML which should be shown in the popup.
+     * @return string The escaped HTML.
+     */
+    public static function escape_for_popup_attribute(string $html): string {
+        return htmlspecialchars($html, ENT_QUOTES | ENT_HTML5 | ENT_SUBSTITUTE, 'UTF-8');
+    }
+
+    /**
      * Returns HTML to display course contacts.
      *
      * @return array The array of course contacts.
@@ -89,13 +104,16 @@ class course {
                 // Get the user util for this user.
                 $user = $instructor['user'];
                 $userutil = new user($user->id);
+                $contactname = fullname($user);
 
                 // Compose the contact and add it to the array.
                 $contacts[] = [
                     'id' => $user->id,
-                    'contactname' => fullname($user),
+                    'contactname' => $contactname,
+                    'popupcontactname' => self::escape_for_popup_attribute(s($contactname)),
                     'userpicture' => $userutil->get_user_picture(100),
                     'role' => $instructor['role']->displayname,
+                    'popuprole' => self::escape_for_popup_attribute($instructor['role']->displayname),
                 ];
             }
         }

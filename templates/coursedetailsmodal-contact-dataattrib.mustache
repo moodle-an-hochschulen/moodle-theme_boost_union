@@ -22,16 +22,16 @@
     Context variables required for this template:
     * id - The id of the user.
     * userpicture - The user picture.
-    * fullname - The full name of the user.
-    * role - The role of the user.
+    * popupcontactname - The full name of the user, escaped for the usage within the data-attribute.
+    * popuprole - The role of the user, escaped for the usage within the data-attribute.
     * canviewuserdetails - Whether the user can view the user details.
 
     Example context (json):
     {
         "id": 1,
         "userpicture": "/theme/image.php/boost_union/core/1739619014/u/f1",
-        "contactname": "John Doe",
-        "role": "Teacher",
+        "popupcontactname": "John Doe",
+        "popuprole": "Teacher",
         "canviewuserdetails": true
     }
 }}
@@ -39,9 +39,9 @@
 &lt;div class=&quot;contact p-2&quot;&gt;
     &lt;div class=&quot;card h-100&quot;&gt;
         &lt;div class=&quot;card-body text-center pb-3&quot;&gt;
-            &lt;img src=&quot;{{userpicture}}&quot; class=&quot;img-fluid rounded-circle shadow-sm mb-2&quot; alt=&quot;{{contactname}}&quot; /&gt;
-            &lt;div class=&quot;name mb-0&quot;&gt;&lt;strong&gt;{{contactname}}&lt;/strong&gt;&lt;/div&gt;
-            &lt;div class=&quot;role&quot;&gt;&lt;small&gt;{{role}}&lt;/small&gt;&lt;/div&gt;
+            &lt;img src=&quot;{{userpicture}}&quot; class=&quot;img-fluid rounded-circle shadow-sm mb-2&quot; alt=&quot;{{{popupcontactname}}}&quot; /&gt;
+            &lt;div class=&quot;name mb-0&quot;&gt;&lt;strong&gt;{{{popupcontactname}}}&lt;/strong&gt;&lt;/div&gt;
+            &lt;div class=&quot;role&quot;&gt;&lt;small&gt;{{{popuprole}}}&lt;/small&gt;&lt;/div&gt;
         &lt;/div&gt;
         {{#canviewuserdetails}}
             &lt;div class=&quot;card-footer text-center&quot;&gt;
