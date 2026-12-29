@@ -51,6 +51,11 @@ if (empty($flavourid)) {
     css_send_css_not_found();
 }
 
+// If the flavour does not exist, do not build any CSS for it (see styles.php for details).
+if (!\theme_boost_union\flavours\flavours::flavour_exists($flavourid)) {
+    css_send_css_not_found();
+}
+
 // phpcs:disable Generic.CodeAnalysis.EmptyStatement.DetectedIf
 if (file_exists("$CFG->dirroot/theme/$themename/config.php")) {
     // The theme exists in standard location - ok.
