@@ -1,7 +1,12 @@
 moodle-theme_boost_union
 ========================
 
+[![Moodle Support](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmoodle-an-hochschulen%2Fmoodle-theme_boost_union%2Fmain%2Fversion.php&search=supported%5Cs%2A%3D%5Cs%2A%28%3F%3A%5C%5B%7Carray%5Cs%2A%5C%28%29%5Cs%2A%28%5Cd%290%3F%28%5Cd%2B%29&replace=%241.%242&label=Moodle&color=orange)](#requirements)
 [![Moodle Plugin CI](https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/actions/workflows/moodle-plugin-ci.yml/badge.svg?branch=main)](https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/actions?query=workflow%3A%22Moodle+Plugin+CI%22+branch%3Amain)
+[![Moodle Marketplace](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fmarketplace.moodle.com%2Fplugins%2Ftheme_boost_union&search=Installations%3A%5Cs%2A%28%5Cd%2B%29&replace=%241%20sites&label=Moodle%20Marketplace&color=orange)](https://marketplace.moodle.com/plugins/theme_boost_union)
+[![CAMP](https://camp-registry.org/badge/theme_boost_union.svg)](https://camp-registry.org/plugin/theme_boost_union.html)
+[![License GPL-3.0](https://img.shields.io/github/license/moodle-an-hochschulen/moodle-theme_boost_union?color=lightgrey)](https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/blob/main/COPYING.txt)
+[![GitHub contributors](https://img.shields.io/github/contributors/moodle-an-hochschulen/moodle-theme_boost_union)](https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/graphs/contributors)
 
 Theme Boost Union is an enhanced child theme of Boost which is intended, on the one hand, to make Boost simply more configurable and, on the other hand, to provide helpful additional features for the daily Moodle operation of admins, teachers and students.
 
@@ -689,21 +694,20 @@ This scheduled task can be used to purge the theme cache periodically, for examp
 By default, the task is disabled.
 
 
-How this theme works
---------------------
+Message providers
+-----------------
 
-This Boost child theme is implemented with minimal code duplication in mind. It inherits / requires as much code as possible from theme_boost and only implements the extended or modified functionalities.
+This plugin does not add any additional message providers.
 
 
-Goodies for designers
----------------------
+Checks API
+----------
 
-In addition to our mission to provide admin settings for each and every feature of this theme, designers may want to use features of this theme within (S)CSS code directly. As designer, you should know these possibilities:
+This plugin also introduces these additional checks to the System status page:
 
-* Mark external and mailto links (manually):
-  As an alternative to the markexternallinks and markmailtolinks settings which automatically mark these kind of links, you can also add the .externallink and .mailtolink class to a ```<a>``` HTML tag to manually mark any link as an external / as a mailto link.
-* Themerev as SCSS variable:
-  During a custom SCSS design project, you might come into the situation that you have to link to an uploaded image or other asset which is served by Moodle's pluginfile.php script. Unfortunately, these URLs contain a theme revision parameter. To be able to use these URLs properly in custom SCSS and to avoid breaking Moodle's caching features, Boost Union provides the $themerev SCSS variable to be used in your custom SCSS.
+### \theme_boost_union\check\recommendations
+
+This check fails as soon as at least one recommendations on Boost Union's recommendation page has a status different from OK, MUTED or N/A.
 
 
 CLI tools
@@ -729,22 +733,25 @@ This is useful for catching SCSS syntax errors in custom SCSS settings, external
 The script replicates the full SCSS stack as it is built during a real cache purge, including pre-SCSS variables and settings, the main SCSS content, external SCSS files and all enabled SCSS snippets.
 
 
-Backup & Restore
-----------------
+Expert settings for config.php
+------------------------------
 
-This plugin has the following support for backup & restore:
+There are expert settings without GUI setting which can be defined in config.php to customize Boost Union in expert scenarios.
 
-### Course-specific settings
+* `$CFG->theme_boost_union_githubapiurl`:\
+  With this setting, you can override the default GitHub API URL which is used to fetch external SCSS code from private GitHub repositories.
+  This is necessary if you want to use a GitHub Enterprise server instead of the public GitHub server.
+  The setting must contain the base URL of the GitHub API without a trailing slash, for example 'https://github.example.com/api/v3'.
+  If this setting is not set, Boost Union will use the default GitHub API URL 'https://api.github.com'.
 
-The course-specific settings which can be set within a particular course's settings page, for example for the course header feature, are included in course backups.
+Please note that these expert settings might not be covered by Boost Union's automated tests and upstrade tests.
+If you encounter any problem with one of these expert settings, please raise an issue on https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/issues.
 
-However, it has to be noted that this fully works only for these backup & restore cases:
-* Creating a course backup file and restoring it onto the same site. In this case, course-specific settings are always added to the course backup. And during restore, the teacher can decide if he wants to restore course-specific settings or not.
-* Copying / duplicating the course on the same site. In this case, course-specific settings are always duplicated together with the rest of the course.
 
-For these backup & restore strategies, functional limitations apply:
-* Importing course content from one course into another course on the same site. In this case, course-specific settings can be transferred from the source course to the target course, but Boost Union can't let the teacher decide the question within the course import wizard during a particular import. This is due to functional limitations in Moodle core. Instead, the administrator has to configure the desired global behaviour for Boost Union as a whole.
-* Creating a course backup file and restoring it onto another site. In this case, depending on the Boost Union version and configuration on the target site, the course-specific settings might have no effect or get lost during the restore.
+How this theme works
+--------------------
+
+This Boost child theme is implemented with minimal code duplication in mind. It inherits / requires as much code as possible from theme_boost and only implements the extended or modified functionalities.
 
 
 Exceptions to our main design principle
@@ -775,64 +782,6 @@ As you have read in the introduction, the main design principle of Boost Union i
   As soon as you click the footer button (questionmark icon) in the bottom right corner of the screen, a popover with several links appears. However, the content of this link list is far from being well-structured and looks more like a garage sale. When implementing the settings to individually suppress each of these popover links, we had to make some code re-arrangements which result in the fact that the popover links are slightly more well-structured even if you do not enable any setting in Boost Union.
 * Clickable header and transition time in the user's menu third level:
   Due to the way how the smart menu was integrated into the user menu, as soon as at least one smart menu exists on the page, the header of the language menu in the user menu is now fully clickable - compared to Boost core where only the 'back' arrow in the language menu is clickable - and the transition time to open the language menu is shortened. This should be a neglectible difference to Boost core.
-
-
-Companion plugin local_navbarplus
----------------------------------
-
-With the footersuppressusertour setting, you can disable the possibility to reset a user tour in the footer popover. If you have enabled this setting, you might want to have a look at our plugin local_navbarplus as a companion plugin which allows you, among other things, to add a "Reset user tour" link to the navigation bar instead. local_navbarplus is published on https://moodle.org/plugins/local_navbarplus and on https://github.com/moodle-an-hochschulen/moodle-local_navbarplus.
-
-
-Companion plugin tool_imagepicker
----------------------------------
-
-Boost Union offers the course header image feature where an image can be uploaded in a course. By default, this field is realized with the plain Moodle core file manager element which does not offer any possibility to adjust the uploaded image.
-
-If you want to give your users the possibility to crop the uploaded image directly in Moodle before they are used, you might want to have a look at our plugin tool_imagepicker as a companion plugin. tool_imagepicker provides an enhanced image picker form element which adds an image cropper to the Moodle core file manager. Boost Union uses this element automatically for the mentioned field as soon as tool_imagepicker is installed. tool_imagepicker is only a soft dependency, if it is not installed, Boost Union simply falls back to the plain Moodle core file manager. tool_imagepicker is published on https://moodle.org/plugins/tool_imagepicker and https://github.com/moodle-an-hochschulen/moodle-tool_imagepicker.
-
-
-Companion plugins for smart menus
----------------------------------
-
-The locations where a smart menu can be shown and the presentation types of a smart menu are realized as providers. As Moodle themes cannot have subplugins, Boost Union offers a hook with which other plugins can add further locations and presentation types to the smart menus, including settings of their own which are shown in the smart menu and smart menu item settings. If you want to build such a plugin, please see docs/developer-guide-smartmenuproviders.md.
-
-If a smart menu uses a location or a presentation type of a plugin which is not installed (anymore), the menu is not shown at this location or is shown as list instead. The menu is flagged in the list of smart menus and keeps the settings of the missing location or presentation type, so that they are in effect again as soon as the plugin is installed again.
-
-
-Expert settings for config.php
-------------------------------
-
-There are expert settings without GUI setting which can be defined in config.php to customize Boost Union in expert scenarios.
-
-* `$CFG->theme_boost_union_githubapiurl`:\
-  With this setting, you can override the default GitHub API URL which is used to fetch external SCSS code from private GitHub repositories.
-  This is necessary if you want to use a GitHub Enterprise server instead of the public GitHub server.
-  The setting must contain the base URL of the GitHub API without a trailing slash, for example 'https://github.example.com/api/v3'.
-  If this setting is not set, Boost Union will use the default GitHub API URL 'https://api.github.com'.
-
-Please note that these expert settings might not be covered by Boost Union's automated tests and upstrade tests.
-If you encounter any problem with one of these expert settings, please raise an issue on https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/issues.
-
-
-Checks API
-----------
-
-This plugin also introduces these additional checks to the System status page:
-
-### \theme_boost_union\check\recommendations
-
-This check fails as soon as at least one recommendations on Boost Union's recommendation page has a status different from OK, MUTED or N/A.
-
-
-Support for other companion plugins
------------------------------------
-
-This theme ships with some additions for companion plugins:
-
-* block_dash / local_dash:
-  * Style improvements for Dash dashboards in combination with Boost Union block regions
-* local_och5p / local_och5pcore:
-  * Renderer additions to add necessary additional CSS and JS files.
 
 
 Grandchild theme support
@@ -924,14 +873,53 @@ Having said that, here's the order how all the SCSS code is added to the SCSS st
      This is the Boost Union specific SCSS code which has to be added to the stack based on specific configurations, for example for changing the activity icon purposes or for changing the login form order.
 
 
+Goodies for designers
+---------------------
+
+In addition to our mission to provide admin settings for each and every feature of this theme, designers may want to use features of this theme within (S)CSS code directly. As designer, you should know these possibilities:
+
+* Mark external and mailto links (manually):
+  As an alternative to the markexternallinks and markmailtolinks settings which automatically mark these kind of links, you can also add the .externallink and .mailtolink class to a ```<a>``` HTML tag to manually mark any link as an external / as a mailto link.
+* Themerev as SCSS variable:
+  During a custom SCSS design project, you might come into the situation that you have to link to an uploaded image or other asset which is served by Moodle's pluginfile.php script. Unfortunately, these URLs contain a theme revision parameter. To be able to use these URLs properly in custom SCSS and to avoid breaking Moodle's caching features, Boost Union provides the $themerev SCSS variable to be used in your custom SCSS.
+
+
+Backup & Restore
+----------------
+
+This plugin has the following support for backup & restore:
+
+### Course-specific settings
+
+The course-specific settings which can be set within a particular course's settings page, for example for the course header feature, are included in course backups.
+
+However, it has to be noted that this fully works only for these backup & restore cases:
+* Creating a course backup file and restoring it onto the same site. In this case, course-specific settings are always added to the course backup. And during restore, the teacher can decide if he wants to restore course-specific settings or not.
+* Copying / duplicating the course on the same site. In this case, course-specific settings are always duplicated together with the rest of the course.
+
+For these backup & restore strategies, functional limitations apply:
+* Importing course content from one course into another course on the same site. In this case, course-specific settings can be transferred from the source course to the target course, but Boost Union can't let the teacher decide the question within the course import wizard during a particular import. This is due to functional limitations in Moodle core. Instead, the administrator has to configure the desired global behaviour for Boost Union as a whole.
+* Creating a course backup file and restoring it onto another site. In this case, depending on the Boost Union version and configuration on the target site, the course-specific settings might have no effect or get lost during the restore.
+
+
 Plugin repositories
 -------------------
 
 This plugin is published and regularly updated in the Moodle plugins repository:
-http://moodle.org/plugins/view/theme_boost_union
+https://marketplace.moodle.com/plugins/theme_boost_union
 
 The latest development version can be found on Github:
 https://github.com/moodle-an-hochschulen/moodle-theme_boost_union
+
+
+Deployment recommendations
+--------------------------
+
+Please use only the tagged releases of this plugin on your productive Moodle sites. In the Git repository, each official release has a corresponding tag.
+
+The branches of the Git repository, namely main and the MOODLE_xxx_STABLE branches, contain the ongoing development of this plugin. We do our best to keep them in a working and production-ready state, but a commit on these branches may not have passed all automated tests yet or a backported change may contain glitches which have not been spotted yet and which need further fixing. In very rare cases, the history of a branch may even be rewritten by a force-push, which may break your deployment if you simply pull a branch.
+
+If you deploy a tagged release instead, you can be sure that all automated tests have passed and that you deploy exactly the releases which we consider stable.
 
 
 Bug and problem reports / Support requests
@@ -945,7 +933,15 @@ https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/issues
 Support thread:
 https://s.gwdg.de/7Wf2A7
 
-We kindly invite you to use this support thread in case of any questions you might have. We are a team of many (sometimes power) users of Boost Union and will try to answer or collectively according to our measures. If any other users know answers or are quicker, don't hesitate to answer. We will do our best to solve your problems, but please note that due to limited resources we can't always provide per-case support.
+We kindly invite you to use this support thread in case of any questions you might have. We are a team of many (sometimes power) users of Boost Union and will try to answer or collectively according to our measures. If any other users know answers or are quicker, don't hesitate to answer.
+
+We will do our best to solve your problems, but please note that due to limited resources we can't always provide per-case support.
+
+
+Security issues
+---------------
+
+Security issues are handled in a separate process and must not be reported as public issues. Please see the file SECURITY.md of this plugin for details.
 
 
 Feature proposals
@@ -967,11 +963,29 @@ Moodle release support
 
 Due to limited resources, this plugin is only maintained for the most recent major release of Moodle as well as the most recent LTS release of Moodle. Bugfixes are backported to the LTS release. However, new features and improvements are not necessarily backported to the LTS release.
 
-Apart from these maintained releases, previous versions of this plugin which work in legacy major releases of Moodle are still available as-is without any further updates in the Moodle Plugins repository.
+Apart from these maintained releases, previous versions of this plugin which work in legacy major releases of Moodle are still available as-is without any further updates. The only exception are security fixes, which are backported to more Moodle releases. Please see the file SECURITY.md of this plugin for details.
 
 There may be several weeks after a new major release of Moodle has been published until we can do a compatibility check and fix problems if necessary. If you encounter problems with a new major release of Moodle - or can confirm that this plugin still works with a new major release - please let us know on Github.
 
 If you are running a legacy version of Moodle, but want or need to run the latest version of this plugin, you can get the latest version of the plugin, remove the line starting with $plugin->requires from version.php and use this latest plugin version then on your legacy Moodle. However, please note that you will run this setup completely at your own risk. We can't support this approach in any way and there is an undeniable risk for erratic behavior.
+
+
+PHP support
+-----------
+
+This plugin is developed and primarily tested on the latest PHP version which is supported by the underlying Moodle core release.
+In addition, it is automatically tested by Moodle Plugin CI on the older PHP versions which are supported by this Moodle core release.
+
+If you are interested in the details, please have a look at the PHP versions which are tested for each Moodle core release:
+https://github.com/moodle-an-hochschulen/moodle-workflows/blob/main/.github/workflows/moodle-plugin-ci.matrix/matrix.json
+
+
+Upgrading from previous versions
+--------------------------------
+
+This plugin should be updatable in a straightforward way, updating from one arbitrary release to another subsequent arbitrary release.
+
+We try to avoid breaking changes as possible. But if they cannot be avoided, they are mentioned in the CHANGES.md files. Thus, please read that file thoroughly when updating the plugin.
 
 
 Translating this theme
@@ -980,6 +994,15 @@ Translating this theme
 This Moodle plugin is shipped with an english language pack only. All translations into other languages must be managed through AMOS (https://lang.moodle.org) by what they will become part of Moodle's official language pack.
 
 As the plugin creator, we manage the translation into german for our own local needs on AMOS. Please contribute your translation into all other languages in AMOS where they will be reviewed by the official language pack maintainers for Moodle.
+
+
+Browser support
+---------------
+
+This plugin is mainly developed and tested on Firefox and automatically tested on Chrome.
+However, it is expected to work with all browsers which are supported by Moodle core.
+
+If spot any glitch in a particular browser, please raise a ticket on Github with screenshots and steps to reproduce.
 
 
 Dark mode support
@@ -1045,6 +1068,35 @@ Please note these rules for the dark mode settings:
 #### Navbar
 
 * The navbar is always shown dark in dark mode, regardless of the navbar color setting and the navbar tint setting.
+
+
+Companion plugins
+-----------------
+
+### local_navbarplus
+
+With the footersuppressusertour setting, you can disable the possibility to reset a user tour in the footer popover. If you have enabled this setting, you might want to have a look at our plugin local_navbarplus as a companion plugin which allows you, among other things, to add a "Reset user tour" link to the navigation bar instead. local_navbarplus is published on https://marketplace.moodle.com/plugins/local_navbarplus and on https://github.com/moodle-an-hochschulen/moodle-local_navbarplus.
+
+### tool_imagepicker
+
+Boost Union offers the course header image feature where an image can be uploaded in a course. By default, this field is realized with the plain Moodle core file manager element which does not offer any possibility to adjust the uploaded image.
+
+If you want to give your users the possibility to crop the uploaded image directly in Moodle before they are used, you might want to have a look at our plugin tool_imagepicker as a companion plugin. tool_imagepicker provides an enhanced image picker form element which adds an image cropper to the Moodle core file manager. Boost Union uses this element automatically for the mentioned field as soon as tool_imagepicker is installed. tool_imagepicker is only a soft dependency, if it is not installed, Boost Union simply falls back to the plain Moodle core file manager. tool_imagepicker is published on https://marketplace.moodle.com/plugins/tool_imagepicker and https://github.com/moodle-an-hochschulen/moodle-tool_imagepicker.
+
+### Companion plugins for smart menus
+
+The locations where a smart menu can be shown and the presentation types of a smart menu are realized as providers. As Moodle themes cannot have subplugins, Boost Union offers a hook with which other plugins can add further locations and presentation types to the smart menus, including settings of their own which are shown in the smart menu and smart menu item settings. If you want to build such a plugin, please see docs/developer-guide-smartmenuproviders.md.
+
+If a smart menu uses a location or a presentation type of a plugin which is not installed (anymore), the menu is not shown at this location or is shown as list instead. The menu is flagged in the list of smart menus and keeps the settings of the missing location or presentation type, so that they are in effect again as soon as the plugin is installed again.
+
+### Support for other companion plugins
+
+This theme ships with some additions for companion plugins:
+
+* block_dash / local_dash:
+  * Style improvements for Dash dashboards in combination with Boost Union block regions
+* local_och5p / local_och5pcore:
+  * Renderer additions to add necessary additional CSS and JS files.
 
 
 Right-to-left support
@@ -1162,3 +1214,21 @@ Additionally, we thank all the countless contributors who
 * contributed ideas, feedback and code snippets within the Github issues and pull requests,
 * participated in the Boost Union discussions in the moodle.org forums,
 * contributed additional translations in AMOS, the Moodle translation tool.
+
+
+Use of AI coding tools
+----------------------
+
+We would like to state that AI coding tools are used in the development and maintenance of this plugin. Their work is not necessarily marked as such, neither in the code nor in the Git commit messages or in the authorship of the Git commits.
+
+However, all code changes, including code which was created or modified by AI coding tools, are reviewed by a human plugin maintainer.
+
+
+License
+-------
+
+This plugin is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+
+This plugin is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+The full text of the license is shipped with this plugin in the file COPYING.txt and is also available on https://www.gnu.org/licenses/gpl-3.0.html.
