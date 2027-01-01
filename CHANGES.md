@@ -6,6 +6,7 @@ Changes
 
 ### Unreleased
 
+* 2027-01-01 - Align README.md and SECURITY.md with our organization's revised documentation standards.
 * 2026-12-27 - Improvement: Add a dark mode variant for the background image setting and for the background image in flavours, resolves #1571.
 * 2026-12-27 - Bugfix: The flavour background image was shown on small screens (below 768px) while the global background image is not shown there, resolves #1581.
 * 2026-12-26 - Improvement: Show a dark mode support notification in the calendar color settings which explains how these colors are used in dark mode, resolves #1570.
