@@ -260,6 +260,11 @@ class smartmenu_item_edit_form extends \moodleform {
         [$insql, $inparams] = $DB->get_in_or_equal(array_values($courseroles));
         $roles = $DB->get_records_sql("SELECT * FROM {role} WHERE id $insql", $inparams);
         $rolesoptions = role_fix_names($roles, null, ROLENAME_ALIAS, true);
+        // Add the '<any>' option at the top, so a course matches if the user has any role in it.
+        $anyroleoption = [
+            smartmenu_item::ENROLMENTROLE_ANY => get_string('smartmenusdynamiccoursesenrolmentroleany', 'theme_boost_union'),
+        ];
+        $rolesoptions = $anyroleoption + $rolesoptions;
         $roleswidget = $mform->addElement(
             'autocomplete',
             'enrolmentrole',

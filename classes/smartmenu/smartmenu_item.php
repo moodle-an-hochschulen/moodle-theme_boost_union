@@ -102,6 +102,13 @@ class smartmenu_item {
     const TYPEMAILTOWITHPLACEHOLDERS = 8;
 
     /**
+     * Represents the enrolment role option '<any>' of a dynamic courses item: a course matches if the user has any role in it.
+     * Role IDs are always greater than 0, so 0 cannot clash with a real role.
+     * @var int
+     */
+    const ENROLMENTROLE_ANY = 0;
+
+    /**
      * Represents the completion status of an item where the status is 'enrolled'.
      * @var int
      */
@@ -1327,6 +1334,17 @@ class smartmenu_item {
 
         if (empty($this->item->enrolmentrole)) {
             return false;
+        }
+
+        // The '<any>' option matches the courses where the user has any role, so no role filter is needed.
+        if (in_array(self::ENROLMENTROLE_ANY, $this->item->enrolmentrole)) {
+            $query->where[] = "c.id IN (SELECT ctx.instanceid
+                FROM {role_assignments} ra
+                JOIN {context} ctx ON ctx.id = ra.contextid AND ctx.contextlevel = " . CONTEXT_COURSE . "
+                WHERE ra.userid = :ruserid)";
+
+            $query->params += ['ruserid' => $USER->id];
+            return;
         }
 
         $roles = $this->item->enrolmentrole;
